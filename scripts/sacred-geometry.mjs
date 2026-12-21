@@ -70,13 +70,6 @@ export function emblem({ size = 240, bg = '#0A2240', gold = '#B08D57', ivory = '
   const vy1 = c - (r * Math.sqrt(3)) / 2;
   const vy2 = c + (r * Math.sqrt(3)) / 2;
 
-  // J monogram constructed on the Seed-of-Life lattice:
-  // bar joins the upper-left and upper-right Seed centres' vertical level through the horizontal Seed centres,
-  // stem follows the vertical axis to the lower Seed centre, hook is a compass arc of radius r/2.
-  const barY = c - r / 2;
-  const stemEnd = c + r;
-  const hookR = r / 2;
-
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="' + label + '">' +
     (bg ? '\n  <rect width="' + size + '" height="' + size + '" fill="' + bg + '"/>' : '') +
     '\n  <g fill="none" stroke="' + gold + '">' +
@@ -101,8 +94,6 @@ export function emblem({ size = 240, bg = '#0A2240', gold = '#B08D57', ivory = '
     '\n    <!-- Vesica Piscis -->' +
     '\n    <path d="M' + f(vx) + ' ' + f(vy1) + ' A' + f(r) + ' ' + f(r) + ' 0 0 0 ' + f(vx) + ' ' + f(vy2) + ' A' + f(r) + ' ' + f(r) + ' 0 0 0 ' + f(vx) + ' ' + f(vy1) + ' Z" stroke-width="' + f(s3) + '"/>' +
     '\n  </g>' +
-    '\n  <!-- J monogram set on the Seed of Life lattice -->' +
-    '\n  <path d="M' + f(c - r) + ' ' + f(barY) + ' H' + f(c + r) + ' M' + f(c) + ' ' + f(barY) + ' V' + f(stemEnd) + ' A' + f(hookR) + ' ' + f(hookR) + ' 0 0 1 ' + f(c - hookR) + ' ' + f(stemEnd + hookR) + ' A' + f(hookR) + ' ' + f(hookR) + ' 0 0 1 ' + f(c - r) + ' ' + f(stemEnd) + '" fill="none" stroke="' + ivory + '" stroke-width="' + f(s1 * PHI) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
     '\n</svg>\n';
 }
 

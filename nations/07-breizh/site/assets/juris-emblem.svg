@@ -41,6 +41,4 @@
     <!-- Vesica Piscis -->
     <path d="M148.3282 70.9342 A56.6563 56.6563 0 0 0 148.3282 169.0658 A56.6563 56.6563 0 0 0 148.3282 70.9342 Z" stroke-width="0.5729"/>
   </g>
-  <!-- J monogram set on the Seed of Life lattice -->
-  <path d="M63.3437 91.6718 H176.6563 M120 91.6718 V176.6563 A28.3282 28.3282 0 0 1 91.6718 204.9845 A28.3282 28.3282 0 0 1 63.3437 176.6563" fill="none" stroke="#F8F7F4" stroke-width="2.4271" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
