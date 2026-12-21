@@ -2,11 +2,11 @@
 
 Static website for **JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns**.
 
-- Umbrella: **JURIS International** — `jurisreferendum.org`
+- Umbrella: **JURIS Internatural** — `jurisreferendum.org`
 - Programme: **JURIS Courts of Conscience**
 - Stack: [Astro](https://astro.build) (static output) on **Cloudflare Pages**, source on **GitHub**
 
-This is the starter site: the international umbrella homepage, a directory of all 15 nation chapters, a starter page for every chapter, and the central hubs.
+This is the starter site: the internatural umbrella homepage, a directory of all 15 nation chapters, a starter page for every chapter, and the central hubs.
 
 ## Architecture: central subdomains and clean regional handover
 
@@ -31,13 +31,13 @@ See [`central/README.md`](central/README.md) for the central hub map. No domains
 
 | Path | Page |
 |---|---|
-| `/` | JURIS International umbrella homepage and chapter directory |
+| `/` | JURIS Internatural umbrella homepage and chapter directory |
 | `/nations/` | All 15 nation chapters |
 | `/about/` | About JURIS and the site architecture |
 | `/courts-of-conscience/` | JURIS Courts of Conscience |
 | `/legal/` | Legal library |
 | `/archive/` | Archive |
-| `/trust-governance/` | International trust & decentralised governance |
+| `/trust-governance/` | Internatural Trust & decentralised governance |
 | `/alba/` | JURIS Alba (Scotland) — `juris.scot` |
 | `/england/` | JURIS England |
 | `/eire/` | JURIS Éire (Ireland) — `juris.irish` |

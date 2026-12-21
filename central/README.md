@@ -4,7 +4,7 @@ All central JURIS materials live on the umbrella domain, **jurisreferendum.org**
 
 | Hub | Planned subdomain | Preview path in this site | Source page |
 |---|---|---|---|
-| JURIS International home | `jurisreferendum.org` | `/` | `src/pages/index.astro` |
+| JURIS Internatural home | `jurisreferendum.org` | `/` | `src/pages/index.astro` |
 | Courts of Conscience | `courts.jurisreferendum.org` | `/courts-of-conscience/` | `src/pages/courts-of-conscience.astro` |
 | Legal library | `legal.jurisreferendum.org` | `/legal/` | `src/pages/legal.astro` |
 | Archive | `archive.jurisreferendum.org` | `/archive/` | `src/pages/archive.astro` |

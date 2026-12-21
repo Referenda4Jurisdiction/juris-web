@@ -74,7 +74,7 @@ for (const n of nations) {
     '    <div class="divider" role="presentation"><img src="assets/juris-divider.svg" width="480" height="48" alt="" /></div>\n' +
     '    <section class="section"><h2>This chapter</h2><p>' + esc(n.name) + ' calls for jurisdictional independence — not national independence, and not a bid for government — through Natural Law / Common Law Courts of Conscience held by individuals and indigenous tribes.</p>\n' +
     '    <p class="note">The full summons will be published here from the campaign materials' + (native.length ? ', in English and ' + esc(native.map((l) => l.name).join(' and ')) : ', in English') + '.</p></section>\n' +
-    '    <p class="standalone-note">Part of JURIS International — <a href="https://jurisreferendum.org/">jurisreferendum.org</a>.</p>\n  </main>\n</body>\n</html>\n';
+    '    <p class="standalone-note">Part of JURIS Internatural — <a href="https://jurisreferendum.org/">jurisreferendum.org</a>.</p>\n  </main>\n</body>\n</html>\n';
   fs.writeFileSync(path.join(dir, 'site/index.html'), html);
 
   const readme = '# ' + n.name + ' — handover package\n\n' +
