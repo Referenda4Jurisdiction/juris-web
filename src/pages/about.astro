@@ -1,21 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/Divider.astro';
 import { nations } from '../data/nations';
 ---
 <BaseLayout
   title="About & architecture"
-  description="How JURIS is organised: the international umbrella, the fifteen nation chapters, and the static web architecture behind jurisreferendum.org."
+  description="How JURIS is organised: the international umbrella and its central subdomains, the fifteen nation chapters, and the clean regional handover boundary."
   path="/about/"
 >
-  <div class="wrap">
-    <p class="eyebrow">About</p>
-    <h1>About JURIS &amp; the site architecture</h1>
-    <p class="lead">
-      JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns (said “JOO-riss”).
-      Programme name: JURIS Courts of Conscience. Umbrella: JURIS International, jurisreferendum.org.
-    </p>
-
-    <section class="section split">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>About JURIS &amp; the site architecture</h1>
+      <p class="lead">
+        JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns (said “JOO-riss”).
+        Programme name: JURIS Courts of Conscience. Umbrella: JURIS International, jurisreferendum.org.
+      </p>
+    </div>
+  </header>
+  <div class="wrap page-body">
+    <section class="split">
       <div class="panel">
         <h2>Brand architecture</h2>
         <p><strong>JURIS International</strong> — the international umbrella: one shared campaign, one shared case, one shared call to patriots everywhere.</p>
@@ -25,8 +29,29 @@ import { nations } from '../data/nations';
       <div class="panel">
         <h2>How this site is built</h2>
         <p>A static Astro site in one repository, <code>juris-web</code>, served from Cloudflare Pages. Pages are pre-rendered HTML and CSS, with no database and no server-side application.</p>
-        <p>Nation chapters live at paths on the umbrella site, such as <code>/alba/</code>, <code>/england/</code>, <code>/cymru/</code> and <code>/eire/</code>. Native-nation domains can later point at, or redirect to, those paths.</p>
         <p>Interface strings start in English, with locale files ready for the native and regional languages of the chapters.</p>
+      </div>
+    </section>
+
+    <Divider />
+
+    <section class="section">
+      <h2>Central subdomains and regional handover</h2>
+      <div class="split">
+        <div>
+          <h3>Central JURIS — umbrella domain</h3>
+          <p>All central JURIS materials live on <code>jurisreferendum.org</code>, with central hubs on its subdomains:</p>
+          <ul>
+            <li><code>courts.jurisreferendum.org</code> — Courts of Conscience (<a href="/courts-of-conscience/">preview</a>)</li>
+            <li><code>legal.jurisreferendum.org</code> — legal library (<a href="/legal/">preview</a>)</li>
+            <li><code>archive.jurisreferendum.org</code> — archive (<a href="/archive/">preview</a>)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Regional nations — separable domains</h3>
+          <p>Regional domains such as <code>juris.scot</code>, <code>juris.cymru</code>, <code>juris.irish</code>, <code>juris.eus</code>, <code>juris.cat</code>, <code>juris.bzh</code> and <code>juris.gal</code> are kept cleanly separable, so each regional domain and site can be handed over directly to the local teams, chiefs, or people running their own jurisdiction.</p>
+          <p>Each chapter has its own self-contained folder under <code>nations/</code> in the repository, which can be moved into its own GitHub repository and its own Cloudflare Pages project.</p>
+        </div>
       </div>
     </section>
 

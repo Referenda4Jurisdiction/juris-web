@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JURIS">
+  <rect width="64" height="64" fill="#0A2240"/>
+  <g fill="none" stroke="#B08D57">
+    <!-- Vitruvian square -->
+    <rect x="1.7833" y="1.7833" width="60.4334" height="60.4334" stroke-width="0.4"/>
+    <!-- Circle inscribed in the square -->
+    <circle cx="32" cy="32" r="30.2167" stroke-width="0.4"/>
+    <!-- Square inscribed in the circle -->
+    <rect x="10.6336" y="10.6336" width="42.7329" height="42.7329" stroke-width="0.1528"/>
+    <!-- Circle inscribed in the inner square -->
+    <circle cx="32" cy="32" r="21.3664" stroke-width="0.1528"/>
+    <!-- Compass construction rays from the centre, every 30 degrees -->
+    <line x1="32" y1="32" x2="62.2167" y2="32" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="58.1684" y2="47.1084" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="47.1084" y2="58.1684" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="32" y2="62.2167" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="16.8916" y2="58.1684" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="5.8316" y2="47.1084" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="1.7833" y2="32" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="5.8316" y2="16.8916" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="16.8916" y2="5.8316" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="32" y2="1.7833" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="47.1084" y2="5.8316" stroke-width="0.1528"/>
+    <line x1="32" y1="32" x2="58.1684" y2="16.8916" stroke-width="0.1528"/>
+    <!-- Pentagon: five-fold Platonic symmetry -->
+    <polygon points="32,1.7833 60.7378,22.6625 49.7609,56.4458 14.2391,56.4458 3.2622,22.6625" stroke-width="0.1528"/>
+    <!-- Harmonic golden-ratio rings -->
+    <circle cx="32" cy="32" r="18.6749" stroke-width="0.1528"/>
+    <circle cx="32" cy="32" r="11.5418" stroke-width="0.1528"/>
+    <circle cx="32" cy="32" r="7.1332" stroke-width="0.1528"/>
+    <!-- Seed of Life: 7 circles of radius r = R/2 -->
+    <circle cx="32" cy="32" r="15.1084" stroke-width="0.4"/>
+    <circle cx="47.1084" cy="32" r="15.1084" stroke-width="0.2472"/>
+    <circle cx="39.5542" cy="45.0842" r="15.1084" stroke-width="0.2472"/>
+    <circle cx="24.4458" cy="45.0842" r="15.1084" stroke-width="0.2472"/>
+    <circle cx="16.8916" cy="32" r="15.1084" stroke-width="0.2472"/>
+    <circle cx="24.4458" cy="18.9158" r="15.1084" stroke-width="0.2472"/>
+    <circle cx="39.5542" cy="18.9158" r="15.1084" stroke-width="0.2472"/>
+    <!-- Hexagon through the six Seed-of-Life centres -->
+    <polygon points="47.1084,32 39.5542,45.0842 24.4458,45.0842 16.8916,32 24.4458,18.9158 39.5542,18.9158" stroke-width="0.1528"/>
+    <!-- Vesica Piscis -->
+    <path d="M39.5542 18.9158 A15.1084 15.1084 0 0 0 39.5542 45.0842 A15.1084 15.1084 0 0 0 39.5542 18.9158 Z" stroke-width="0.1528"/>
+  </g>
+  <!-- J monogram set on the Seed of Life lattice -->
+  <path d="M16.8916 24.4458 H47.1084 M32 24.4458 V47.1084 A7.5542 7.5542 0 0 1 24.4458 54.6625 A7.5542 7.5542 0 0 1 16.8916 47.1084" fill="none" stroke="#F8F7F4" stroke-width="0.6472" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

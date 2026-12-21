@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Galatians",
+  "order": 15,
+  "slug": "galatians",
+  "umbrellaPath": "https://jurisreferendum.org/galatians/",
+  "regionalDomain": null,
+  "listedDomainOrPath": "jurisreferendum.org/galatians",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish (Türkçe)"
+    }
+  ],
+  "foundingCharter": "The Drynemeton's customary self-rule",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-galatians",
+    "suggestedPagesProject": "juris-galatians",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

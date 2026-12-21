@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NationCard from '../components/NationCard.astro';
+import Divider from '../components/Divider.astro';
 import { nations } from '../data/nations';
 ---
 <BaseLayout
@@ -8,25 +9,36 @@ import { nations } from '../data/nations';
   description="JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns. An international campaign for jurisdictional independence in each nation, through Natural Law and Common Law Courts of Conscience."
   path="/"
 >
-  <div class="wrap">
-    <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-watermark" src="/assets/juris-flower-watermark.svg" width="720" height="720" alt="" aria-hidden="true" />
+    <div class="wrap hero-inner">
       <p class="eyebrow">JURIS International · jurisreferendum.org</p>
-      <h1>Jurisdictional independence in each nation</h1>
+      <h1 id="hero-title">Jurisdictional independence in each nation</h1>
       <p class="lead">
         JURIS — the Jurisdictional Unity Referendum of Indigenous Sovereigns — is an international campaign
         for jurisdictional independence in each nation. It is not national independence, and not a bid for government.
       </p>
       <p class="hero-kicker">One shared campaign. One shared case. One shared call to patriots everywhere.</p>
-      <ul class="pillars">
-        <li><strong>One Common Law</strong><span>Lawful judgement under the Common Law.</span></li>
-        <li><strong>Trial by Jury</strong><span>Twelve equals as the only lawful judges.</span></li>
-        <li><strong>The right to bear arms</strong><span>The defence of home and person.</span></li>
-        <li><strong>Private trust law</strong><span>Protecting autonomy over mind, body and property.</span></li>
-      </ul>
-    </section>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/nations/">Explore the nation chapters</a>
+        <a class="btn btn-ghost" href="/courts-of-conscience/">Courts of Conscience</a>
+      </div>
+    </div>
+  </section>
 
-    <section class="section split" aria-labelledby="what-heading">
+  <section class="pillars-band" aria-label="Common ground">
+    <ul class="pillars wrap">
+      <li><strong>One Common Law</strong><span>Lawful judgement under the Common Law.</span></li>
+      <li><strong>Trial by Jury</strong><span>Twelve equals as the only lawful judges.</span></li>
+      <li><strong>The right to bear arms</strong><span>The defence of home and person.</span></li>
+      <li><strong>Private trust law</strong><span>Protecting autonomy over mind, body and property.</span></li>
+    </ul>
+  </section>
+
+  <section class="section section-white" aria-labelledby="what-heading">
+    <div class="wrap split">
       <div>
+        <p class="eyebrow">The case</p>
         <h2 id="what-heading">What JURIS sets out to do</h2>
         <p>
           The aim is for individuals, standing on Natural Law, together with the indigenous tribes, to hold
@@ -52,10 +64,14 @@ import { nations } from '../data/nations';
         </p>
         <p><a href="/about/">Read the site architecture</a></p>
       </aside>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="nations" aria-labelledby="nations-heading">
-      <div class="section-head">
+  <div class="wrap"><Divider /></div>
+
+  <section class="section" id="nations" aria-labelledby="nations-heading">
+    <div class="wrap">
+      <div class="section-head centered">
         <p class="eyebrow">Fifteen chapters</p>
         <h2 id="nations-heading">The nation chapters</h2>
         <p class="lead">
@@ -66,6 +82,42 @@ import { nations } from '../data/nations';
       <ul class="nation-grid">
         {nations.map((nation) => <NationCard nation={nation} />)}
       </ul>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="central-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Central JURIS</p>
+        <h2 id="central-heading">Shared materials on the umbrella domain</h2>
+        <p class="lead">
+          Central JURIS materials are held on jurisreferendum.org and its subdomains. Regional nation domains
+          stay separate, so each can be handed over to the local teams, chiefs, or people running their own jurisdiction.
+        </p>
+      </div>
+      <ul class="hub-grid">
+        <li>
+          <a class="hub-card" href="/courts-of-conscience/">
+            <span class="hub-domain">courts.jurisreferendum.org</span>
+            <h3>Courts of Conscience</h3>
+            <p>The programme hub for the Natural Law / Common Law courts held inside each nation.</p>
+          </a>
+        </li>
+        <li>
+          <a class="hub-card" href="/legal/">
+            <span class="hub-domain">legal.jurisreferendum.org</span>
+            <h3>Legal library</h3>
+            <p>The shared legal ground: Common Law, Trial by Jury, and each people's founding charter.</p>
+          </a>
+        </li>
+        <li>
+          <a class="hub-card" href="/archive/">
+            <span class="hub-domain">archive.jurisreferendum.org</span>
+            <h3>Archive</h3>
+            <p>The historical record and campaign materials, kept for education and reference.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
 </BaseLayout>

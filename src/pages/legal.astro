@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nations } from '../data/nations';
+---
+<BaseLayout
+  title="Legal library"
+  description="The central JURIS legal library: one Common Law, Trial by Jury, and the founding charter of each nation chapter."
+  path="/legal/"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Central JURIS · legal.jurisreferendum.org</p>
+      <h1>Legal library</h1>
+      <p class="lead">
+        The common ground across every piece: one Common Law, Trial by Jury (twelve equals as the only lawful judges),
+        the right to bear arms, and private trust law — protecting autonomy over mind, body and property.
+      </p>
+    </div>
+  </header>
+  <div class="wrap page-body">
+    <h2>Founding charters of the nation chapters</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Chapter</th><th scope="col">Primary founding charter</th></tr>
+        </thead>
+        <tbody>
+          {nations.map((n) => (
+            <tr>
+              <td><a href={`/${n.slug}/`}>{n.name}</a></td>
+              <td>{n.charter}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">This central library stays on the umbrella domain. Each regional chapter keeps its own copy of its charter materials so it can stand alone after handover.</p>
+  </div>
+</BaseLayout>

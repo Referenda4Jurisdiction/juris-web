@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Euskal Herria (Basque Country)",
+  "order": 8,
+  "slug": "euskal-herria",
+  "umbrellaPath": "https://jurisreferendum.org/euskal-herria/",
+  "regionalDomain": "juris.eus",
+  "listedDomainOrPath": "juris.eus",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "eu",
+      "name": "Basque (Euskara)"
+    }
+  ],
+  "foundingCharter": "The sworn Foruak (Fueros) and the oath of Gernika (Batzar Nagusiak)",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-euskal-herria",
+    "suggestedPagesProject": "juris-euskal-herria",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

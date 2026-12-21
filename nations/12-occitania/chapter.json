@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Occitània (Cathars)",
+  "order": 12,
+  "slug": "occitania",
+  "umbrellaPath": "https://jurisreferendum.org/occitania/",
+  "regionalDomain": null,
+  "listedDomainOrPath": "jurisreferendum.org/occitania",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "oc",
+      "name": "Occitan"
+    }
+  ],
+  "foundingCharter": "The Occitan Furs (customary laws of Occitania)",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-occitania",
+    "suggestedPagesProject": "juris-occitania",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

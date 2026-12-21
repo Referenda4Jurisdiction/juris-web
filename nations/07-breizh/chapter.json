@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Breizh (Brittany)",
+  "order": 7,
+  "slug": "breizh",
+  "umbrellaPath": "https://jurisreferendum.org/breizh/",
+  "regionalDomain": "juris.bzh",
+  "listedDomainOrPath": "juris.bzh",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "br",
+      "name": "Breton (Brezhoneg)"
+    }
+  ],
+  "foundingCharter": "The Custom of Brittany and the guarantees of the 1532 Treaty of Union",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-breizh",
+    "suggestedPagesProject": "juris-breizh",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

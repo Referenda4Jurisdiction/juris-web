@@ -5,25 +5,27 @@
 
 *                                   @Referenda4Jurisdiction
 
-# Shared design system and site configuration
+# Central JURIS (umbrella domain and subdomains)
+/central/                           @Referenda4Jurisdiction
 /src/layouts/                       @Referenda4Jurisdiction
 /src/components/                    @Referenda4Jurisdiction
 /src/i18n/                          @Referenda4Jurisdiction
-
-# Nation chapters — one reviewer team per chapter when chapter editors are appointed
 /src/data/nations.ts                @Referenda4Jurisdiction
-# /src/content/nations/01-alba-scotland/       @juris-alba
-# /src/content/nations/02-england/             @juris-england
-# /src/content/nations/03-eire-ireland/        @juris-eire
-# /src/content/nations/04-cymru-wales/         @juris-cymru
-# /src/content/nations/05-kernow-cornwall/     @juris-kernow
-# /src/content/nations/06-ellan-vannin/        @juris-mannin
-# /src/content/nations/07-breizh-brittany/     @juris-breizh
-# /src/content/nations/08-euskal-herria/       @juris-euskal-herria
-# /src/content/nations/09-catalunya-valencia/  @juris-catalunya
-# /src/content/nations/10-picts/               @juris-picts
-# /src/content/nations/11-gauls/               @juris-gauls
-# /src/content/nations/12-occitania/           @juris-occitania
-# /src/content/nations/13-celtiberians/        @juris-celtiberians
-# /src/content/nations/14-lepontii/            @juris-lepontii
-# /src/content/nations/15-galatians/           @juris-galatians
+
+# Regional nation handover packages — each can move to its own repository and owners
+/nations/                           @Referenda4Jurisdiction
+# /nations/01-alba/            @juris-alba
+# /nations/02-england/         @juris-england
+# /nations/03-eire/            @juris-eire
+# /nations/04-cymru/           @juris-cymru
+# /nations/05-kernow/          @juris-kernow
+# /nations/06-mannin/          @juris-mannin
+# /nations/07-breizh/          @juris-breizh
+# /nations/08-euskal-herria/   @juris-euskal-herria
+# /nations/09-catalunya/       @juris-catalunya
+# /nations/10-picts/           @juris-picts
+# /nations/11-gauls/           @juris-gauls
+# /nations/12-occitania/       @juris-occitania
+# /nations/13-celtiberians/    @juris-celtiberians
+# /nations/14-lepontii/        @juris-lepontii
+# /nations/15-galatians/       @juris-galatians

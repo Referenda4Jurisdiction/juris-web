@@ -1,0 +1,22 @@
+{
+  "chapter": "JURIS England",
+  "order": 2,
+  "slug": "england",
+  "umbrellaPath": "https://jurisreferendum.org/england/",
+  "regionalDomain": null,
+  "listedDomainOrPath": "jurisreferendum.org/england",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    }
+  ],
+  "foundingCharter": "King Alfred's Common Law and Doom Book, the 1100 Charter of Liberties, and Magna Carta (1215) & Charter of the Forest (1217)",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-england",
+    "suggestedPagesProject": "juris-england",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

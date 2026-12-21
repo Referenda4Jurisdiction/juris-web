@@ -1,0 +1,30 @@
+{
+  "chapter": "JURIS Celtiberians (incl. Galicia)",
+  "order": 13,
+  "slug": "celtiberians",
+  "umbrellaPath": "https://jurisreferendum.org/celtiberians/",
+  "regionalDomain": "juris.gal",
+  "listedDomainOrPath": "juris.gal / jurisreferendum.org/celtiberians",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "es",
+      "name": "Spanish (Español)"
+    },
+    {
+      "code": "gl",
+      "name": "Galician (Galego)"
+    }
+  ],
+  "foundingCharter": "Celtiberian customary law and the local Fueros",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-celtiberians",
+    "suggestedPagesProject": "juris-celtiberians",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

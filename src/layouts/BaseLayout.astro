@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Emblem from '../components/Emblem.astro';
 import { t } from '../i18n';
 
 interface Props {
@@ -17,6 +18,7 @@ const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referendum
 const nav = [
   { href: '/', label: t('nav.home'), match: (p: string) => p === '/' },
   { href: '/nations/', label: t('nav.nations'), match: (p: string) => p.startsWith('/nations') },
+  { href: '/courts-of-conscience/', label: 'Courts of Conscience', match: (p: string) => p.startsWith('/courts-of-conscience') },
   { href: '/about/', label: t('nav.about'), match: (p: string) => p.startsWith('/about') },
 ];
 const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ? Astro.url.pathname : Astro.url.pathname + '/';
@@ -30,7 +32,7 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#152536" />
+    <meta name="theme-color" content="#0A2240" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JURIS International" />
     <meta property="og:title" content={pageTitle} />
@@ -44,21 +46,22 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
   <body>
     <a class="skip-link" href="#content">{t('nav.skip')}</a>
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="/">
-          <span class="brand-mark">JURIS</span>
-          <span class="brand-sub">Jurisdictional Unity Referendum of Indigenous Sovereigns</span>
+      <div class="masthead">
+        <a class="wordmark" href="/" aria-label="JURIS International — home">
+          <Emblem class="emblem emblem-lg" size={104} />
+          <span class="wordmark-name">JURIS</span>
+          <span class="wordmark-full">Jurisdictional Unity Referendum of Indigenous Sovereigns</span>
         </a>
-        <nav aria-label="Primary">
-          <ul class="nav-list">
-            {nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={item.match(current) ? 'page' : undefined}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.match(current) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
     <main id="content">
       <slot />
@@ -67,22 +70,38 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <p class="footer-brand">JURIS</p>
-            <p>JURIS International · jurisreferendum.org</p>
-            <p>{t('footer.trust')}</p>
-            <p>A catalyst for jurisdictional independence and Natural Law / Common Law Courts of Conscience — never a government or central authority.</p>
+            <div class="footer-brand-block">
+              <Emblem class="emblem emblem-sm" size={64} />
+              <div>
+                <p class="footer-brand">JURIS</p>
+                <p>JURIS International · jurisreferendum.org</p>
+              </div>
+            </div>
+            <p class="footer-trust">{t('footer.trust')}</p>
           </div>
           <div>
+            <p class="footer-heading">Central JURIS</p>
             <ul class="footer-links">
               <li><a href="/">Home</a></li>
-              <li><a href="/nations/">Nation chapters</a></li>
-              <li><a href="/about/">About &amp; architecture</a></li>
               <li><a href="/courts-of-conscience/">Courts of Conscience</a></li>
+              <li><a href="/legal/">Legal library</a></li>
+              <li><a href="/archive/">Archive</a></li>
               <li><a href="/trust-governance/">Trust &amp; governance</a></li>
+              <li><a href="/about/">About &amp; architecture</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-heading">Nations</p>
+            <ul class="footer-links">
+              <li><a href="/nations/">All nation chapters</a></li>
+              <li><a href="/alba/">Alba (Scotland)</a></li>
+              <li><a href="/england/">England</a></li>
+              <li><a href="/eire/">Éire (Ireland)</a></li>
+              <li><a href="/cymru/">Cymru (Wales)</a></li>
             </ul>
           </div>
         </div>
-        <p class="fineprint">Starter site. Chapter summonses will be published from the campaign materials in English and, where one exists, in each people's native language.</p>
+        <p class="fineprint">A catalyst for jurisdictional independence and Natural Law / Common Law Courts of Conscience — never a government or central authority. Starter site: chapter summonses will be published from the campaign materials in English and, where one exists, in each people's native language.</p>
       </div>
     </footer>
   </body>

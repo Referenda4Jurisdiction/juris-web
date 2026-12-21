@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Gauls",
+  "order": 11,
+  "slug": "gauls",
+  "umbrellaPath": "https://jurisreferendum.org/gauls/",
+  "regionalDomain": null,
+  "listedDomainOrPath": "jurisreferendum.org/gauls",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French (Français)"
+    }
+  ],
+  "foundingCharter": "Gaul's native customary heritage",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-gauls",
+    "suggestedPagesProject": "juris-gauls",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

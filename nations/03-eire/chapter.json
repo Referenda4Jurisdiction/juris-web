@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Éire (Ireland)",
+  "order": 3,
+  "slug": "eire",
+  "umbrellaPath": "https://jurisreferendum.org/eire/",
+  "regionalDomain": "juris.irish",
+  "listedDomainOrPath": "juris.irish",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "ga",
+      "name": "Irish (Gaeilge)"
+    }
+  ],
+  "foundingCharter": "Brehon Law (Fénechas / Dlí na mBreithiún) and the High Kingship of Ireland",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-eire",
+    "suggestedPagesProject": "juris-eire",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

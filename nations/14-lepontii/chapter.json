@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Lepontii",
+  "order": 14,
+  "slug": "lepontii",
+  "umbrellaPath": "https://jurisreferendum.org/lepontii/",
+  "regionalDomain": null,
+  "listedDomainOrPath": "jurisreferendum.org/lepontii",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "it",
+      "name": "Italian (Italiano)"
+    }
+  ],
+  "foundingCharter": "Lepontic customary sovereignty and the valley compacts",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-lepontii",
+    "suggestedPagesProject": "juris-lepontii",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

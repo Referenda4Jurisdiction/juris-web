@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Catalunya & València",
+  "order": 9,
+  "slug": "catalunya",
+  "umbrellaPath": "https://jurisreferendum.org/catalunya/",
+  "regionalDomain": "juris.cat",
+  "listedDomainOrPath": "juris.cat",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "ca",
+      "name": "Catalan (Català)"
+    }
+  ],
+  "foundingCharter": "The Usatges de Barcelona, the Constitucions de Catalunya and the Furs de València",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-catalunya",
+    "suggestedPagesProject": "juris-catalunya",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

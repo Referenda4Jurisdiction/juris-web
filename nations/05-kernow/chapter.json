@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Kernow (Cornwall)",
+  "order": 5,
+  "slug": "kernow",
+  "umbrellaPath": "https://jurisreferendum.org/kernow/",
+  "regionalDomain": null,
+  "listedDomainOrPath": "jurisreferendum.org/kernow",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "kw",
+      "name": "Cornish (Kernewek)"
+    }
+  ],
+  "foundingCharter": "The Stannary Charter (1508) and the customary rights of Kernow",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-kernow",
+    "suggestedPagesProject": "juris-kernow",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

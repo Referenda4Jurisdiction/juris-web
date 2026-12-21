@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Alba (Scotland)",
+  "order": 1,
+  "slug": "alba",
+  "umbrellaPath": "https://jurisreferendum.org/alba/",
+  "regionalDomain": "juris.scot",
+  "listedDomainOrPath": "juris.scot",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "gd",
+      "name": "Scottish Gaelic (Gàidhlig)"
+    }
+  ],
+  "foundingCharter": "Scots customary law, the Declaration of Arbroath (1320), and the Claim of Right (1689)",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-alba",
+    "suggestedPagesProject": "juris-alba",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}

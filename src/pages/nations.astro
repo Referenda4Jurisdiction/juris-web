@@ -8,14 +8,20 @@ import { nations } from '../data/nations';
   description="The fifteen JURIS nation chapters, in canonical order, with each chapter's domain or path and founding charter."
   path="/nations/"
 >
-  <div class="wrap">
-    <p class="eyebrow">JURIS Nations</p>
-    <h1>Nation chapters</h1>
-    <p class="lead">
-      One sub-brand per nation or people. Chapters with their own native-nation domain — juris.scot, juris.irish,
-      juris.cymru, juris.bzh, juris.eus, juris.cat and juris.gal — are also served, for now, at their path on the umbrella site.
-    </p>
-    <ul class="nation-grid" style="margin-top: 1.75rem;">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">JURIS Nations</p>
+      <h1>Nation chapters</h1>
+      <p class="lead">
+        One sub-brand per nation or people. Chapters with their own regional domain — juris.scot, juris.irish,
+        juris.cymru, juris.bzh, juris.eus, juris.cat and juris.gal — are kept cleanly separable, so each regional
+        site can be handed over to the people running their own jurisdiction. Until then, every chapter is served
+        at its path on the umbrella site.
+      </p>
+    </div>
+  </header>
+  <div class="wrap page-body">
+    <ul class="nation-grid">
       {nations.map((nation) => <NationCard nation={nation} />)}
     </ul>
   </div>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="#B08D57">
+    <rect x="20.0621" y="20.0621" width="679.8758" height="679.8758" stroke-width="0.9271"/>
+    <circle cx="360" cy="360" r="339.9379" stroke-width="0.9271"/>
+    <rect x="119.6276" y="119.6276" width="480.7448" height="480.7448" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="699.9379" y2="360" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="654.3948" y2="529.9689" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="529.9689" y2="654.3948" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="360" y2="699.9379" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="190.0311" y2="654.3948" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="65.6052" y2="529.9689" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="20.0621" y2="360" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="65.6052" y2="190.0311" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="190.0311" y2="65.6052" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="360" y2="20.0621" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="529.9689" y2="65.6052" stroke-width="0.5729"/>
+    <line x1="360" y1="360" x2="654.3948" y2="190.0311" stroke-width="0.5729"/>
+    <circle cx="360" cy="360" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="473.3126" cy="360" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="416.6563" cy="458.1316" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="303.3437" cy="458.1316" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="246.6874" cy="360" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="303.3437" cy="261.8684" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="416.6563" cy="261.8684" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="529.9689" cy="458.1316" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="586.6253" cy="360" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="360" cy="556.2632" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="473.3126" cy="556.2632" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="190.0311" cy="458.1316" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="246.6874" cy="556.2632" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="190.0311" cy="261.8684" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="133.3747" cy="360" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="360" cy="163.7368" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="246.6874" cy="163.7368" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="529.9689" cy="261.8684" r="113.3126" stroke-width="0.9271"/>
+    <circle cx="473.3126" cy="163.7368" r="113.3126" stroke-width="0.9271"/>
+    <polygon points="360,20.0621 683.3001,254.9534 559.8105,635.0155 160.1895,635.0155 36.6999,254.9534" stroke-width="0.5729"/>
+    <polygon points="360,20.0621 559.8105,635.0155 36.6999,254.9534 683.3001,254.9534 160.1895,635.0155" stroke-width="0.5729"/>
+    <circle cx="360" cy="360" r="210.0932" stroke-width="0.5729"/>
+    <circle cx="360" cy="360" r="129.8447" stroke-width="0.5729"/>
+    <circle cx="360" cy="360" r="80.2484" stroke-width="0.5729"/>
+    <circle cx="360" cy="360" r="49.5963" stroke-width="0.5729"/>
+  </g>
+</svg>

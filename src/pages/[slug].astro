@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/Divider.astro';
 import { nations, type Nation } from '../data/nations';
 
 export function getStaticPaths() {
@@ -15,18 +16,22 @@ const num = String(nation.order).padStart(2, '0');
 const prev = nations.find((n) => n.order === nation.order - 1);
 const next = nations.find((n) => n.order === nation.order + 1);
 const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
+const folder = `${num}-${nation.slug}`;
 ---
 <BaseLayout
   title={nation.name}
   description={`${nation.name} — ${nation.charter}. A chapter of JURIS, the Jurisdictional Unity Referendum of Indigenous Sovereigns.`}
   path={`/${nation.slug}/`}
 >
-  <div class="wrap">
-    <p class="crumb"><a href="/nations/">← All nation chapters</a></p>
-    <p class="eyebrow">Chapter {num} of 15{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
-    <h1>{nation.name}</h1>
-    <p class="lead">{nation.place}</p>
-
+  <header class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/nations/">← All nation chapters</a></p>
+      <p class="eyebrow">Chapter {num} of 15{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
+      <h1>{nation.name}</h1>
+      <p class="lead">{nation.place}</p>
+    </div>
+  </header>
+  <div class="wrap page-body">
     <dl class="meta-list">
       <div>
         <dt>Domain / path</dt>
@@ -53,6 +58,8 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
       </section>
     )}
 
+    <Divider />
+
     <section class="section">
       <h2>This chapter</h2>
       <p>
@@ -68,6 +75,12 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
       </p>
       {nativeLangs.length > 0 && (
         <p class="note">Native-language edition coming soon: {nativeLangs.map((l) => `${l.name} (/${nation.slug}/${l.code}/)`).join(', ')}.</p>
+      )}
+      {nation.nativeDomain && (
+        <p class="note">
+          Regional domain <code>{nation.nativeDomain}</code> is kept separable: this chapter's content lives in
+          <code>nations/{folder}/</code> in the repository, ready to be handed over as its own site.
+        </p>
       )}
     </section>
 

@@ -1,0 +1,26 @@
+{
+  "chapter": "JURIS Ellan Vannin (Isle of Man)",
+  "order": 6,
+  "slug": "mannin",
+  "umbrellaPath": "https://jurisreferendum.org/mannin/",
+  "regionalDomain": null,
+  "listedDomainOrPath": "jurisreferendum.org/mannin",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "gv",
+      "name": "Manx (Gaelg)"
+    }
+  ],
+  "foundingCharter": "Tynwald's customary authority and the Breast Laws",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-mannin",
+    "suggestedPagesProject": "juris-mannin",
+    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+  }
+}
