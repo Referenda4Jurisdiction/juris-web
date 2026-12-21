@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/Divider.astro';
 import { nations } from '../data/nations';
 ---
 <BaseLayout
   title="Legal library"
-  description="The central JURIS legal library: one Common Law, Trial by Jury, and the founding charter of each nation chapter."
+  description="The central JURIS legal library: Referenda for Jurisdiction of Natural Law for Indigenous People, Constitutional Trial by Jury across the lawful and legislative realms, and the founding charter of each nation chapter."
   path="/legal/"
 >
   <header class="page-head">
@@ -12,28 +13,72 @@ import { nations } from '../data/nations';
       <p class="eyebrow">Central JURIS · legal.juris.earth</p>
       <h1>Legal library</h1>
       <p class="lead">
-        The common ground across every piece: one Common Law, Trial by Jury (twelve equals as the only lawful judges),
-        the right to bear arms, and private trust law — protecting autonomy over mind, body and property.
+        The common ground across every chapter: one Common Law, Constitutional Trial by Jury (twelve equals
+        selected by lot from the Indigenous people, judging both fact and law by unanimous conscience across
+        both the lawful and legislative realms), the right to bear arms, and private trust law — protecting
+        autonomy over mind, body and property.
       </p>
     </div>
   </header>
   <div class="wrap page-body">
-    <h2>Founding charters of the nation chapters</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Chapter</th><th scope="col">Primary founding charter</th></tr>
-        </thead>
-        <tbody>
-          {nations.map((n) => (
-            <tr>
-              <td><a href={`/${n.slug}/`}>{n.name}</a></td>
-              <td>{n.charter}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <p class="note">This central library stays on the umbrella domain. Each regional chapter keeps its own copy of its charter materials so it can stand alone after handover.</p>
+    <section class="section" aria-labelledby="jury-law-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Constitutional authority</p>
+          <h2 id="jury-law-heading">Common Law Constitutional Trial by Jury</h2>
+          <p>
+            JURIS conducts <strong>Referenda for Jurisdiction of Natural Law for Indigenous People</strong> in
+            line with a <strong>Common Law Constitutional Trial by Jury</strong>, grounded in <strong>Lysander
+            Spooner's <em>An Essay on the Trial by Jury</em> (1852)</strong> and <strong><em>Democracy
+            Defined</em></strong> (Kenn d'Oudney, <em>Democracy Defined: The Manifesto</em>).
+          </p>
+          <p>
+            In this tradition, a Jury is selected impartially and by lot from the Indigenous people of the
+            jurisdiction, independent of statutory or state interference. The Jury judges <strong>both the facts
+            and the law</strong> according to Natural Law and conscience, and decides by <strong>unanimous
+            verdict</strong>. Trial by Jury is the process used to determine the claims in both the
+            <strong>lawful realm</strong> (Natural Law, Common Law, Constitution) and the <strong>legislative
+            realm</strong> (statute, UN Rights), and to <strong>challenge the fraud</strong> inflicted on the
+            respective <strong>tribes, clans, and natural regions</strong> — making each referendum a lawful
+            constitutional act of the people rather than a state-licensed opinion poll.
+          </p>
+          <p><a href="/courts-of-conscience/">Read the full Courts of Conscience referendum process</a></p>
+        </div>
+        <aside class="panel" aria-labelledby="charter-priority-heading">
+          <h3 id="charter-priority-heading">Two realms, one lawful standard</h3>
+          <p>
+            <strong>Lawful realm (Natural Law, Common Law, Constitution):</strong> Every Court of Conscience stands
+            first on its own nation's unbroken founding charter and customary law.
+          </p>
+          <p>
+            <strong>Legislative realm (statute, UN Rights):</strong> Statutory instruments and UN Rights frameworks
+            are examined alongside imperial enactments to expose lack of lawful consent and challenge the fraud
+            inflicted on tribes, clans, and natural regions — even on the usurper's own stated terms.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="charters-heading">
+      <h2 id="charters-heading">Founding charters of the nation chapters</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Chapter</th><th scope="col">Primary founding charter</th></tr>
+          </thead>
+          <tbody>
+            {nations.map((n) => (
+              <tr>
+                <td><a href={`/${n.slug}/`}>{n.name}</a></td>
+                <td>{n.charter}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">This central library stays on the umbrella domain. Each regional chapter keeps its own copy of its charter materials so it can stand alone after handover.</p>
+    </section>
   </div>
 </BaseLayout>

@@ -20,7 +20,7 @@ const folder = `${num}-${nation.slug}`;
 ---
 <BaseLayout
   title={nation.name}
-  description={`${nation.name} — ${nation.charter}. A chapter of JURIS, the Jurisdictional Unity Referendum of Indigenous Sovereigns.`}
+  description={`${nation.name} — ${nation.charter}. A chapter of JURIS, conducting a Referendum for Jurisdiction of Natural Law for Indigenous People through Common Law Constitutional Trial by Jury and Courts of Conscience.`}
   path={`/${nation.slug}/`}
 >
   <header class="page-head">
@@ -61,11 +61,22 @@ const folder = `${num}-${nation.slug}`;
     <Divider />
 
     <section class="section">
-      <h2>This chapter</h2>
+      <h2>This chapter &amp; referendum process</h2>
       <p>
-        {nation.name} is a chapter of JURIS Internatural. Like every chapter, it calls for jurisdictional
-        independence — not national independence, and not a bid for government — through Natural Law /
-        Common Law Courts of Conscience held by individuals and indigenous tribes.
+        {nation.name} is a chapter of JURIS Internatural. Like every chapter, it conducts a <strong>Referendum
+        for Jurisdiction of Natural Law for Indigenous People</strong> — calling for jurisdictional independence,
+        not national independence and not a bid for government, through Natural Law and Common Law
+        <a href="/courts-of-conscience/">Courts of Conscience</a> held by individuals and indigenous tribes.
+      </p>
+      <p>
+        In line with the <strong>Common Law Constitutional Trial by Jury</strong> set out in Lysander Spooner's
+        <em>An Essay on the Trial by Jury</em> (1852) and <em>Democracy Defined</em>, this chapter's referendum is
+        conducted by a Jury selected impartially by lot from the Indigenous people of the jurisdiction —
+        independent of statutory or state interference — judging both the facts and the law by unanimous conscience.
+        Trial by Jury is the process used to determine the claims in both the <strong>lawful realm</strong>
+        (Natural Law, Common Law, Constitution) and the <strong>legislative realm</strong> (statute, UN Rights),
+        and to challenge the fraud inflicted on the respective tribes, clans, and natural regions — a lawful
+        constitutional act of the people, not a state-licensed opinion poll.
       </p>
       <p class="note">
         The full summons for this chapter will be published here from the campaign materials
@@ -86,7 +97,7 @@ const folder = `${num}-${nation.slug}`;
 
     <nav class="pager" aria-label="Chapter navigation">
       {prev ? <a href={`/${prev.slug}/`}>← {prev.name}</a> : <a href="/nations/">← All chapters</a>}
-      {next ? <a href={`/${next.slug}/`}>{next.name} →</a> : <a href="/nations/">All chapters →</a>}
+      {next ? <a href={`/${next.slug}/`} >{next.name} →</a> : <a href="/nations/">All chapters →</a>}
     </nav>
   </div>
 </BaseLayout>
