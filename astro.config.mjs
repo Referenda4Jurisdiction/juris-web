@@ -1,10 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// JURIS Internatural umbrella site (jurisreferendum.org).
+// JURIS Internatural umbrella site (juris.earth).
 // Static output only: pre-rendered HTML/CSS served from Cloudflare Pages.
 export default defineConfig({
-  site: 'https://jurisreferendum.org',
+  site: 'https://juris.earth',
   output: 'static',
   trailingSlash: 'ignore',
   build: {

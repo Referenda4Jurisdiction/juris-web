@@ -3,7 +3,7 @@
 - **Chapter:** JURIS Éire (Ireland) (canonical order 03 of 15)
 - **Listed domain / path:** `juris.irish`
 - **Regional domain:** `juris.irish`
-- **Umbrella path:** `https://jurisreferendum.org/eire/`
+- **Umbrella path:** `https://juris.earth/eire/`
 - **Languages:** English, Irish (Gaeilge)
 
 ## What is in this folder
@@ -21,6 +21,6 @@ This folder is self-contained and does not import anything from the umbrella sit
 1. Copy this folder into a new repository, for example `juris-eire`, owned by the regional team.
 2. In the regional team's own Cloudflare account, create a Pages project (for example `juris-eire`) with no build command and output directory `site`.
 3. Attach `juris.irish` as the custom domain once the regional team controls that domain.
-4. On the umbrella domain, `jurisreferendum.org/eire/` can then link to, or redirect to, the regional site.
+4. On the umbrella domain, `juris.earth/eire/` can then link to, or redirect to, the regional site.
 
 Nothing is registered, purchased, or transferred without explicit confirmation from the people responsible.

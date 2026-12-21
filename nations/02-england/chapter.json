@@ -2,9 +2,9 @@
   "chapter": "JURIS England",
   "order": 2,
   "slug": "england",
-  "umbrellaPath": "https://jurisreferendum.org/england/",
+  "umbrellaPath": "https://juris.earth/england/",
   "regionalDomain": null,
-  "listedDomainOrPath": "jurisreferendum.org/england",
+  "listedDomainOrPath": "juris.earth/england",
   "languages": [
     {
       "code": "en",

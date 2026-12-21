@@ -31,7 +31,7 @@ for (const n of nations) {
   fs.mkdirSync(path.join(dir, 'content'), { recursive: true });
 
   const regional = n.nativeDomain || null;
-  const umbrellaPath = 'https://jurisreferendum.org/' + n.slug + '/';
+  const umbrellaPath = 'https://juris.earth/' + n.slug + '/';
   const config = {
     chapter: n.name,
     order: n.order,
@@ -74,7 +74,7 @@ for (const n of nations) {
     '    <div class="divider" role="presentation"><img src="assets/juris-divider.svg" width="480" height="48" alt="" /></div>\n' +
     '    <section class="section"><h2>This chapter</h2><p>' + esc(n.name) + ' calls for jurisdictional independence — not national independence, and not a bid for government — through Natural Law / Common Law Courts of Conscience held by individuals and indigenous tribes.</p>\n' +
     '    <p class="note">The full summons will be published here from the campaign materials' + (native.length ? ', in English and ' + esc(native.map((l) => l.name).join(' and ')) : ', in English') + '.</p></section>\n' +
-    '    <p class="standalone-note">Part of JURIS Internatural — <a href="https://jurisreferendum.org/">jurisreferendum.org</a>.</p>\n  </main>\n</body>\n</html>\n';
+    '    <p class="standalone-note">Part of JURIS Internatural — <a href="https://juris.earth/">juris.earth</a>.</p>\n  </main>\n</body>\n</html>\n';
   fs.writeFileSync(path.join(dir, 'site/index.html'), html);
 
   const readme = '# ' + n.name + ' — handover package\n\n' +
@@ -93,7 +93,7 @@ for (const n of nations) {
     '1. Copy this folder into a new repository, for example `juris-' + n.slug + '`, owned by the regional team.\n' +
     '2. In the regional team\'s own Cloudflare account, create a Pages project (for example `juris-' + n.slug + '`) with no build command and output directory `site`.\n' +
     (regional ? '3. Attach `' + regional + '` as the custom domain once the regional team controls that domain.\n' : '3. Attach the regional domain chosen by the chapter, if any.\n') +
-    '4. On the umbrella domain, `jurisreferendum.org/' + n.slug + '/` can then link to, or redirect to, the regional site.\n\n' +
+    '4. On the umbrella domain, `juris.earth/' + n.slug + '/` can then link to, or redirect to, the regional site.\n\n' +
     'Nothing is registered, purchased, or transferred without explicit confirmation from the people responsible.\n';
   fs.writeFileSync(path.join(dir, 'README.md'), readme);
   index.push({ dir: dirName, name: n.name, domain: n.domain });

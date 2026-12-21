@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { title, description, path = Astro.url.pathname, lang = 'en' } = Astro.props;
-const canonical = new URL(path, Astro.site ?? 'https://jurisreferendum.org').href;
+const canonical = new URL(path, Astro.site ?? 'https://juris.earth').href;
 const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns' : `${title} · JURIS`;
 
 const nav = [
@@ -74,7 +74,7 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
               <Emblem class="emblem emblem-sm" size={64} />
               <div>
                 <p class="footer-brand">JURIS</p>
-                <p>JURIS Internatural · jurisreferendum.org</p>
+                <p>JURIS Internatural · juris.earth</p>
               </div>
             </div>
             <p class="footer-trust">{t('footer.trust')}</p>

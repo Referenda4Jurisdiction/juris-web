@@ -1,14 +1,14 @@
 # Central JURIS materials
 
-All central JURIS materials live on the umbrella domain, **jurisreferendum.org**, with the central hubs on its subdomains:
+All central JURIS materials live on the umbrella domain, **juris.earth**, with the central hubs on its subdomains:
 
 | Hub | Planned subdomain | Preview path in this site | Source page |
 |---|---|---|---|
-| JURIS Internatural home | `jurisreferendum.org` | `/` | `src/pages/index.astro` |
-| Courts of Conscience | `courts.jurisreferendum.org` | `/courts-of-conscience/` | `src/pages/courts-of-conscience.astro` |
-| Legal library | `legal.jurisreferendum.org` | `/legal/` | `src/pages/legal.astro` |
-| Archive | `archive.jurisreferendum.org` | `/archive/` | `src/pages/archive.astro` |
-| Trust & governance | `jurisreferendum.org/trust-governance/` | `/trust-governance/` | `src/pages/trust-governance.astro` |
+| JURIS Internatural home | `juris.earth` | `/` | `src/pages/index.astro` |
+| Courts of Conscience | `courts.juris.earth` | `/courts-of-conscience/` | `src/pages/courts-of-conscience.astro` |
+| Legal library | `legal.juris.earth` | `/legal/` | `src/pages/legal.astro` |
+| Archive | `archive.juris.earth` | `/archive/` | `src/pages/archive.astro` |
+| Trust & governance | `juris.earth/trust-governance/` | `/trust-governance/` | `src/pages/trust-governance.astro` |
 
 Until the umbrella domain is registered and the subdomains are attached (only with Sukh's explicit confirmation), the hubs are served at their preview paths.
 

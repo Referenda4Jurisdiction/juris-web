@@ -56,7 +56,7 @@ export const nations: Nation[] = [
     name: 'JURIS England',
     shortName: 'England',
     place: 'England',
-    domain: 'jurisreferendum.org/england',
+    domain: 'juris.earth/england',
     charter:
       "King Alfred's Common Law and Doom Book, the 1100 Charter of Liberties, and Magna Carta (1215) & Charter of the Forest (1217)",
     piece: 'Piece 02 — Voice of Hereward the Wake',
@@ -110,7 +110,7 @@ export const nations: Nation[] = [
     name: 'JURIS Kernow (Cornwall)',
     shortName: 'Kernow',
     place: 'Cornwall · Kernow',
-    domain: 'jurisreferendum.org/kernow',
+    domain: 'juris.earth/kernow',
     charter: 'The Stannary Charter (1508) and the customary rights of Kernow',
     piece: 'Voice of Michael An Gof',
     languages: [
@@ -125,7 +125,7 @@ export const nations: Nation[] = [
     name: 'JURIS Ellan Vannin (Isle of Man)',
     shortName: 'Mannin',
     place: 'Isle of Man · Ellan Vannin',
-    domain: 'jurisreferendum.org/mannin',
+    domain: 'juris.earth/mannin',
     charter: "Tynwald's customary authority and the Breast Laws",
     piece: 'Voice of Illiam Dhone',
     languages: [
@@ -188,7 +188,7 @@ export const nations: Nation[] = [
     name: 'JURIS Picts',
     shortName: 'Picts',
     place: 'The Pictish peoples',
-    domain: 'jurisreferendum.org/picts',
+    domain: 'juris.earth/picts',
     charter: 'The northern customary self-rule of the Pictish peoples',
     piece: 'Voice of Bridei mac Bili',
     languages: [{ code: 'en', name: 'English (Pictish has no surviving written language)' }],
@@ -200,7 +200,7 @@ export const nations: Nation[] = [
     name: 'JURIS Gauls',
     shortName: 'Gauls',
     place: 'Gaul',
-    domain: 'jurisreferendum.org/gauls',
+    domain: 'juris.earth/gauls',
     charter: "Gaul's native customary heritage",
     piece: 'Voice of Vercingetorix',
     languages: [
@@ -215,7 +215,7 @@ export const nations: Nation[] = [
     name: 'JURIS Occitània (Cathars)',
     shortName: 'Occitània',
     place: 'Occitània',
-    domain: 'jurisreferendum.org/occitania',
+    domain: 'juris.earth/occitania',
     charter: 'The Occitan Furs (customary laws of Occitania)',
     piece: 'Voice of Raymond-Roger Trencavel',
     languages: [
@@ -230,7 +230,7 @@ export const nations: Nation[] = [
     name: 'JURIS Celtiberians (incl. Galicia)',
     shortName: 'Celtiberians',
     place: 'Celtiberia & Galicia',
-    domain: 'juris.gal / jurisreferendum.org/celtiberians',
+    domain: 'juris.gal / juris.earth/celtiberians',
     nativeDomain: 'juris.gal',
     charter: 'Celtiberian customary law and the local Fueros',
     piece: 'Voice of Viriathus',
@@ -247,7 +247,7 @@ export const nations: Nation[] = [
     name: 'JURIS Lepontii',
     shortName: 'Lepontii',
     place: 'The Alpine valleys',
-    domain: 'jurisreferendum.org/lepontii',
+    domain: 'juris.earth/lepontii',
     charter: 'Lepontic customary sovereignty and the valley compacts',
     piece: 'Voice of the Alpine Chieftain',
     languages: [
@@ -262,7 +262,7 @@ export const nations: Nation[] = [
     name: 'JURIS Galatians',
     shortName: 'Galatians',
     place: 'Galatia',
-    domain: 'jurisreferendum.org/galatians',
+    domain: 'juris.earth/galatians',
     charter: "The Drynemeton's customary self-rule",
     piece: 'Voice of Ortiagon',
     languages: [

@@ -1,9 +1,9 @@
 # JURIS Lepontii — handover package
 
 - **Chapter:** JURIS Lepontii (canonical order 14 of 15)
-- **Listed domain / path:** `jurisreferendum.org/lepontii`
-- **Regional domain:** none listed — served at `https://jurisreferendum.org/lepontii/`
-- **Umbrella path:** `https://jurisreferendum.org/lepontii/`
+- **Listed domain / path:** `juris.earth/lepontii`
+- **Regional domain:** none listed — served at `https://juris.earth/lepontii/`
+- **Umbrella path:** `https://juris.earth/lepontii/`
 - **Languages:** English, Italian (Italiano)
 
 ## What is in this folder
@@ -21,6 +21,6 @@ This folder is self-contained and does not import anything from the umbrella sit
 1. Copy this folder into a new repository, for example `juris-lepontii`, owned by the regional team.
 2. In the regional team's own Cloudflare account, create a Pages project (for example `juris-lepontii`) with no build command and output directory `site`.
 3. Attach the regional domain chosen by the chapter, if any.
-4. On the umbrella domain, `jurisreferendum.org/lepontii/` can then link to, or redirect to, the regional site.
+4. On the umbrella domain, `juris.earth/lepontii/` can then link to, or redirect to, the regional site.
 
 Nothing is registered, purchased, or transferred without explicit confirmation from the people responsible.

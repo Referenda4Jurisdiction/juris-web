@@ -1,9 +1,9 @@
 # JURIS Kernow (Cornwall) — handover package
 
 - **Chapter:** JURIS Kernow (Cornwall) (canonical order 05 of 15)
-- **Listed domain / path:** `jurisreferendum.org/kernow`
-- **Regional domain:** none listed — served at `https://jurisreferendum.org/kernow/`
-- **Umbrella path:** `https://jurisreferendum.org/kernow/`
+- **Listed domain / path:** `juris.earth/kernow`
+- **Regional domain:** none listed — served at `https://juris.earth/kernow/`
+- **Umbrella path:** `https://juris.earth/kernow/`
 - **Languages:** English, Cornish (Kernewek)
 
 ## What is in this folder
@@ -21,6 +21,6 @@ This folder is self-contained and does not import anything from the umbrella sit
 1. Copy this folder into a new repository, for example `juris-kernow`, owned by the regional team.
 2. In the regional team's own Cloudflare account, create a Pages project (for example `juris-kernow`) with no build command and output directory `site`.
 3. Attach the regional domain chosen by the chapter, if any.
-4. On the umbrella domain, `jurisreferendum.org/kernow/` can then link to, or redirect to, the regional site.
+4. On the umbrella domain, `juris.earth/kernow/` can then link to, or redirect to, the regional site.
 
 Nothing is registered, purchased, or transferred without explicit confirmation from the people responsible.

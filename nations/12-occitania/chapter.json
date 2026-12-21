@@ -2,9 +2,9 @@
   "chapter": "JURIS Occitània (Cathars)",
   "order": 12,
   "slug": "occitania",
-  "umbrellaPath": "https://jurisreferendum.org/occitania/",
+  "umbrellaPath": "https://juris.earth/occitania/",
   "regionalDomain": null,
-  "listedDomainOrPath": "jurisreferendum.org/occitania",
+  "listedDomainOrPath": "juris.earth/occitania",
   "languages": [
     {
       "code": "en",

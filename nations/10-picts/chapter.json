@@ -2,9 +2,9 @@
   "chapter": "JURIS Picts",
   "order": 10,
   "slug": "picts",
-  "umbrellaPath": "https://jurisreferendum.org/picts/",
+  "umbrellaPath": "https://juris.earth/picts/",
   "regionalDomain": null,
-  "listedDomainOrPath": "jurisreferendum.org/picts",
+  "listedDomainOrPath": "juris.earth/picts",
   "languages": [
     {
       "code": "en",

@@ -1,9 +1,9 @@
 # JURIS Gauls — handover package
 
 - **Chapter:** JURIS Gauls (canonical order 11 of 15)
-- **Listed domain / path:** `jurisreferendum.org/gauls`
-- **Regional domain:** none listed — served at `https://jurisreferendum.org/gauls/`
-- **Umbrella path:** `https://jurisreferendum.org/gauls/`
+- **Listed domain / path:** `juris.earth/gauls`
+- **Regional domain:** none listed — served at `https://juris.earth/gauls/`
+- **Umbrella path:** `https://juris.earth/gauls/`
 - **Languages:** English, French (Français)
 
 ## What is in this folder
@@ -21,6 +21,6 @@ This folder is self-contained and does not import anything from the umbrella sit
 1. Copy this folder into a new repository, for example `juris-gauls`, owned by the regional team.
 2. In the regional team's own Cloudflare account, create a Pages project (for example `juris-gauls`) with no build command and output directory `site`.
 3. Attach the regional domain chosen by the chapter, if any.
-4. On the umbrella domain, `jurisreferendum.org/gauls/` can then link to, or redirect to, the regional site.
+4. On the umbrella domain, `juris.earth/gauls/` can then link to, or redirect to, the regional site.
 
 Nothing is registered, purchased, or transferred without explicit confirmation from the people responsible.

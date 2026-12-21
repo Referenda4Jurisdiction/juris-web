@@ -2,7 +2,7 @@
 
 Static website for **JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns**.
 
-- Umbrella: **JURIS Internatural** — `jurisreferendum.org`
+- Umbrella: **JURIS Internatural** — `juris.earth`
 - Programme: **JURIS Courts of Conscience**
 - Stack: [Astro](https://astro.build) (static output) on **Cloudflare Pages**, source on **GitHub**
 
@@ -14,10 +14,10 @@ This is the starter site: the internatural umbrella homepage, a directory of all
 
 | Central hub | Planned subdomain | Preview path |
 |---|---|---|
-| Home | `jurisreferendum.org` | `/` |
-| Courts of Conscience | `courts.jurisreferendum.org` | `/courts-of-conscience/` |
-| Legal library | `legal.jurisreferendum.org` | `/legal/` |
-| Archive | `archive.jurisreferendum.org` | `/archive/` |
+| Home | `juris.earth` | `/` |
+| Courts of Conscience | `courts.juris.earth` | `/courts-of-conscience/` |
+| Legal library | `legal.juris.earth` | `/legal/` |
+| Archive | `archive.juris.earth` | `/archive/` |
 
 **Regional nation sites** are kept cleanly separable, so each regional domain and site can be handed over directly to the local teams, chiefs, or people running their own jurisdiction:
 
