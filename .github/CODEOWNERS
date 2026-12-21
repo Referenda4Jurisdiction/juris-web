@@ -1,0 +1,29 @@
+# JURIS code owners (template)
+#
+# Replace the placeholder teams with real GitHub teams once a JURIS organisation
+# exists. Until then, the repository owner reviews every change.
+
+*                                   @Referenda4Jurisdiction
+
+# Shared design system and site configuration
+/src/layouts/                       @Referenda4Jurisdiction
+/src/components/                    @Referenda4Jurisdiction
+/src/i18n/                          @Referenda4Jurisdiction
+
+# Nation chapters — one reviewer team per chapter when chapter editors are appointed
+/src/data/nations.ts                @Referenda4Jurisdiction
+# /src/content/nations/01-alba-scotland/       @juris-alba
+# /src/content/nations/02-england/             @juris-england
+# /src/content/nations/03-eire-ireland/        @juris-eire
+# /src/content/nations/04-cymru-wales/         @juris-cymru
+# /src/content/nations/05-kernow-cornwall/     @juris-kernow
+# /src/content/nations/06-ellan-vannin/        @juris-mannin
+# /src/content/nations/07-breizh-brittany/     @juris-breizh
+# /src/content/nations/08-euskal-herria/       @juris-euskal-herria
+# /src/content/nations/09-catalunya-valencia/  @juris-catalunya
+# /src/content/nations/10-picts/               @juris-picts
+# /src/content/nations/11-gauls/               @juris-gauls
+# /src/content/nations/12-occitania/           @juris-occitania
+# /src/content/nations/13-celtiberians/        @juris-celtiberians
+# /src/content/nations/14-lepontii/            @juris-lepontii
+# /src/content/nations/15-galatians/           @juris-galatians

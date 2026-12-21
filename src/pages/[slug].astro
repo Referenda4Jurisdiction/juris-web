@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nations, type Nation } from '../data/nations';
+
+export function getStaticPaths() {
+  return nations.map((nation) => ({
+    params: { slug: nation.slug },
+    props: { nation },
+  }));
+}
+
+interface Props { nation: Nation }
+const { nation } = Astro.props;
+const num = String(nation.order).padStart(2, '0');
+const prev = nations.find((n) => n.order === nation.order - 1);
+const next = nations.find((n) => n.order === nation.order + 1);
+const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
+---
+<BaseLayout
+  title={nation.name}
+  description={`${nation.name} — ${nation.charter}. A chapter of JURIS, the Jurisdictional Unity Referendum of Indigenous Sovereigns.`}
+  path={`/${nation.slug}/`}
+>
+  <div class="wrap">
+    <p class="crumb"><a href="/nations/">← All nation chapters</a></p>
+    <p class="eyebrow">Chapter {num} of 15{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
+    <h1>{nation.name}</h1>
+    <p class="lead">{nation.place}</p>
+
+    <dl class="meta-list">
+      <div>
+        <dt>Domain / path</dt>
+        <dd><code>{nation.domain}</code></dd>
+      </div>
+      <div>
+        <dt>Primary founding charter</dt>
+        <dd>{nation.charter}</dd>
+      </div>
+      <div>
+        <dt>Summons</dt>
+        <dd>{nation.piece}</dd>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>{nation.languages.map((l) => l.name).join(' · ')}</dd>
+      </div>
+    </dl>
+
+    {nation.distinction && (
+      <section class="section">
+        <h2>Historical distinction</h2>
+        <p>{nation.distinction}</p>
+      </section>
+    )}
+
+    <section class="section">
+      <h2>This chapter</h2>
+      <p>
+        {nation.name} is a chapter of JURIS International. Like every chapter, it calls for jurisdictional
+        independence — not national independence, and not a bid for government — through Natural Law /
+        Common Law Courts of Conscience held by individuals and indigenous tribes.
+      </p>
+      <p class="note">
+        The full summons for this chapter will be published here from the campaign materials
+        {nativeLangs.length > 0
+          ? `, in English and ${nativeLangs.map((l) => l.name).join(' and ')}.`
+          : ', in English.'}
+      </p>
+      {nativeLangs.length > 0 && (
+        <p class="note">Native-language edition coming soon: {nativeLangs.map((l) => `${l.name} (/${nation.slug}/${l.code}/)`).join(', ')}.</p>
+      )}
+    </section>
+
+    <nav class="pager" aria-label="Chapter navigation">
+      {prev ? <a href={`/${prev.slug}/`}>← {prev.name}</a> : <a href="/nations/">← All chapters</a>}
+      {next ? <a href={`/${next.slug}/`}>{next.name} →</a> : <a href="/nations/">All chapters →</a>}
+    </nav>
+  </div>
+</BaseLayout>

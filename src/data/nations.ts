@@ -1,0 +1,278 @@
+// JURIS nation chapters — canonical order, taken from /workspace/JURIS/README.md
+// and each chapter's SUB-BRAND.md. Do not add claims that are not in the campaign files.
+
+export interface Nation {
+  /** Canonical order, 1–15 */
+  order: number;
+  /** URL slug on the umbrella site, e.g. /alba */
+  slug: string;
+  /** Chapter name */
+  name: string;
+  /** Short display name used in navigation */
+  shortName: string;
+  /** Native-language / English place name pairing */
+  place: string;
+  /** Domain or path as listed in the JURIS README */
+  domain: string;
+  /** Standalone native-nation domain, if the chapter has one */
+  nativeDomain?: string;
+  /** Primary founding charter */
+  charter: string;
+  /** Campaign piece and its voice */
+  piece: string;
+  /** Languages the chapter's summons is written in */
+  languages: { code: string; name: string }[];
+  /** Four Nations part, where applicable */
+  fourNationsPart?: string;
+  /** Historical distinction note (Four Nations chapters) */
+  distinction?: string;
+  /** Content folder in the JURIS project */
+  folder: string;
+}
+
+export const nations: Nation[] = [
+  {
+    order: 1,
+    slug: 'alba',
+    name: 'JURIS Alba (Scotland)',
+    shortName: 'Alba',
+    place: 'Scotland · Alba',
+    domain: 'juris.scot',
+    nativeDomain: 'juris.scot',
+    charter: 'Scots customary law, the Declaration of Arbroath (1320), and the Claim of Right (1689)',
+    piece: 'Piece 01 — Voice of William Wallace',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'gd', name: 'Scottish Gaelic (Gàidhlig)' },
+    ],
+    fourNationsPart: 'Four Nations · Part 1 of 4',
+    distinction:
+      'Scottish resistance was never against the ordinary English people, who were conquered first by the foreign Norman invaders of 1066; it was against the Anglo-Norman feudal Crown and the later 1688/1694 Crown Corporation apparatus. Distinct from Ireland (Part 3, Brehon Law) and Wales (Part 4, Cyfraith Hywel).',
+    folder: '01-JURIS-Nations/01-JURIS-Alba-Scotland/',
+  },
+  {
+    order: 2,
+    slug: 'england',
+    name: 'JURIS England',
+    shortName: 'England',
+    place: 'England',
+    domain: 'jurisreferendum.org/england',
+    charter:
+      "King Alfred's Common Law and Doom Book, the 1100 Charter of Liberties, and Magna Carta (1215) & Charter of the Forest (1217)",
+    piece: 'Piece 02 — Voice of Hereward the Wake',
+    languages: [{ code: 'en', name: 'English' }],
+    fourNationsPart: 'Four Nations · Part 2 of 4',
+    distinction:
+      "Ordinary English people were not the conquerors of Scotland, Ireland, or Wales — England herself was the very first victim of the foreign Norman invaders of 1066, before the Anglo-Norman Crown and the 1688/1694 City of London apparatus wore England's name as a false flag while enclosing England's own commons.",
+    folder: '01-JURIS-Nations/02-JURIS-England/',
+  },
+  {
+    order: 3,
+    slug: 'eire',
+    name: 'JURIS Éire (Ireland)',
+    shortName: 'Éire',
+    place: 'Ireland · Éire',
+    domain: 'juris.irish',
+    nativeDomain: 'juris.irish',
+    charter: 'Brehon Law (Fénechas / Dlí na mBreithiún) and the High Kingship of Ireland',
+    piece: 'Piece 03 — Voice of Hugh O\'Neill',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'ga', name: 'Irish (Gaeilge)' },
+    ],
+    fourNationsPart: 'Four Nations · Part 3 of 4',
+    distinction:
+      'Irish patriots never fought the ordinary English people, who were conquered first by the foreign Norman invaders of 1066 before that same Anglo-Norman feudal machine launched the 1171 invasion of Ireland under Laudabiliter and later imposed the 1800 Act of Union and 1921 partition. Distinct from Scotland (Part 1, Declaration of Arbroath).',
+    folder: '01-JURIS-Nations/03-JURIS-Eire-Ireland/',
+  },
+  {
+    order: 4,
+    slug: 'cymru',
+    name: 'JURIS Cymru (Wales)',
+    shortName: 'Cymru',
+    place: 'Wales · Cymru',
+    domain: 'juris.cymru',
+    nativeDomain: 'juris.cymru',
+    charter: "Cyfraith Hywel (the Laws of Hywel Dda) and Cymru's native title",
+    piece: 'Piece 04 — Voice of Owain Glyndŵr',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'cy', name: 'Welsh (Cymraeg)' },
+    ],
+    fourNationsPart: 'Four Nations · Part 4 of 4',
+    distinction:
+      'Welsh resistance was never against the ordinary English people, who were conquered first by the foreign Norman invaders of 1066 before the Anglo-Norman Crown struck down Prince Llywelyn ap Gruffudd in 1282 and imposed the Statute of Rhuddlan (1284) and the Laws in Wales Acts (1535–1542). Distinct from Scotland (Part 1), England (Part 2), and Ireland (Part 3).',
+    folder: '01-JURIS-Nations/04-JURIS-Cymru-Wales/',
+  },
+  {
+    order: 5,
+    slug: 'kernow',
+    name: 'JURIS Kernow (Cornwall)',
+    shortName: 'Kernow',
+    place: 'Cornwall · Kernow',
+    domain: 'jurisreferendum.org/kernow',
+    charter: 'The Stannary Charter (1508) and the customary rights of Kernow',
+    piece: 'Voice of Michael An Gof',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'kw', name: 'Cornish (Kernewek)' },
+    ],
+    folder: '01-JURIS-Nations/05-JURIS-Kernow-Cornwall/',
+  },
+  {
+    order: 6,
+    slug: 'mannin',
+    name: 'JURIS Ellan Vannin (Isle of Man)',
+    shortName: 'Mannin',
+    place: 'Isle of Man · Ellan Vannin',
+    domain: 'jurisreferendum.org/mannin',
+    charter: "Tynwald's customary authority and the Breast Laws",
+    piece: 'Voice of Illiam Dhone',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'gv', name: 'Manx (Gaelg)' },
+    ],
+    folder: '01-JURIS-Nations/06-JURIS-Ellan-Vannin-Isle-of-Man/',
+  },
+  {
+    order: 7,
+    slug: 'breizh',
+    name: 'JURIS Breizh (Brittany)',
+    shortName: 'Breizh',
+    place: 'Brittany · Breizh',
+    domain: 'juris.bzh',
+    nativeDomain: 'juris.bzh',
+    charter: 'The Custom of Brittany and the guarantees of the 1532 Treaty of Union',
+    piece: 'Voice of Nominoë',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'br', name: 'Breton (Brezhoneg)' },
+    ],
+    folder: '01-JURIS-Nations/07-JURIS-Breizh-Brittany/',
+  },
+  {
+    order: 8,
+    slug: 'euskal-herria',
+    name: 'JURIS Euskal Herria (Basque Country)',
+    shortName: 'Euskal Herria',
+    place: 'Basque Country · Euskal Herria',
+    domain: 'juris.eus',
+    nativeDomain: 'juris.eus',
+    charter: 'The sworn Foruak (Fueros) and the oath of Gernika (Batzar Nagusiak)',
+    piece: 'Voice of the Defender of Gernika',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'eu', name: 'Basque (Euskara)' },
+    ],
+    folder: '01-JURIS-Nations/08-JURIS-Euskal-Herria-Basque-Country/',
+  },
+  {
+    order: 9,
+    slug: 'catalunya',
+    name: 'JURIS Catalunya & València',
+    shortName: 'Catalunya',
+    place: 'Catalunya & València',
+    domain: 'juris.cat',
+    nativeDomain: 'juris.cat',
+    charter: 'The Usatges de Barcelona, the Constitucions de Catalunya and the Furs de València',
+    piece: 'Voice of Rafael Casanova',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'ca', name: 'Catalan (Català)' },
+    ],
+    folder: '01-JURIS-Nations/09-JURIS-Catalunya-Valencia/',
+  },
+  {
+    order: 10,
+    slug: 'picts',
+    name: 'JURIS Picts',
+    shortName: 'Picts',
+    place: 'The Pictish peoples',
+    domain: 'jurisreferendum.org/picts',
+    charter: 'The northern customary self-rule of the Pictish peoples',
+    piece: 'Voice of Bridei mac Bili',
+    languages: [{ code: 'en', name: 'English (Pictish has no surviving written language)' }],
+    folder: '01-JURIS-Nations/10-JURIS-Picts/',
+  },
+  {
+    order: 11,
+    slug: 'gauls',
+    name: 'JURIS Gauls',
+    shortName: 'Gauls',
+    place: 'Gaul',
+    domain: 'jurisreferendum.org/gauls',
+    charter: "Gaul's native customary heritage",
+    piece: 'Voice of Vercingetorix',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'fr', name: 'French (Français)' },
+    ],
+    folder: '01-JURIS-Nations/11-JURIS-Gauls/',
+  },
+  {
+    order: 12,
+    slug: 'occitania',
+    name: 'JURIS Occitània (Cathars)',
+    shortName: 'Occitània',
+    place: 'Occitània',
+    domain: 'jurisreferendum.org/occitania',
+    charter: 'The Occitan Furs (customary laws of Occitania)',
+    piece: 'Voice of Raymond-Roger Trencavel',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'oc', name: 'Occitan' },
+    ],
+    folder: '01-JURIS-Nations/12-JURIS-Occitania-Cathars/',
+  },
+  {
+    order: 13,
+    slug: 'celtiberians',
+    name: 'JURIS Celtiberians (incl. Galicia)',
+    shortName: 'Celtiberians',
+    place: 'Celtiberia & Galicia',
+    domain: 'juris.gal / jurisreferendum.org/celtiberians',
+    nativeDomain: 'juris.gal',
+    charter: 'Celtiberian customary law and the local Fueros',
+    piece: 'Voice of Viriathus',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'es', name: 'Spanish (Español)' },
+      { code: 'gl', name: 'Galician (Galego)' },
+    ],
+    folder: '01-JURIS-Nations/13-JURIS-Celtiberians/',
+  },
+  {
+    order: 14,
+    slug: 'lepontii',
+    name: 'JURIS Lepontii',
+    shortName: 'Lepontii',
+    place: 'The Alpine valleys',
+    domain: 'jurisreferendum.org/lepontii',
+    charter: 'Lepontic customary sovereignty and the valley compacts',
+    piece: 'Voice of the Alpine Chieftain',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'it', name: 'Italian (Italiano)' },
+    ],
+    folder: '01-JURIS-Nations/14-JURIS-Lepontii/',
+  },
+  {
+    order: 15,
+    slug: 'galatians',
+    name: 'JURIS Galatians',
+    shortName: 'Galatians',
+    place: 'Galatia',
+    domain: 'jurisreferendum.org/galatians',
+    charter: "The Drynemeton's customary self-rule",
+    piece: 'Voice of Ortiagon',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'tr', name: 'Turkish (Türkçe)' },
+    ],
+    folder: '01-JURIS-Nations/15-JURIS-Galatians/',
+  },
+];
+
+export function nationPath(slug: string): string {
+  return `/${slug}/`;
+}

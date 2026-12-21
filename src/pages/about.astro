@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nations } from '../data/nations';
+---
+<BaseLayout
+  title="About & architecture"
+  description="How JURIS is organised: the international umbrella, the fifteen nation chapters, and the static web architecture behind jurisreferendum.org."
+  path="/about/"
+>
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1>About JURIS &amp; the site architecture</h1>
+    <p class="lead">
+      JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns (said “JOO-riss”).
+      Programme name: JURIS Courts of Conscience. Umbrella: JURIS International, jurisreferendum.org.
+    </p>
+
+    <section class="section split">
+      <div class="panel">
+        <h2>Brand architecture</h2>
+        <p><strong>JURIS International</strong> — the international umbrella: one shared campaign, one shared case, one shared call to patriots everywhere.</p>
+        <p><strong>JURIS Nations</strong> — one sub-brand per nation or people, with a tailored summons in English and, where one exists, in its native language, anchored in that people's own unbroken founding charter.</p>
+        <p><strong>JURIS Courts of Conscience</strong> — the programme name for the courts held inside each nation.</p>
+      </div>
+      <div class="panel">
+        <h2>How this site is built</h2>
+        <p>A static Astro site in one repository, <code>juris-web</code>, served from Cloudflare Pages. Pages are pre-rendered HTML and CSS, with no database and no server-side application.</p>
+        <p>Nation chapters live at paths on the umbrella site, such as <code>/alba/</code>, <code>/england/</code>, <code>/cymru/</code> and <code>/eire/</code>. Native-nation domains can later point at, or redirect to, those paths.</p>
+        <p>Interface strings start in English, with locale files ready for the native and regional languages of the chapters.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Chapters, domains and paths</h2>
+      <ul class="nation-grid">
+        {nations.map((n) => (
+          <li>
+            <a class="nation-card" href={`/${n.slug}/`}>
+              <span class="nation-order">{String(n.order).padStart(2, '0')}</span>
+              <h3>{n.name}</h3>
+              <p class="nation-domain">{n.domain}</p>
+              <p class="nation-place">jurisreferendum.org/{n.slug}/</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

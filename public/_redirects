@@ -1,0 +1,21 @@
+# Cloudflare Pages redirects for JURIS.
+# Format: <source> <destination> <status>
+# Convenience aliases for chapter paths.
+
+/scotland        /alba/          301
+/scotland/       /alba/          301
+/ireland         /eire/          301
+/ireland/        /eire/          301
+/wales           /cymru/         301
+/wales/          /cymru/         301
+/cornwall        /kernow/        301
+/cornwall/       /kernow/        301
+/isle-of-man     /mannin/        301
+/isle-of-man/    /mannin/        301
+/ellan-vannin    /mannin/        301
+/brittany        /breizh/        301
+/brittany/       /breizh/        301
+/basque          /euskal-herria/ 301
+/basque/         /euskal-herria/ 301
+/catalonia       /catalunya/     301
+/galicia         /celtiberians/  301

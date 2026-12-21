@@ -1,0 +1,19 @@
+{
+  "name": "juris-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns umbrella & native-nation static web platform",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

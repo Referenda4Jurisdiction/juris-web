@@ -1,0 +1,16 @@
+---
+import type { Nation } from '../data/nations';
+
+interface Props { nation: Nation }
+const { nation } = Astro.props;
+const num = String(nation.order).padStart(2, '0');
+---
+<li>
+  <a class="nation-card" href={`/${nation.slug}/`}>
+    <span class="nation-order">{num}{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</span>
+    <h3>{nation.name}</h3>
+    <p class="nation-place">{nation.place}</p>
+    <p class="nation-domain">{nation.domain}</p>
+    <p class="nation-charter">{nation.charter}</p>
+  </a>
+</li>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NationCard from '../components/NationCard.astro';
+import { nations } from '../data/nations';
+---
+<BaseLayout
+  title="JURIS"
+  description="JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns. An international campaign for jurisdictional independence in each nation, through Natural Law and Common Law Courts of Conscience."
+  path="/"
+>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">JURIS International · jurisreferendum.org</p>
+      <h1>Jurisdictional independence in each nation</h1>
+      <p class="lead">
+        JURIS — the Jurisdictional Unity Referendum of Indigenous Sovereigns — is an international campaign
+        for jurisdictional independence in each nation. It is not national independence, and not a bid for government.
+      </p>
+      <p class="hero-kicker">One shared campaign. One shared case. One shared call to patriots everywhere.</p>
+      <ul class="pillars">
+        <li><strong>One Common Law</strong><span>Lawful judgement under the Common Law.</span></li>
+        <li><strong>Trial by Jury</strong><span>Twelve equals as the only lawful judges.</span></li>
+        <li><strong>The right to bear arms</strong><span>The defence of home and person.</span></li>
+        <li><strong>Private trust law</strong><span>Protecting autonomy over mind, body and property.</span></li>
+      </ul>
+    </section>
+
+    <section class="section split" aria-labelledby="what-heading">
+      <div>
+        <h2 id="what-heading">What JURIS sets out to do</h2>
+        <p>
+          The aim is for individuals, standing on Natural Law, together with the indigenous tribes, to hold
+          Natural Law / Common Law courts of conscience. Those courts exist to undo the fraud put in place by
+          the empires, in particular from the Act of Union 1707 onwards — and, where Natural Law can be traced
+          further back than 1707, to go back further still.
+        </p>
+        <p>
+          The international umbrella follows the Punjab referendum model of a scattered people voting across
+          every border: one campaign, carried by each people in its own name and its own language.
+        </p>
+      </div>
+      <aside class="panel" aria-labelledby="arch-heading">
+        <h2 id="arch-heading">Umbrella and nations</h2>
+        <p>
+          <strong>JURIS International</strong> is the umbrella at jurisreferendum.org.
+          <strong>JURIS Nations</strong> is one chapter per nation or people, each anchored in that people's own
+          unbroken founding charter.
+        </p>
+        <p>
+          The Four Nations are kept as four discrete parts, in canonical order: Scotland (Alba), England,
+          Ireland (Éire) and Wales (Cymru).
+        </p>
+        <p><a href="/about/">Read the site architecture</a></p>
+      </aside>
+    </section>
+
+    <section class="section" id="nations" aria-labelledby="nations-heading">
+      <div class="section-head">
+        <p class="eyebrow">Fifteen chapters</p>
+        <h2 id="nations-heading">The nation chapters</h2>
+        <p class="lead">
+          Each chapter has a tailored summons in English and, where one exists, in its native language,
+          grounded in that people's own customary law and founding charter.
+        </p>
+      </div>
+      <ul class="nation-grid">
+        {nations.map((nation) => <NationCard nation={nation} />)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
