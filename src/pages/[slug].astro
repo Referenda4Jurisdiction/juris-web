@@ -16,7 +16,6 @@ const num = String(nation.order).padStart(2, '0');
 const prev = nations.find((n) => n.order === nation.order - 1);
 const next = nations.find((n) => n.order === nation.order + 1);
 const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
-const folder = `${num}-${nation.slug}`;
 ---
 <BaseLayout
   title={nation.name}
@@ -89,8 +88,7 @@ const folder = `${num}-${nation.slug}`;
       )}
       {nation.nativeDomain && (
         <p class="note">
-          Regional domain <code>{nation.nativeDomain}</code> is kept separable: this chapter's content lives in
-          <code>nations/{folder}/</code> in the repository, ready to be handed over as its own site.
+          Regional domain <code>{nation.nativeDomain}</code> is held separately, so this chapter can be entrusted to its own people to run as their own jurisdiction.
         </p>
       )}
     </section>
