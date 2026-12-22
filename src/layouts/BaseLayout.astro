@@ -18,6 +18,7 @@ const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referendum
 const nav = [
   { href: '/', label: t('nav.home'), match: (p: string) => p === '/' },
   { href: '/trial-by-jury/', label: t('nav.trialByJury'), match: (p: string) => p.startsWith('/trial-by-jury') },
+  { href: '/right-to-self-determination/', label: t('nav.selfDetermination'), match: (p: string) => p.startsWith('/right-to-self-determination') },
   { href: '/courts-of-conscience/', label: t('nav.courts'), match: (p: string) => p.startsWith('/courts-of-conscience') },
   { href: '/juris-regions/', label: t('nav.nations'), match: (p: string) => p.startsWith('/juris-regions') },
   { href: '/legal/', label: t('nav.legal'), match: (p: string) => p.startsWith('/legal') },
@@ -86,6 +87,7 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
             <ul class="footer-links">
               <li><a href="/">Home</a></li>
               <li><a href="/trial-by-jury/">Authentic Trial by Jury</a></li>
+              <li><a href="/right-to-self-determination/">Right to Self-Determination</a></li>
               <li><a href="/courts-of-conscience/">Courts of Conscience</a></li>
               <li><a href="/legal/">Charters &amp; Law</a></li>
               <li><a href="/trust-governance/">Trust &amp; Stewardship</a></li>

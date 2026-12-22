@@ -425,6 +425,23 @@ code {
 }
 .meta-list dd { margin: var(--s-1) 0 0; }
 
+/* ---------- Tenets bulleted list ---------- */
+.tenets-list {
+  margin: var(--s-4) 0;
+  padding: 0 0 0 var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+}
+.tenets-list li {
+  padding-left: var(--s-1);
+}
+.tenets-list li::marker {
+  color: var(--gold);
+}
+.tenets-list strong {
+  color: var(--navy);
+}
+
 .crumb { margin: 0 0 var(--s-3); font-size: 0.92rem; }
 .crumb a { text-decoration: none; }
 
