@@ -907,3 +907,34 @@ th {
   .region-nav-panel { right: auto; left: 0; min-width: 16rem; }
   [dir="rtl"] .region-nav-panel { left: auto; right: 0; }
 }
+
+/* ---------- Pentagon Historic Records (Sacred Geometry phi = 1.618, Zero-JS) ---------- */
+.pentagon-head { display: grid; grid-template-columns: auto 1fr; gap: 1.618rem; align-items: center; margin-bottom: 1.618rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line, #d8d3c8); }
+.pentagon-emblem { width: 5.5rem; height: 5.5rem; display: block; flex-shrink: 0; }
+.pentagon-head-copy h2 { margin-top: 0.25rem; margin-bottom: 0.5rem; }
+.pentagon-head-copy p:last-child { margin-bottom: 0; max-width: 54rem; }
+.pentagon-stack { display: grid; gap: 0.85rem; }
+.pentagon-panel { background: var(--white, #ffffff); border: 1px solid var(--line, #d8d3c8); border-left: 4px solid var(--gold, #b08d57); }
+[dir="rtl"] .pentagon-panel { border-left: 1px solid var(--line, #d8d3c8); border-right: 4px solid var(--gold, #b08d57); }
+.pentagon-panel[open] { border-left-color: var(--navy, #0a2240); box-shadow: 0 4px 16px rgba(10, 34, 64, 0.06); }
+[dir="rtl"] .pentagon-panel[open] { border-left-color: var(--line, #d8d3c8); border-right-color: var(--navy, #0a2240); }
+.pentagon-summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem 1.25rem; align-items: baseline; padding: 1rem 1.25rem; background: var(--ivory, #f8f7f4); user-select: none; }
+.pentagon-summary::-webkit-details-marker { display: none; }
+.pentagon-summary:hover { background: #f1eee6; }
+.pentagon-num { font-family: var(--serif, Georgia, serif); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold, #b08d57); white-space: nowrap; }
+.pentagon-title { font-family: var(--serif, Georgia, serif); font-size: 1.08rem; font-weight: 600; color: var(--navy, #0a2240); }
+.pentagon-meta { font-size: 0.8rem; color: var(--muted, #5c6370); white-space: nowrap; }
+.pentagon-body { padding: 1.15rem 1.35rem 1.35rem; border-top: 1px solid var(--line, #d8d3c8); }
+.pentagon-body .resource-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.68rem; }
+.pentagon-body .resource-list li { padding-bottom: 0.68rem; border-bottom: 1px solid rgba(216, 211, 200, 0.55); line-height: 1.55; }
+.pentagon-body .resource-list li:last-child { padding-bottom: 0; border-bottom: none; }
+.pentagon-body .resource-meta { display: block; margin-top: 0.2rem; font-size: 0.88rem; color: var(--muted, #5c6370); }
+.pentagon-covenant { font-family: var(--serif, Georgia, serif); font-size: 1.06rem; line-height: 1.618; color: var(--navy, #0a2240); margin: 0 0 1rem; }
+.pentagon-links, .pentagon-native-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 0; }
+.pentagon-btn { display: inline-block; padding: 0.55rem 1.05rem; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; color: var(--navy, #0a2240); border: 1px solid var(--gold, #b08d57); background: var(--ivory, #f8f7f4); }
+.pentagon-btn:hover { background: var(--navy, #0a2240); color: var(--white, #ffffff); border-color: var(--navy, #0a2240); }
+.pentagon-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.pentagon-mini-card { background: var(--white, #ffffff); border: 1px solid var(--line, #d8d3c8); border-top: 3px solid var(--gold, #b08d57); padding: 1rem 1.15rem; }
+.pentagon-mini-card h3 { font-family: var(--serif, Georgia, serif); font-size: 0.92rem; letter-spacing: 0.05em; color: var(--navy, #0a2240); margin: 0 0 0.45rem; }
+.pentagon-mini-card p { margin: 0; font-size: 0.9rem; line-height: 1.55; }
+@media (max-width: 720px) { .pentagon-head { grid-template-columns: 1fr; } .pentagon-summary { grid-template-columns: 1fr; gap: 0.25rem; } .pentagon-meta { white-space: normal; } }

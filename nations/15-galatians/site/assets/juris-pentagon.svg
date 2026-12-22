@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="JURIS Pentagon Sacred Geometry">
+  <g fill="none" stroke="#B08D57">
+    <!-- Outer circumcircle -->
+    <circle cx="120" cy="120" r="113.3126" stroke-width="0.9889"/>
+    <!-- 5-fold compass construction rays every 72 degrees -->
+    <line x1="120" y1="120" x2="120" y2="6.6874" stroke-width="0.6111"/>
+    <line x1="120" y1="120" x2="227.7667" y2="84.9845" stroke-width="0.6111"/>
+    <line x1="120" y1="120" x2="186.6035" y2="211.6718" stroke-width="0.6111"/>
+    <line x1="120" y1="120" x2="53.3965" y2="211.6718" stroke-width="0.6111"/>
+    <line x1="120" y1="120" x2="12.2333" y2="84.9845" stroke-width="0.6111"/>
+    <!-- Harmonic golden-ratio rings (R/phi, R/phi^2, R/phi^3) -->
+    <circle cx="120" cy="120" r="70.0311" stroke-width="0.6111"/>
+    <circle cx="120" cy="120" r="43.2816" stroke-width="0.6111"/>
+    <circle cx="120" cy="120" r="26.7495" stroke-width="0.6111"/>
+    <!-- Regular outer pentagon (5 vertices at 72-degree intervals, -90 deg apex) -->
+    <polygon points="120,6.6874 227.7667,84.9845 186.6035,211.6718 53.3965,211.6718 12.2333,84.9845" stroke-width="1.6"/>
+    <!-- Inscribed golden-ratio pentagram -->
+    <polygon points="120,6.6874 186.6035,211.6718 12.2333,84.9845 227.7667,84.9845 53.3965,211.6718" stroke-width="0.9889"/>
+    <!-- Inner inverted pentagon at R/phi^2 -->
+    <polygon points="120,163.2816 78.8368,133.3747 94.5597,84.9845 145.4403,84.9845 161.1632,133.3747" stroke-width="0.9889"/>
+    <!-- Five pillar vertex nodes -->
+    <circle cx="120" cy="6.6874" r="6.3147" fill="#B08D57" stroke="#0A2240" stroke-width="0.6111"/>
+    <circle cx="227.7667" cy="84.9845" r="6.3147" fill="#B08D57" stroke="#0A2240" stroke-width="0.6111"/>
+    <circle cx="186.6035" cy="211.6718" r="6.3147" fill="#B08D57" stroke="#0A2240" stroke-width="0.6111"/>
+    <circle cx="53.3965" cy="211.6718" r="6.3147" fill="#B08D57" stroke="#0A2240" stroke-width="0.6111"/>
+    <circle cx="12.2333" cy="84.9845" r="6.3147" fill="#B08D57" stroke="#0A2240" stroke-width="0.6111"/>
+  </g>
+</svg>
