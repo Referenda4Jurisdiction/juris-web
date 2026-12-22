@@ -5,7 +5,7 @@
 // its own independent domain whenever it wishes.
 
 export interface Nation {
-  /** Canonical order, 1–15 */
+  /** Canonical order, 1–16 */
   order: number;
   /** URL slug on the umbrella site, e.g. /alba */
   slug: string;
@@ -29,6 +29,8 @@ export interface Nation {
   fourNationsPart?: string;
   /** Historical distinction note (Four Nations chapters) */
   distinction?: string;
+  /** Holding-stage copy: when set, the chapter page renders only this holding notice */
+  holdingCopy?: string;
   /** Content folder in the JURIS project */
   folder: string;
 }
@@ -273,6 +275,20 @@ export const nations: Nation[] = [
       { code: 'tr', name: 'Turkish (Türkçe)' },
     ],
     folder: '01-JURIS-Nations/15-JURIS-Galatians/',
+  },
+  {
+    order: 16,
+    slug: 'theholyland',
+    name: 'The Holy Land',
+    shortName: 'The Holy Land',
+    place: 'The Holy Land',
+    domain: 'theholyland.juris.earth',
+    charter: '',
+    piece: '',
+    languages: [{ code: 'en', name: 'English' }],
+    holdingCopy:
+      'The Holy Land Claim is currently being verified against all 3 Scriptures. Thank you in advance for your Saintly patience',
+    folder: '01-JURIS-Nations/16-JURIS-The-Holy-Land/',
   },
 ];
 

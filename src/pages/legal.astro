@@ -75,7 +75,7 @@ import { nations } from '../data/nations';
             {nations.map((n) => (
               <tr>
                 <td><a href={`/${n.slug}/`}>{n.name}</a></td>
-                <td>{n.charter}</td>
+                <td>{n.holdingCopy ? 'Holding — under verification' : n.charter}</td>
               </tr>
             ))}
           </tbody>

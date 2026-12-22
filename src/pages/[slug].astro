@@ -19,13 +19,36 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
 ---
 <BaseLayout
   title={nation.name}
-  description={`${nation.name} — ${nation.charter}. A self-governing chapter of JURIS Internatural conducting a Referendum for Jurisdiction of Natural Law for Indigenous People by Authentic Trial by Jury in Courts of Conscience.`}
+  description={nation.holdingCopy ? `${nation.name} — ${nation.holdingCopy}` : `${nation.name} — ${nation.charter}. A self-governing chapter of JURIS Internatural conducting a Referendum for Jurisdiction of Natural Law for Indigenous People by Authentic Trial by Jury in Courts of Conscience.`}
   path={`/${nation.slug}/`}
 >
+  {nation.holdingCopy ? (
+  <>
   <header class="page-head">
     <div class="wrap">
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
-      <p class="eyebrow">Chapter {num} of 15{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
+      <p class="eyebrow">JURIS Region · Chapter {num} of {nations.length}</p>
+      <h1>{nation.name}</h1>
+    </div>
+  </header>
+  <div class="wrap page-body">
+    <dl class="meta-list">
+      <div>
+        <dt>Default interim address</dt>
+        <dd><code>{nation.domain}</code></dd>
+      </div>
+    </dl>
+    <section class="section">
+      <p class="lead">{nation.holdingCopy}</p>
+    </section>
+  </div>
+  </>
+  ) : (
+  <>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
+      <p class="eyebrow">Chapter {num} of {nations.length}{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
       <h1>{nation.name}</h1>
       <p class="lead">{nation.place} — standing on {nation.charter}.</p>
     </div>
@@ -151,4 +174,6 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
       {next ? <a href={`/${next.slug}/`}>{next.name} &rarr;</a> : <a href="/juris-regions/">All chapters &rarr;</a>}
     </nav>
   </div>
+  </>
+  )}
 </BaseLayout>

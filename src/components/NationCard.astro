@@ -11,6 +11,6 @@ const num = String(nation.order).padStart(2, '0');
     <h3>{nation.name}</h3>
     <p class="nation-place">{nation.place}</p>
     <p class="nation-domain">{nation.domain}</p>
-    <p class="nation-charter">{nation.charter}</p>
+    <p class="nation-charter">{nation.holdingCopy ?? nation.charter}</p>
   </a>
 </li>
