@@ -549,3 +549,314 @@ th {
 .tenets-list strong {
   color: var(--navy);
 }
+
+/* ---------- Standalone Holy Land Foundational Case additions ---------- */
+.standalone-sub {
+  margin: var(--s-2) auto 0;
+  max-width: 44rem;
+  font-family: var(--serif);
+  font-size: var(--t-1);
+  color: var(--gold-soft);
+}
+.numbered-pillars {
+  margin: var(--s-4) 0;
+  padding: 0 0 0 var(--s-5);
+  display: grid;
+  gap: var(--s-3);
+}
+.numbered-pillars li {
+  padding-left: var(--s-1);
+}
+.numbered-pillars li::marker {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.numbered-pillars strong {
+  color: var(--navy);
+}
+.sub-list {
+  margin: var(--s-2) 0 var(--s-3);
+  padding: 0 0 0 var(--s-4);
+  display: grid;
+  gap: var(--s-2);
+}
+.sub-list li::marker {
+  color: var(--gold);
+}
+.source-block {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  padding: var(--s-4) var(--s-5);
+  margin: var(--s-4) 0;
+}
+.source-block h3 {
+  margin-top: 0;
+}
+.pillar-grid {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+.pillar-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  padding: var(--s-4) var(--s-5);
+}
+.pillar-item h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--t-2);
+  color: var(--navy);
+  margin: 0 0 var(--s-2);
+}
+.pillar-item p:last-child {
+  margin-bottom: 0;
+}
+.quote-stack {
+  display: grid;
+  gap: var(--s-4);
+  margin: var(--s-4) 0 var(--s-5);
+}
+.quote-stack blockquote {
+  margin: 0;
+}
+.section-sub {
+  margin-top: var(--s-5);
+}
+.table-wrap table {
+  font-size: 0.96rem;
+}
+.table-wrap th {
+  vertical-align: bottom;
+}
+.table-wrap td {
+  vertical-align: top;
+}
+
+/* ---------- Shared Regional Header, Language Switcher & Return Link ---------- */
+.site-header {
+  background: var(--navy);
+  color: var(--ivory);
+  border-bottom: 1px solid var(--gold);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+  flex-wrap: wrap;
+}
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--white);
+  text-decoration: none;
+}
+.header-brand:hover {
+  color: var(--gold-soft);
+}
+.header-brand img {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  display: block;
+}
+.header-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+.header-wordmark-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--white);
+}
+.header-wordmark-sub {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+.header-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+  text-decoration: none;
+  padding: 0.36rem 0.78rem;
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.header-return:hover {
+  background: rgba(176, 141, 87, 0.16);
+  color: var(--white);
+  border-color: var(--gold);
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(176, 141, 87, 0.6);
+  padding: 0.18rem;
+}
+.lang-pill {
+  display: inline-block;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e6e2d8;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.lang-pill:hover {
+  background: rgba(176, 141, 87, 0.2);
+  color: var(--white);
+}
+.lang-pill.is-active {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+.lang-pill.is-active:hover {
+  background: var(--gold-soft);
+  color: var(--navy);
+}
+
+/* ---------- Learn Your History — Reading & Watchlist Section ---------- */
+.learning-section {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  padding-block: var(--s-5);
+}
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+.learning-card {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.learning-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--t-1);
+  color: var(--navy);
+}
+.learning-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.resource-list {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.resource-list li {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+.resource-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.resource-meta {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+/* ---------- RTL Support (Arabic / Hebrew & Right-to-Left Editions) ---------- */
+[dir="rtl"] body {
+  font-family: "Noto Sans Arabic", "Segoe UI", "Arial Hebrew", system-ui, -apple-system, sans-serif;
+}
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] .header-wordmark-name,
+[dir="rtl"] .footer-brand,
+[dir="rtl"] .briefing {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "David", Georgia, serif;
+}
+[dir="rtl"] .header-wordmark-name,
+[dir="rtl"] .header-wordmark-sub,
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .nav-list a,
+[dir="rtl"] th,
+[dir="rtl"] .meta-list dt,
+[dir="rtl"] .footer-heading,
+[dir="rtl"] .footer-brand,
+[dir="rtl"] .header-return {
+  letter-spacing: 0;
+  text-transform: none;
+}
+[dir="rtl"] .briefing,
+[dir="rtl"] .note,
+[dir="rtl"] .pillar-item {
+  border-left: 0;
+  border-right: 3px solid var(--gold);
+}
+[dir="rtl"] .briefing {
+  padding: var(--s-2) var(--s-4) var(--s-2) 0;
+}
+[dir="rtl"] th,
+[dir="rtl"] td {
+  text-align: right;
+}
+[dir="rtl"] .tenets-list,
+[dir="rtl"] .sub-list {
+  padding: 0 var(--s-4) 0 0;
+}
+[dir="rtl"] .numbered-pillars {
+  padding: 0 var(--s-5) 0 0;
+}
+[dir="rtl"] .tenets-list li,
+[dir="rtl"] .numbered-pillars li {
+  padding-left: 0;
+  padding-right: var(--s-1);
+}
+
+@media (max-width: 860px) {
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .header-inner {
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .header-wordmark-name {
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+  }
+}

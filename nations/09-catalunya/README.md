@@ -1,8 +1,8 @@
-# JURIS Catalunya & València — handover package
+# JURIS Catalunya & València — standalone regional package
 
 - **Chapter:** JURIS Catalunya & València (canonical order 09 of 17 & counting)
-- **Default interim address:** `catalunya.juris.earth` (302 redirect to `https://juris.earth/catalunya/`)
-- **Umbrella path:** `https://juris.earth/catalunya/`
+- **Standalone regional seat:** `https://catalunya.juris.earth/` (deploys `site/` directly — no longer a 302 redirect)
+- **Umbrella Tier 1 lead:** `https://juris.earth/catalunya/` (with `/catalonia` and `/catalonia/` 301 aliases)
 - **Optional independent domain:** `juris.cat` (or any standalone domain the local chapter chooses to register)
 - **Languages:** English, Catalan (Català)
 
@@ -10,17 +10,15 @@
 
 | Path | Purpose |
 |---|---|
-| `chapter.json` | Chapter configuration: names, default interim subdomain, optional independent domain, languages, charter, handover settings. |
-| `content/` | Summons text per language (Markdown). English starter plus a placeholder for each native language. |
-| `site/` | A complete standalone static site (HTML + CSS + SVG assets + security headers). No build step required. |
+| `chapter.json` | Chapter configuration: names, standalone regional seat, optional independent domain, languages, founding charter, handover settings. |
+| `content/` | Regional summons text per language (Markdown). |
+| `site/` | Complete self-contained standalone static site for `https://catalunya.juris.earth/` (HTML + CSS + SVG assets + hardened security headers). No build step required. |
 
-## Handover
+## Architecture & Handover
 
-By default, `catalunya.juris.earth` serves as the clean, free interim address for this chapter on `juris.earth`. This folder is self-contained and does not import anything from the umbrella site, so the local people, chiefs, or kin can take over hosting or connect an independent domain whenever they wish:
+This folder follows the JURIS two-tier publication architecture (matching `16-theholyland/` and `17-panjab/`):
 
-1. Copy this folder into a new repository, for example `juris-catalunya`, owned by the regional team.
-2. In the regional team's own Cloudflare account, create a Pages project (for example `juris-catalunya`) with no build command and output directory `site`.
-3. Attach `juris.cat` (or any independent domain chosen by the chapter) as the custom domain once the regional team controls it, or keep using `catalunya.juris.earth` pointed to their Pages project.
-4. On the umbrella domain, `catalunya.juris.earth` and `juris.earth/catalunya/` can then link to, or redirect to, the regional site.
+- **Tier 1 (`https://juris.earth/catalunya/`):** Executive Case & Claim Lead analysing the 1 October 2017 Catalan independence referendum (*1-O*), the verified Panjab international-observer solidarity link, and Catalunya's Six Core Tenets of Self-Determination, linking directly to `https://catalunya.juris.earth/`.
+- **Tier 2 (`https://catalunya.juris.earth/`):** Self-contained standalone site hosting the full Catalunya Regional Case, 1-O analysis, cross-regional solidarity with Panjab (`https://panjab.juris.earth/`), and formal Court of Conscience Jurisdictional Claim & Notice of Adjudication.
 
-Nothing is registered, purchased, or transferred without explicit confirmation from the people responsible.
+The folder is fully separable and can be copied into its own GitHub repository (`juris-catalunya`) and deployed to its own Cloudflare Pages project (`juris-catalunya`, output directory `site`) under the regional team's own account whenever they wish.

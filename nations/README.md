@@ -12,7 +12,7 @@ As the **default interim solution**, all seventeen JURIS Region chapters (& coun
 | `06-mannin/` | JURIS Ellan Vannin (Isle of Man) | `mannin.juris.earth` | Any chosen by chapter |
 | `07-breizh/` | JURIS Breizh (Brittany) | `breizh.juris.earth` | `juris.bzh` (optional) |
 | `08-euskal-herria/` | JURIS Euskal Herria (Basque Country) | `euskal-herria.juris.earth` | `juris.eus` (optional) |
-| `09-catalunya/` | JURIS Catalunya & València | `catalunya.juris.earth` | `juris.cat` (optional) |
+| `09-catalunya/` | JURIS Catalunya & València | `catalunya.juris.earth` (standalone Tier 2) | `juris.cat` (optional) |
 | `10-picts/` | JURIS Picts | `picts.juris.earth` | Any chosen by chapter |
 | `11-gauls/` | JURIS Gauls | `gauls.juris.earth` | Any chosen by chapter |
 | `12-occitania/` | JURIS Occitània (Cathars) | `occitania.juris.earth` | Any chosen by chapter |

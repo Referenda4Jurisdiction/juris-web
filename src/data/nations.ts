@@ -185,6 +185,8 @@ export const nations: Nation[] = [
       { code: 'en', name: 'English' },
       { code: 'ca', name: 'Catalan (Català)' },
     ],
+    distinction:
+      'JURIS Catalunya stands strictly against Bourbon, Francoist, and centralist statutory overreach — never against the ordinary Spanish people, who are themselves living men and women subject to the same statutory hierarchy.',
     folder: '01-JURIS-Nations/09-JURIS-Catalunya-Valencia/',
   },
   {

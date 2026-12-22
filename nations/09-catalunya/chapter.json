@@ -3,8 +3,10 @@
   "order": 9,
   "slug": "catalunya",
   "defaultInterimDomain": "catalunya.juris.earth",
+  "standaloneUrl": "https://catalunya.juris.earth/",
   "umbrellaPath": "https://juris.earth/catalunya/",
   "optionalIndependentDomain": "juris.cat",
+  "status": "published",
   "languages": [
     {
       "code": "en",
@@ -15,12 +17,12 @@
       "name": "Catalan (Català)"
     }
   ],
-  "foundingCharter": "The Usatges de Barcelona, the Constitucions de Catalunya and the Furs de València",
+  "foundingCharter": "The Usatges de Barcelona, the Constitucions de Catalunya, the Corts Catalanes, and the Furs de València",
   "handover": {
     "separable": true,
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-catalunya",
     "suggestedPagesProject": "juris-catalunya",
-    "notes": "Default interim web address is catalunya.juris.earth (redirecting via 302 to https://juris.earth/catalunya/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
+    "notes": "Published two-tier architecture: juris.earth/catalunya/ carries the Executive Case & Claim Lead and Six Tenets summary with a direct link to the standalone regional seat at https://catalunya.juris.earth/, which deploys nations/09-catalunya/site/ directly with the complete Catalunya Regional Case, 1 October 2017 Referendum Analysis, Panjab observer solidarity record, and Court of Conscience Jurisdictional Claim."
   }
 }

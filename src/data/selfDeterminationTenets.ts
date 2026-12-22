@@ -141,7 +141,7 @@ export const selfDeterminationTenets: Record<string, SelfDeterminationTenets> = 
     distinctIdentity:
       'A distinct Mediterranean people united by the Catalan language (Català), shared constitutional family, and enduring civic traditions.',
     popularSupport:
-      'Massive, peaceful popular mobilisation across Catalonia and Valencia for self-determination — to be formally verified and adjudicated in Courts of Conscience by Authentic Trial by Jury.',
+      'Demonstrated by massive, peaceful popular mobilisation — including 2,286,217 ballots cast (90.18% Yes) on 1 October 2017 despite police raids on polling stations — to be formally adjudicated in Courts of Conscience by Authentic Trial by Jury.',
     extremeCircumstances:
       'Standing both on the five core tenets and on documented historic suppression and force: the 1659 Treaty of the Pyrenees severing Roussillon, the Battle of Almansa (1707) and fall of Barcelona (11 September 1714) followed by the Nueva Planta Decrees abolishing the Furs, Constitucions, and Corts, Franco’s suppression of Català, and state violence against peaceful voters on 1 October 2017.',
   },
