@@ -19,6 +19,8 @@
 /basque/         /euskal-herria/ 301
 /catalonia       /catalunya/     301
 /galicia         /celtiberians/  301
+/holy-land       /theholyland/   301
+/holy-land/      /theholyland/   301
 
 # JURIS Regions section (formerly Nations, Natural Regions)
 /nations          /juris-regions/ 301

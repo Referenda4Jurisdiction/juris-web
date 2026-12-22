@@ -231,16 +231,16 @@ export const selfDeterminationTenets: Record<string, SelfDeterminationTenets> = 
   },
   theholyland: {
     definedTerritory:
-      'The historic territory of The Holy Land, whose lawful boundaries and covenantal standing are currently being verified against all three Scriptures.',
+      'The historic Holy Land / Levant (historic Palestine and Israel) — from the Mediterranean to the Jordan Valley and its surrounding ancestral districts — a geographically identifiable, millennia-old natural region whose coherent territorial reality endures beneath overlapping 20th-century colonial, mandate, and partition lines (rebuttable under uti possidetis juris).',
     historicalRule:
-      'Deep ancestral and scriptural traditions of lawful governance, presently under careful verification against all three Scriptures before the full chapter charter is published.',
+      'Millennia of continuous indigenous communal, tribal, clan, municipal, and religious-judicial self-governance prior to 20th-century British imperial conquest (1917) and League of Nations mandate rule (1922–1948) — spanning Jewish rabbinic courts and Old Yishuv communities, ancient Eastern and Ethiopian Christian ecclesiastical custodianships (including Deir es-Sultan in Jerusalem), and Muslim qadi courts, waqf trusts, and village and clan councils.',
     abilityToGovern:
-      'Evaluated under Natural Law, Common Law, and scriptural stewardship principles alongside the other fifteen JURIS Region Chapters.',
+      "Enduring living capacity for family law, charitable waqf and communal trusts, religious courts, education, and local civic stewardship — unified without monopoly through Three Jurisdictions on One Shared Land, supported by JURIS's decentralised, ownerless Trust, multi-DAO regional governance, and impartial cross-jurisdictional adjudication by Authentic Trial by Jury in Courts of Conscience.",
     distinctIdentity:
-      'Indigenous peoples and communities of conscience whose covenantal heritage is being verified with reverence against all three Scriptures.',
+      'Living indigenous peoples, tribes, clans, and traditional communities rooted in the Land — Palestinian Muslim and Christian families, ancient Levantine and Ethiopian Christian communities, traditional Old Yishuv and Torah-observant Jewish communities, Samaritans, Druze, and Bedouin tribes — explicitly distinguished as ordinary living souls from colonial, imperial, and corporate state apparatuses.',
     popularSupport:
-      'Any future Referendum for Jurisdiction of Natural Law will rest solely on the free, verified consent of the living people, adjudicated in Courts of Conscience by Authentic Trial by Jury.',
+      'Demonstrated and verified peacefully through a people-initiated Jurisdictional Unity Referendum adjudicated by Authentic Trial by Jury — twelve equals selected impartially by lot from the Indigenous peoples of the land verifying free, uncoerced popular will (UDHR Art. 21(3)) rather than party-state elections or armed faction rule.',
     extremeCircumstances:
-      'Documented historic displacement, conflict, and recurring violations of fundamental human rights underscore why both the lawful realm (Natural Law and scriptural verification) and the international-law tenets of self-determination are being examined with utmost care.',
+      'Overwhelmingly documented historic and contemporary denial of meaningful internal self-determination, mass displacement (beginning with the 1948 Nakba and continuing across decades), prolonged military occupation and blockade, widespread destruction of civilian life and sacred sites, and persistent failure of statutory international and UN mechanisms — decisively engaging external self-determination under the Quebec Reference threshold, realised peacefully through Three Jurisdictions on One Shared Land.',
   },
 };

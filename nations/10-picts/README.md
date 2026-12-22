@@ -1,6 +1,6 @@
 # JURIS Picts — handover package
 
-- **Chapter:** JURIS Picts (canonical order 10 of 16)
+- **Chapter:** JURIS Picts (canonical order 10 of 16 & counting)
 - **Default interim address:** `picts.juris.earth` (302 redirect to `https://juris.earth/picts/`)
 - **Umbrella path:** `https://juris.earth/picts/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)

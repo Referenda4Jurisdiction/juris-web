@@ -1,6 +1,6 @@
 # JURIS Lepontii — handover package
 
-- **Chapter:** JURIS Lepontii (canonical order 14 of 16)
+- **Chapter:** JURIS Lepontii (canonical order 14 of 16 & counting)
 - **Default interim address:** `lepontii.juris.earth` (302 redirect to `https://juris.earth/lepontii/`)
 - **Umbrella path:** `https://juris.earth/lepontii/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)

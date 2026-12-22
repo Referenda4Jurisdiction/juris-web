@@ -282,12 +282,11 @@ export const nations: Nation[] = [
     name: 'The Holy Land',
     shortName: 'The Holy Land',
     place: 'The Holy Land',
-    domain: 'theholyland.juris.earth',
-    charter: '',
-    piece: '',
+    domain: 'holyland.juris.earth',
+    charter:
+      "Shared Natural Law Floor of the Three Holy Scriptures (Torah / Tanakh, Complete 81-Book Ethiopian Orthodox Tewahedo Bible, and Qur'an)",
+    piece: 'Three Jurisdictions Living and Thriving on One Shared Land — Foundational Case',
     languages: [{ code: 'en', name: 'English' }],
-    holdingCopy:
-      'The Holy Land Claim is currently being verified against all 3 Scriptures. Thank you in advance for your Saintly patience',
     folder: '01-JURIS-Nations/16-JURIS-The-Holy-Land/',
   },
 ];

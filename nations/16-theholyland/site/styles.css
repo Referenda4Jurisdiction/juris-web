@@ -549,3 +549,89 @@ th {
 .tenets-list strong {
   color: var(--navy);
 }
+
+/* ---------- Standalone Holy Land Foundational Case additions ---------- */
+.standalone-sub {
+  margin: var(--s-2) auto 0;
+  max-width: 44rem;
+  font-family: var(--serif);
+  font-size: var(--t-1);
+  color: var(--gold-soft);
+}
+.numbered-pillars {
+  margin: var(--s-4) 0;
+  padding: 0 0 0 var(--s-5);
+  display: grid;
+  gap: var(--s-3);
+}
+.numbered-pillars li {
+  padding-left: var(--s-1);
+}
+.numbered-pillars li::marker {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.numbered-pillars strong {
+  color: var(--navy);
+}
+.sub-list {
+  margin: var(--s-2) 0 var(--s-3);
+  padding: 0 0 0 var(--s-4);
+  display: grid;
+  gap: var(--s-2);
+}
+.sub-list li::marker {
+  color: var(--gold);
+}
+.source-block {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  padding: var(--s-4) var(--s-5);
+  margin: var(--s-4) 0;
+}
+.source-block h3 {
+  margin-top: 0;
+}
+.pillar-grid {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+.pillar-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  padding: var(--s-4) var(--s-5);
+}
+.pillar-item h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--t-2);
+  color: var(--navy);
+  margin: 0 0 var(--s-2);
+}
+.pillar-item p:last-child {
+  margin-bottom: 0;
+}
+.quote-stack {
+  display: grid;
+  gap: var(--s-4);
+  margin: var(--s-4) 0 var(--s-5);
+}
+.quote-stack blockquote {
+  margin: 0;
+}
+.section-sub {
+  margin-top: var(--s-5);
+}
+.table-wrap table {
+  font-size: 0.96rem;
+}
+.table-wrap th {
+  vertical-align: bottom;
+}
+.table-wrap td {
+  vertical-align: top;
+}

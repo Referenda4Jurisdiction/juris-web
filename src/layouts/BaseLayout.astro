@@ -23,6 +23,7 @@ const nav = [
   { href: '/juris-regions/', label: t('nav.nations'), match: (p: string) => p.startsWith('/juris-regions') },
   { href: '/legal/', label: t('nav.legal'), match: (p: string) => p.startsWith('/legal') },
   { href: '/about/', label: t('nav.about'), match: (p: string) => p.startsWith('/about') },
+  { href: '/contact/', label: t('nav.contact'), match: (p: string) => p.startsWith('/contact') },
 ];
 const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ? Astro.url.pathname : Astro.url.pathname + '/';
 ---
@@ -98,11 +99,12 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
           <div>
             <p class="footer-heading">JURIS Region Chapters</p>
             <ul class="footer-links">
-              <li><a href="/juris-regions/">All sixteen JURIS Region Chapters</a></li>
+              <li><a href="/juris-regions/">All sixteen JURIS Region Chapters (&amp; counting)</a></li>
               <li><a href="/alba/">Alba (Scotland)</a></li>
               <li><a href="/england/">England</a></li>
               <li><a href="/eire/">Éire (Ireland)</a></li>
               <li><a href="/cymru/">Cymru (Wales)</a></li>
+              <li><a href="/contact/">Propose a JURIS Region</a></li>
             </ul>
           </div>
         </div>

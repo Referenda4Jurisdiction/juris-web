@@ -6,17 +6,17 @@ import { nations } from '../data/nations';
 ---
 <BaseLayout
   title="JURIS Regions"
-  description="The sixteen JURIS Region Chapters, each conducting its Referendum for Jurisdiction of Natural Law for Indigenous People by Authentic Trial by Jury in Courts of Conscience."
+  description="The sixteen JURIS Region Chapters (& counting), each conducting its Referendum for Jurisdiction of Natural Law for Indigenous People by Authentic Trial by Jury in Courts of Conscience."
   path="/juris-regions/"
 >
   <header class="page-head">
     <div class="wrap">
-      <p class="eyebrow">JURIS Regions · Sixteen Chapters</p>
+      <p class="eyebrow">JURIS Regions · Sixteen Chapters &amp; Counting</p>
       <h1>The JURIS Region Chapters</h1>
       <p class="lead">
-        Sixteen self-governing JURIS Region Chapters — each standing on its own unbroken ancestral charter, native
-        tongue, and customary law to conduct its <strong>Referendum for Jurisdiction of Natural Law for Indigenous
-        People</strong> <strong>by Authentic Trial by Jury</strong>.
+        Sixteen self-governing JURIS Region Chapters (&amp; counting) — each standing on its own unbroken ancestral
+        charter, native tongue, and customary law to conduct its <strong>Referendum for Jurisdiction of Natural Law for
+        Indigenous People</strong> <strong>by Authentic Trial by Jury</strong>.
       </p>
     </div>
   </header>
@@ -41,8 +41,42 @@ import { nations } from '../data/nations';
             inflicted on its tribes, clans, and natural regions.
           </p>
         </div>
-        <aside class="panel" aria-labelledby="regional-seats-heading">
-          <h3 id="regional-seats-heading">Default Interim Addresses &amp; Independent Domains</h3>
+        <aside class="panel" aria-labelledby="propose-region-heading">
+          <h3 id="propose-region-heading">Propose a JURIS Region</h3>
+          <p>
+            JURIS is not limited to the chapters listed below. Indigenous peoples, tribes, and clans from any natural
+            region may propose a new chapter to hold a <strong>Referendum for Jurisdiction of Natural Law for
+            Indigenous People</strong> <strong>by Authentic Trial by Jury</strong>.
+          </p>
+          <p>
+            Submit your region and tribe or clan, and JURIS Internatural will review your proposal and look to
+            establish a chapter for your people with the same independent, ownerless structure as the existing JURIS
+            Regions.
+          </p>
+          <p class="panel-cta">
+            <a class="btn btn-navy" href="/contact/">Propose a JURIS Region &rarr;</a>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="all-chapters-heading">
+      <p class="eyebrow">Canonical Order</p>
+      <h2 id="all-chapters-heading">All sixteen JURIS Region Chapters &amp; counting</h2>
+      <ul class="nation-grid">
+        {nations.map((nation) => <NationCard nation={nation} />)}
+      </ul>
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="regional-seats-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Chapter Independence &amp; Addressing</p>
+          <h2 id="regional-seats-heading">Default Interim Addresses &amp; Independent Domains</h2>
           <p>
             As the default interim solution, every chapter is given its own dedicated subdomain on
             <code>juris.earth</code> — <code>&lt;nation&gt;.juris.earth</code> (for example
@@ -53,21 +87,20 @@ import { nations } from '../data/nations';
             Each chapter package is kept fully separable so any nation or local jurisdiction is free to register and
             connect its own independent domain (such as <code>juris.scot</code>, <code>juris.irish</code>,
             <code>juris.cymru</code>, <code>juris.bzh</code>, <code>juris.eus</code>, <code>juris.cat</code>, or
-            <code>juris.gal</code>, or any standalone domain of its choosing) whenever it wishes. No chapter answers to
-            a central headquarters; every jurisdiction stands equal under Natural Law.
+            <code>juris.gal</code>, or any standalone domain of its choosing) whenever it wishes.
+          </p>
+        </div>
+        <aside class="panel" aria-labelledby="equal-standing-heading">
+          <h3 id="equal-standing-heading">Equal Under Natural Law</h3>
+          <p>
+            No chapter answers to a central headquarters; every jurisdiction stands equal under Natural Law and retains
+            full stewardship over its own chapter record, native-tongue editions, and independent address.
+          </p>
+          <p>
+            <a href="/trust-governance/">Read Trust &amp; Stewardship &rarr;</a>
           </p>
         </aside>
       </div>
-    </section>
-
-    <Divider />
-
-    <section class="section" aria-labelledby="all-chapters-heading">
-      <p class="eyebrow">Canonical Order</p>
-      <h2 id="all-chapters-heading">All sixteen JURIS Region Chapters</h2>
-      <ul class="nation-grid">
-        {nations.map((nation) => <NationCard nation={nation} />)}
-      </ul>
     </section>
 
     <Divider />
@@ -86,13 +119,14 @@ import { nations } from '../data/nations';
         <aside class="panel" aria-labelledby="nations-action-heading">
           <h3 id="nations-action-heading">Answer the Summons</h3>
           <p>
-            Open your JURIS Region Chapter above, examine its founding charter, and study the constitutional method of
-            Authentic Trial by Jury today.
+            Open your JURIS Region Chapter above, examine its founding charter, or propose a new region for your tribe
+            or clan today.
           </p>
           <p>
+            <a href="/contact/">Propose a JURIS Region &rarr;</a><br />
             <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
             <a href="/right-to-self-determination/">Read the Right to Self-Determination &rarr;</a><br />
-            <a href="/legal/">Compare all sixteen Founding Charters &rarr;</a>
+            <a href="/legal/">Compare all sixteen Founding Charters &amp; counting &rarr;</a>
           </p>
         </aside>
       </div>

@@ -543,3 +543,138 @@ th {
   html { scroll-behavior: auto; }
   .nation-card { transition: none; }
 }
+
+/* ---------- Regional lead & civic callouts ---------- */
+.numbered-pillars {
+  margin: var(--s-4) 0;
+  padding: 0 0 0 var(--s-5);
+  display: grid;
+  gap: var(--s-3);
+}
+.numbered-pillars li {
+  padding-left: var(--s-1);
+}
+.numbered-pillars li::marker {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.numbered-pillars strong {
+  color: var(--navy);
+}
+.btn-navy {
+  background: var(--navy);
+  color: var(--ivory);
+  border-color: var(--navy);
+}
+.btn-navy:hover {
+  background: var(--navy-2);
+  color: var(--white);
+  border-color: var(--gold);
+}
+.cta-panel {
+  margin-top: var(--s-5);
+}
+
+/* ---------- Civic proposal form & panel actions ---------- */
+.panel-cta {
+  margin-top: var(--s-4);
+}
+
+button.btn {
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+.civic-form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  padding: var(--s-5);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-4);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-bottom: var(--s-4);
+}
+
+.form-grid .form-field {
+  margin-bottom: 0;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: var(--t--1);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.form-required {
+  color: var(--gold);
+}
+
+.form-hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 var(--s-1);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: var(--s-2) var(--s-3);
+  font-family: var(--sans);
+  font-size: var(--t-0);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--gold);
+  background: var(--white);
+}
+
+.form-actions {
+  margin-top: var(--s-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .civic-form { padding: var(--s-4); }
+  .form-grid { grid-template-columns: 1fr; }
+}

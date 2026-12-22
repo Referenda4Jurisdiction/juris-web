@@ -1,6 +1,6 @@
 # JURIS England — handover package
 
-- **Chapter:** JURIS England (canonical order 02 of 16)
+- **Chapter:** JURIS England (canonical order 02 of 16 & counting)
 - **Default interim address:** `england.juris.earth` (302 redirect to `https://juris.earth/england/`)
 - **Umbrella path:** `https://juris.earth/england/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)

@@ -1,6 +1,6 @@
 # JURIS Gauls — handover package
 
-- **Chapter:** JURIS Gauls (canonical order 11 of 16)
+- **Chapter:** JURIS Gauls (canonical order 11 of 16 & counting)
 - **Default interim address:** `gauls.juris.earth` (302 redirect to `https://juris.earth/gauls/`)
 - **Umbrella path:** `https://juris.earth/gauls/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)

@@ -2,16 +2,17 @@
   "chapter": "The Holy Land",
   "order": 16,
   "slug": "theholyland",
-  "defaultInterimDomain": "theholyland.juris.earth",
+  "defaultInterimDomain": "holyland.juris.earth",
+  "standaloneUrl": "https://holyland.juris.earth/",
   "umbrellaPath": "https://juris.earth/theholyland/",
   "optionalIndependentDomain": null,
-  "status": "holding",
-  "holdingCopy": "The Holy Land Claim is currently being verified against all 3 Scriptures. Thank you in advance for your Saintly patience",
+  "status": "published",
+  "charter": "Shared Natural Law Floor of the Three Holy Scriptures (Torah / Tanakh, Complete 81-Book Ethiopian Orthodox Tewahedo Bible, and Qur'an)",
   "handover": {
     "separable": true,
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-theholyland",
     "suggestedPagesProject": "juris-theholyland",
-    "notes": "Holding stage only. Default interim web address is theholyland.juris.earth (redirecting via 302 to https://juris.earth/theholyland/)."
+    "notes": "Published two-tier architecture: juris.earth/theholyland/ carries the Executive Thesis lead and Tenets summary with a direct link to the standalone regional seat at https://holyland.juris.earth/, which deploys nations/16-theholyland/site/ directly (no redirect back to juris.earth) with the complete six-section Foundational Case."
   }
 }

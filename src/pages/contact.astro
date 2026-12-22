@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/Divider.astro';
+---
+<BaseLayout
+  title="Propose a JURIS Region"
+  description="Propose a natural region and indigenous tribe, clan, or people for a Referendum for Jurisdiction of Natural Law for Indigenous People conducted by Authentic Trial by Jury."
+  path="/contact/"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">JURIS Internatural &middot; New Chapters</p>
+      <h1>Propose a JURIS Region</h1>
+      <p class="lead">
+        JURIS begins with sixteen self-governing JURIS Region Chapters (&amp; counting), and stands open to every
+        indigenous people, tribe, and clan seeking to conduct a <strong>Referendum for Jurisdiction of Natural Law for
+        Indigenous People</strong> <strong>by Authentic Trial by Jury</strong>.
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap page-body">
+    <section class="section" aria-labelledby="propose-why-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">An Open Internatural Summons</p>
+          <h2 id="propose-why-heading">Natural Law belongs to every indigenous people on earth</h2>
+          <p>
+            The sixteen JURIS Region Chapters already published (&amp; counting) are not a closed circle. Wherever an
+            indigenous tribe, clan, or natural region has had its ancestral charters, customary law, or right to
+            <strong>Authentic Trial by Jury</strong> overridden by statutory usurpation, the same peaceful lawful path
+            is open to its people.
+          </p>
+          <p>
+            Use the proposal form below to present your natural region and indigenous people. JURIS Internatural will
+            review the submission and look to establish a chapter for your people with the same independent, ownerless
+            structure as the existing JURIS Regions — standing equal under Natural Law, with its own founding-charter
+            record, Courts of Conscience framework, and dedicated interim address on <code>juris.earth</code>.
+          </p>
+        </div>
+        <aside class="panel" aria-labelledby="chapter-structure-heading">
+          <h3 id="chapter-structure-heading">What Every Chapter Receives</h3>
+          <p>
+            <strong>Equal Standing:</strong> The same self-governing chapter structure as every existing JURIS Region —
+            never subordinated to a central headquarters.
+          </p>
+          <p>
+            <strong>Dedicated Address:</strong> A default interim subdomain on <code>juris.earth</code> at zero cost,
+            kept fully separable so your people may connect an independent domain whenever they choose.
+          </p>
+          <p>
+            <strong>Lawful Mandate:</strong> Prepared strictly for a peaceful Referendum for Jurisdiction of Natural Law
+            for Indigenous People, adjudicated <strong>by Authentic Trial by Jury</strong> in Courts of Conscience.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="proposal-form-heading">
+      <div class="section-head">
+        <p class="eyebrow">Chapter Proposal</p>
+        <h2 id="proposal-form-heading">Submit a Natural Region &amp; Tribe or Clan</h2>
+        <p>
+          Please provide clear details of the territory, the indigenous people, tribe, or clan, any known founding
+          charters or customary laws, and how local stewards may be reached. Fields marked
+          <span class="form-required" aria-hidden="true">*</span> are required.
+        </p>
+      </div>
+
+      <form class="civic-form" action="/api/propose-region" method="POST">
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="full_name">Full Name <span class="form-required" aria-hidden="true">*</span></label>
+            <input id="full_name" name="full_name" type="text" required autocomplete="name" />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email Address <span class="form-required" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+
+          <div class="form-field">
+            <label for="region">Proposed Natural Region / Territory <span class="form-required" aria-hidden="true">*</span></label>
+            <input
+              id="region"
+              name="region"
+              type="text"
+              required
+              placeholder="e.g., historic territory, island, valley, or ancestral region"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="people">Indigenous Tribe, Clan, or People <span class="form-required" aria-hidden="true">*</span></label>
+            <input
+              id="people"
+              name="people"
+              type="text"
+              required
+              placeholder="e.g., the indigenous people, tribe, or clan seeking jurisdiction"
+            />
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="charter">Founding Charter, Customary Law, or Historical Record (Optional)</label>
+            <p class="form-hint">
+              Share any ancient charters, treaties, customary laws, native language names, or historical precedent of
+              self-governance, if known.
+            </p>
+            <textarea
+              id="charter"
+              name="charter"
+              rows="4"
+              placeholder="Founding charters, customary law traditions, or historical records..."
+            ></textarea>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="summary">Summary of the Proposed Authentic Trial by Jury Referendum <span class="form-required" aria-hidden="true">*</span></label>
+            <p class="form-hint">
+              Explain why this region and people seek jurisdictional unity under Natural Law by Authentic Trial by Jury,
+              and how local stewards or community members can be reached.
+            </p>
+            <textarea
+              id="summary"
+              name="summary"
+              rows="6"
+              required
+              placeholder="Outline the proposed referendum, community context, and local contact details..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-navy">Submit Region Proposal</button>
+        </div>
+      </form>
+
+      <p class="note">
+        <strong>Stewardship note:</strong> JURIS is an Internatural Trust held for the benefit of all living souls on
+        the earth — nobody can own it, and there is no fee to propose a chapter. Submitted details are used solely to
+        review the proposed JURIS Region and correspond with the local people seeking to establish it.
+      </p>
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="propose-ready-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Standing Together Under Natural Law</p>
+          <h2 id="propose-ready-heading">Waiting for statutory permission delays justice indefinitely</h2>
+          <p>
+            No usurping legislature will ever volunteer to restore the lawful sovereignty of the people it rules.
+            When indigenous tribes, clans, and natural regions step forward peacefully under Natural Law and
+            <strong>Authentic Trial by Jury</strong>, each new chapter strengthens every other chapter standing beside
+            it.
+          </p>
+        </div>
+        <aside class="panel" aria-labelledby="before-submit-heading">
+          <h3 id="before-submit-heading">Prepare Your Proposal</h3>
+          <p>
+            Examine how existing chapters are structured, how Authentic Trial by Jury operates in Courts of Conscience,
+            and how international law recognises the Right to Self-Determination of peoples.
+          </p>
+          <p>
+            <a href="/juris-regions/">Explore the sixteen JURIS Region Chapters (&amp; counting) &rarr;</a><br />
+            <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
+            <a href="/right-to-self-determination/">Read the Right to Self-Determination &rarr;</a><br />
+            <a href="/trust-governance/">Read Trust &amp; Stewardship &rarr;</a>
+          </p>
+        </aside>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

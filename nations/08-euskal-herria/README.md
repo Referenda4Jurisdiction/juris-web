@@ -1,6 +1,6 @@
 # JURIS Euskal Herria (Basque Country) — handover package
 
-- **Chapter:** JURIS Euskal Herria (Basque Country) (canonical order 08 of 16)
+- **Chapter:** JURIS Euskal Herria (Basque Country) (canonical order 08 of 16 & counting)
 - **Default interim address:** `euskal-herria.juris.earth` (302 redirect to `https://juris.earth/euskal-herria/`)
 - **Umbrella path:** `https://juris.earth/euskal-herria/`
 - **Optional independent domain:** `juris.eus` (or any standalone domain the local chapter chooses to register)
