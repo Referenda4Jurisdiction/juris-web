@@ -24,7 +24,7 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
 >
   <header class="page-head">
     <div class="wrap">
-      <p class="crumb"><a href="/nations/">&larr; All nation chapters</a></p>
+      <p class="crumb"><a href="/natural-regions/">&larr; All natural-region chapters</a></p>
       <p class="eyebrow">Chapter {num} of 15{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
       <h1>{nation.name}</h1>
       <p class="lead">{nation.place} — standing on {nation.charter}.</p>
@@ -151,8 +151,8 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
     </section>
 
     <nav class="pager" aria-label="Chapter navigation">
-      {prev ? <a href={`/${prev.slug}/`}>&larr; {prev.name}</a> : <a href="/nations/">&larr; All chapters</a>}
-      {next ? <a href={`/${next.slug}/`}>{next.name} &rarr;</a> : <a href="/nations/">All chapters &rarr;</a>}
+      {prev ? <a href={`/${prev.slug}/`}>&larr; {prev.name}</a> : <a href="/natural-regions/">&larr; All chapters</a>}
+      {next ? <a href={`/${next.slug}/`}>{next.name} &rarr;</a> : <a href="/natural-regions/">All chapters &rarr;</a>}
     </nav>
   </div>
 </BaseLayout>

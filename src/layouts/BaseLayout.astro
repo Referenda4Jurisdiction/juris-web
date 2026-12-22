@@ -19,7 +19,7 @@ const nav = [
   { href: '/', label: t('nav.home'), match: (p: string) => p === '/' },
   { href: '/trial-by-jury/', label: t('nav.trialByJury'), match: (p: string) => p.startsWith('/trial-by-jury') },
   { href: '/courts-of-conscience/', label: t('nav.courts'), match: (p: string) => p.startsWith('/courts-of-conscience') },
-  { href: '/nations/', label: t('nav.nations'), match: (p: string) => p.startsWith('/nations') },
+  { href: '/natural-regions/', label: t('nav.nations'), match: (p: string) => p.startsWith('/natural-regions') },
   { href: '/legal/', label: t('nav.legal'), match: (p: string) => p.startsWith('/legal') },
   { href: '/about/', label: t('nav.about'), match: (p: string) => p.startsWith('/about') },
 ];
@@ -94,9 +94,9 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
             </ul>
           </div>
           <div>
-            <p class="footer-heading">Nation Chapters</p>
+            <p class="footer-heading">Natural Region Chapters</p>
             <ul class="footer-links">
-              <li><a href="/nations/">All fifteen nation chapters</a></li>
+              <li><a href="/natural-regions/">All fifteen natural-region chapters</a></li>
               <li><a href="/alba/">Alba (Scotland)</a></li>
               <li><a href="/england/">England</a></li>
               <li><a href="/eire/">Éire (Ireland)</a></li>
