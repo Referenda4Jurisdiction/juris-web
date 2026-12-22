@@ -2,9 +2,9 @@
   "chapter": "JURIS Picts",
   "order": 10,
   "slug": "picts",
+  "defaultInterimDomain": "picts.juris.earth",
   "umbrellaPath": "https://juris.earth/picts/",
-  "regionalDomain": null,
-  "listedDomainOrPath": "juris.earth/picts",
+  "optionalIndependentDomain": null,
   "languages": [
     {
       "code": "en",
@@ -17,6 +17,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-picts",
     "suggestedPagesProject": "juris-picts",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is picts.juris.earth (redirecting via 302 to https://juris.earth/picts/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

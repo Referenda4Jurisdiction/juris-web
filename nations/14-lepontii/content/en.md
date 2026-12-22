@@ -6,6 +6,8 @@ status: starter
 
 # JURIS Lepontii
 
+**Default interim address:** `lepontii.juris.earth`
+
 **Primary founding charter:** Lepontic customary sovereignty and the valley compacts
 
 **Summons:** Voice of the Alpine Chieftain

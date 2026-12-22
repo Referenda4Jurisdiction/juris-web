@@ -2,9 +2,9 @@
   "chapter": "JURIS Gauls",
   "order": 11,
   "slug": "gauls",
+  "defaultInterimDomain": "gauls.juris.earth",
   "umbrellaPath": "https://juris.earth/gauls/",
-  "regionalDomain": null,
-  "listedDomainOrPath": "juris.earth/gauls",
+  "optionalIndependentDomain": null,
   "languages": [
     {
       "code": "en",
@@ -21,6 +21,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-gauls",
     "suggestedPagesProject": "juris-gauls",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is gauls.juris.earth (redirecting via 302 to https://juris.earth/gauls/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

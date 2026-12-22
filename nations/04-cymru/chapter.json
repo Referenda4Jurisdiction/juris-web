@@ -2,9 +2,9 @@
   "chapter": "JURIS Cymru (Wales)",
   "order": 4,
   "slug": "cymru",
+  "defaultInterimDomain": "cymru.juris.earth",
   "umbrellaPath": "https://juris.earth/cymru/",
-  "regionalDomain": "juris.cymru",
-  "listedDomainOrPath": "juris.cymru",
+  "optionalIndependentDomain": "juris.cymru",
   "languages": [
     {
       "code": "en",
@@ -21,6 +21,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-cymru",
     "suggestedPagesProject": "juris-cymru",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is cymru.juris.earth (redirecting via 302 to https://juris.earth/cymru/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

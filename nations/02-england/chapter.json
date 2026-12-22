@@ -2,9 +2,9 @@
   "chapter": "JURIS England",
   "order": 2,
   "slug": "england",
+  "defaultInterimDomain": "england.juris.earth",
   "umbrellaPath": "https://juris.earth/england/",
-  "regionalDomain": null,
-  "listedDomainOrPath": "juris.earth/england",
+  "optionalIndependentDomain": null,
   "languages": [
     {
       "code": "en",
@@ -17,6 +17,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-england",
     "suggestedPagesProject": "juris-england",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is england.juris.earth (redirecting via 302 to https://juris.earth/england/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

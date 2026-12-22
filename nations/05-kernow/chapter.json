@@ -2,9 +2,9 @@
   "chapter": "JURIS Kernow (Cornwall)",
   "order": 5,
   "slug": "kernow",
+  "defaultInterimDomain": "kernow.juris.earth",
   "umbrellaPath": "https://juris.earth/kernow/",
-  "regionalDomain": null,
-  "listedDomainOrPath": "juris.earth/kernow",
+  "optionalIndependentDomain": null,
   "languages": [
     {
       "code": "en",
@@ -21,6 +21,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-kernow",
     "suggestedPagesProject": "juris-kernow",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is kernow.juris.earth (redirecting via 302 to https://juris.earth/kernow/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

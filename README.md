@@ -2,57 +2,62 @@
 
 Static website for **JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns**.
 
-- Umbrella: **JURIS Internatural** — `juris.earth`
-- Programme: **JURIS Courts of Conscience**
+- Umbrella: **JURIS Internatural** — `https://juris.earth` (live on Cloudflare Pages)
+- Programme: **JURIS Courts of Conscience** & **Authentic Trial by Jury**
 - Stack: [Astro](https://astro.build) (static output) on **Cloudflare Pages**, source on **GitHub**
 
-This is the starter site: the internatural umbrella homepage, a directory of all 15 nation chapters, a starter page for every chapter, and the central hubs.
+This site hosts the Internatural umbrella homepage, the constitutional Trial by Jury page, a directory of all 15 natural-region chapters, a dedicated page for every chapter, and the central hubs.
 
-## Architecture: central subdomains and clean regional handover
+## Architecture: default interim subdomains and clean regional handover
 
 **Central JURIS** stays on the umbrella domain and its subdomains:
 
-| Central hub | Planned subdomain | Preview path |
+| Central hub | Planned subdomain | Live path |
 |---|---|---|
 | Home | `juris.earth` | `/` |
+| Authentic Trial by Jury | `juris.earth/trial-by-jury/` | `/trial-by-jury/` |
 | Courts of Conscience | `courts.juris.earth` | `/courts-of-conscience/` |
 | Legal library | `legal.juris.earth` | `/legal/` |
 | Archive | `archive.juris.earth` | `/archive/` |
+| Trust & governance | `juris.earth/trust-governance/` | `/trust-governance/` |
 
-**Regional nation sites** are kept cleanly separable, so each regional domain and site can be handed over directly to the local teams, chiefs, or people running their own jurisdiction:
+**Default interim solution for natural-region chapters (`<nation>.juris.earth`):**
 
-- Every chapter has a self-contained folder in [`nations/`](nations/README.md) (`nations/01-alba/` … `nations/15-galatians/`) with `chapter.json`, per-language `content/`, and a standalone `site/` that needs no build step.
-- To hand a chapter over, copy its folder into its own GitHub repository and deploy `site/` to its own Cloudflare Pages project in the regional team's own Cloudflare account, then attach its regional domain (for example `juris.scot`).
-- Until handover, each chapter is also served on the umbrella site at its path (`/alba/`, `/england/`, `/eire/`, `/cymru/`, …).
+- Every chapter has a dedicated free subdomain on `juris.earth` (`alba.juris.earth`, `england.juris.earth`, `eire.juris.earth`, `cymru.juris.earth`, etc.) configured in Cloudflare DNS (proxied `CNAME` -> `juris-web.pages.dev`) with a Zone Single Redirect Rule (`302` temporary redirect) to `https://juris.earth/<slug>/`.
+- Using `302` avoids browser `301` caching lock-in so any chapter subdomain can be repointed to a standalone regional site or domain at any time.
+- **Independent domains remain completely optional:** any nation or local jurisdiction is free to register and connect its own independent domain (such as `juris.scot`, `juris.cymru`, `juris.irish`, `juris.bzh`, `juris.eus`, `juris.cat`, `juris.gal`, or any standalone domain of its choosing) whenever it wishes.
+- Every chapter has a self-contained handover folder in [`nations/`](nations/README.md) (`nations/01-alba/` … `nations/15-galatians/`) with `chapter.json`, per-language `content/`, and a standalone `site/` that needs no build step.
 
-See [`central/README.md`](central/README.md) for the central hub map. No domains or paid plans are attached by this repository.
+See [`central/README.md`](central/README.md) for the central hub map.
 
-## Pages
+## Pages (24 total)
 
-| Path | Page |
-|---|---|
-| `/` | JURIS Internatural umbrella homepage and chapter directory |
-| `/nations/` | All 15 nation chapters |
-| `/about/` | About JURIS and the site architecture |
-| `/courts-of-conscience/` | JURIS Courts of Conscience |
-| `/legal/` | Legal library |
-| `/archive/` | Archive |
-| `/trust-governance/` | Internatural Trust & decentralised governance |
-| `/alba/` | JURIS Alba (Scotland) — `juris.scot` |
-| `/england/` | JURIS England |
-| `/eire/` | JURIS Éire (Ireland) — `juris.irish` |
-| `/cymru/` | JURIS Cymru (Wales) — `juris.cymru` |
-| `/kernow/` | JURIS Kernow (Cornwall) |
-| `/mannin/` | JURIS Ellan Vannin (Isle of Man) |
-| `/breizh/` | JURIS Breizh (Brittany) — `juris.bzh` |
-| `/euskal-herria/` | JURIS Euskal Herria (Basque Country) — `juris.eus` |
-| `/catalunya/` | JURIS Catalunya & València — `juris.cat` |
-| `/picts/` | JURIS Picts |
-| `/gauls/` | JURIS Gauls |
-| `/occitania/` | JURIS Occitània (Cathars) |
-| `/celtiberians/` | JURIS Celtiberians (incl. Galicia) — `juris.gal` |
-| `/lepontii/` | JURIS Lepontii |
-| `/galatians/` | JURIS Galatians |
+| Path | Page | Default interim subdomain |
+|---|---|---|
+| `/` | JURIS Internatural umbrella homepage | `juris.earth` |
+| `/trial-by-jury/` | Authentic Trial by Jury | — |
+| `/natural-regions/` | All 15 natural-region chapters (`/nations/` redirects here) | — |
+| `/about/` | About JURIS and the site architecture | — |
+| `/courts-of-conscience/` | JURIS Courts of Conscience | `courts.juris.earth` (planned) |
+| `/legal/` | Legal library & founding charters | `legal.juris.earth` (planned) |
+| `/archive/` | Archive | `archive.juris.earth` (planned) |
+| `/trust-governance/` | Internatural Trust & decentralised governance | — |
+| `/404` | Not found | — |
+| `/alba/` | JURIS Alba (Scotland) | `alba.juris.earth` (optional independent: `juris.scot`) |
+| `/england/` | JURIS England | `england.juris.earth` |
+| `/eire/` | JURIS Éire (Ireland) | `eire.juris.earth` (optional independent: `juris.irish`) |
+| `/cymru/` | JURIS Cymru (Wales) | `cymru.juris.earth` (optional independent: `juris.cymru`) |
+| `/kernow/` | JURIS Kernow (Cornwall) | `kernow.juris.earth` |
+| `/mannin/` | JURIS Ellan Vannin (Isle of Man) | `mannin.juris.earth` |
+| `/breizh/` | JURIS Breizh (Brittany) | `breizh.juris.earth` (optional independent: `juris.bzh`) |
+| `/euskal-herria/` | JURIS Euskal Herria (Basque Country) | `euskal-herria.juris.earth` (optional independent: `juris.eus`) |
+| `/catalunya/` | JURIS Catalunya & València | `catalunya.juris.earth` (optional independent: `juris.cat`) |
+| `/picts/` | JURIS Picts | `picts.juris.earth` |
+| `/gauls/` | JURIS Gauls | `gauls.juris.earth` |
+| `/occitania/` | JURIS Occitània (Cathars) | `occitania.juris.earth` |
+| `/celtiberians/` | JURIS Celtiberians (incl. Galicia) | `celtiberians.juris.earth` (optional independent: `juris.gal`) |
+| `/lepontii/` | JURIS Lepontii | `lepontii.juris.earth` |
+| `/galatians/` | JURIS Galatians | `galatians.juris.earth` |
 
 Chapter data lives in `src/data/nations.ts`. Chapter pages are generated by `src/pages/[slug].astro`.
 
@@ -86,7 +91,7 @@ npm run preview   # serve the built site locally
 
 Production security headers are in `public/_headers`. Convenience redirects are in `public/_redirects`.
 
-**Direct upload (current preview):** build locally, then upload `dist/` to the Pages project `juris-web`. The live preview is `https://juris-web.pages.dev`.
+**Direct upload (live):** build locally, then upload `dist/` to the Pages project `juris-web`. Live at `https://juris.earth` (and preview `https://juris-web.pages.dev`).
 
 **Push-to-deploy note:** Cloudflare does not allow a Direct Upload Pages project to be converted to Git integration later. For automatic deploys on every push, create a new Pages project connected to this GitHub repository (Workers & Pages → Create → Pages → Connect to Git) with:
 
@@ -97,8 +102,6 @@ Production security headers are in `public/_headers`. Convenience redirects are 
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Node version | 20 or later (`NODE_VERSION=20`) |
-
-Custom domains are attached later, only after the domain has been registered with explicit confirmation.
 
 ## Security
 

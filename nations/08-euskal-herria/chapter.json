@@ -2,9 +2,9 @@
   "chapter": "JURIS Euskal Herria (Basque Country)",
   "order": 8,
   "slug": "euskal-herria",
+  "defaultInterimDomain": "euskal-herria.juris.earth",
   "umbrellaPath": "https://juris.earth/euskal-herria/",
-  "regionalDomain": "juris.eus",
-  "listedDomainOrPath": "juris.eus",
+  "optionalIndependentDomain": "juris.eus",
   "languages": [
     {
       "code": "en",
@@ -21,6 +21,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-euskal-herria",
     "suggestedPagesProject": "juris-euskal-herria",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is euskal-herria.juris.earth (redirecting via 302 to https://juris.earth/euskal-herria/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

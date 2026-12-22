@@ -6,6 +6,8 @@ status: starter
 
 # JURIS Picts
 
+**Default interim address:** `picts.juris.earth`
+
 **Primary founding charter:** The northern customary self-rule of the Pictish peoples
 
 **Summons:** Voice of Bridei mac Bili

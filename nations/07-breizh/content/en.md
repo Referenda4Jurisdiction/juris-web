@@ -6,6 +6,8 @@ status: starter
 
 # JURIS Breizh (Brittany)
 
+**Default interim address:** `breizh.juris.earth`
+
 **Primary founding charter:** The Custom of Brittany and the guarantees of the 1532 Treaty of Union
 
 **Summons:** Voice of Nominoë

@@ -2,9 +2,9 @@
   "chapter": "JURIS Galatians",
   "order": 15,
   "slug": "galatians",
+  "defaultInterimDomain": "galatians.juris.earth",
   "umbrellaPath": "https://juris.earth/galatians/",
-  "regionalDomain": null,
-  "listedDomainOrPath": "juris.earth/galatians",
+  "optionalIndependentDomain": null,
   "languages": [
     {
       "code": "en",
@@ -21,6 +21,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-galatians",
     "suggestedPagesProject": "juris-galatians",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is galatians.juris.earth (redirecting via 302 to https://juris.earth/galatians/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

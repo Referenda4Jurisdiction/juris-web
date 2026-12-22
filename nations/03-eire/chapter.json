@@ -2,9 +2,9 @@
   "chapter": "JURIS Éire (Ireland)",
   "order": 3,
   "slug": "eire",
+  "defaultInterimDomain": "eire.juris.earth",
   "umbrellaPath": "https://juris.earth/eire/",
-  "regionalDomain": "juris.irish",
-  "listedDomainOrPath": "juris.irish",
+  "optionalIndependentDomain": "juris.irish",
   "languages": [
     {
       "code": "en",
@@ -21,6 +21,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-eire",
     "suggestedPagesProject": "juris-eire",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is eire.juris.earth (redirecting via 302 to https://juris.earth/eire/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

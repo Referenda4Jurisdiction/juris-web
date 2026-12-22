@@ -6,6 +6,8 @@ status: starter
 
 # JURIS Gauls
 
+**Default interim address:** `gauls.juris.earth`
+
 **Primary founding charter:** Gaul's native customary heritage
 
 **Summons:** Voice of Vercingetorix

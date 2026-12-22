@@ -6,6 +6,8 @@ status: starter
 
 # JURIS Celtiberians (incl. Galicia)
 
+**Default interim address:** `celtiberians.juris.earth`
+
 **Primary founding charter:** Celtiberian customary law and the local Fueros
 
 **Summons:** Voice of Viriathus

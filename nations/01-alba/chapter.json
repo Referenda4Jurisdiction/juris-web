@@ -2,9 +2,9 @@
   "chapter": "JURIS Alba (Scotland)",
   "order": 1,
   "slug": "alba",
+  "defaultInterimDomain": "alba.juris.earth",
   "umbrellaPath": "https://juris.earth/alba/",
-  "regionalDomain": "juris.scot",
-  "listedDomainOrPath": "juris.scot",
+  "optionalIndependentDomain": "juris.scot",
   "languages": [
     {
       "code": "en",
@@ -21,6 +21,6 @@
     "standaloneOutput": "site/",
     "suggestedRepository": "juris-alba",
     "suggestedPagesProject": "juris-alba",
-    "notes": "This folder is self-contained. It can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account."
+    "notes": "Default interim web address is alba.juris.earth (redirecting via 302 to https://juris.earth/alba/). This folder is self-contained and can be copied into its own GitHub repository and deployed to its own Cloudflare Pages project (or another static host) under the regional team's own account, with any independent domain they choose to register."
   }
 }

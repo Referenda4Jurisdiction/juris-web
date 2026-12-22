@@ -1,26 +1,26 @@
 # JURIS Éire (Ireland) — handover package
 
 - **Chapter:** JURIS Éire (Ireland) (canonical order 03 of 15)
-- **Listed domain / path:** `juris.irish`
-- **Regional domain:** `juris.irish`
+- **Default interim address:** `eire.juris.earth` (302 redirect to `https://juris.earth/eire/`)
 - **Umbrella path:** `https://juris.earth/eire/`
+- **Optional independent domain:** `juris.irish` (or any standalone domain the local chapter chooses to register)
 - **Languages:** English, Irish (Gaeilge)
 
 ## What is in this folder
 
 | Path | Purpose |
 |---|---|
-| `chapter.json` | Chapter configuration: names, domains, languages, charter, handover settings. |
+| `chapter.json` | Chapter configuration: names, default interim subdomain, optional independent domain, languages, charter, handover settings. |
 | `content/` | Summons text per language (Markdown). English starter plus a placeholder for each native language. |
 | `site/` | A complete standalone static site (HTML + CSS + SVG assets + security headers). No build step required. |
 
 ## Handover
 
-This folder is self-contained and does not import anything from the umbrella site.
+By default, `eire.juris.earth` serves as the clean, free interim address for this chapter on `juris.earth`. This folder is self-contained and does not import anything from the umbrella site, so the local people, chiefs, or kin can take over hosting or connect an independent domain whenever they wish:
 
 1. Copy this folder into a new repository, for example `juris-eire`, owned by the regional team.
 2. In the regional team's own Cloudflare account, create a Pages project (for example `juris-eire`) with no build command and output directory `site`.
-3. Attach `juris.irish` as the custom domain once the regional team controls that domain.
-4. On the umbrella domain, `juris.earth/eire/` can then link to, or redirect to, the regional site.
+3. Attach `juris.irish` (or any independent domain chosen by the chapter) as the custom domain once the regional team controls it, or keep using `eire.juris.earth` pointed to their Pages project.
+4. On the umbrella domain, `eire.juris.earth` and `juris.earth/eire/` can then link to, or redirect to, the regional site.
 
 Nothing is registered, purchased, or transferred without explicit confirmation from the people responsible.

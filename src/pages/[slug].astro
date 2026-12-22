@@ -34,7 +34,7 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
   <div class="wrap page-body">
     <dl class="meta-list">
       <div>
-        <dt>Seat of jurisdiction</dt>
+        <dt>Default interim address</dt>
         <dd><code>{nation.domain}</code></dd>
       </div>
       <div>
@@ -70,18 +70,14 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
         <aside class="panel" aria-labelledby="chapter-stewardship-heading">
           <h3 id="chapter-stewardship-heading">Stewardship of this Chapter</h3>
           <p>
-            {nation.nativeDomain ? (
-              <>
-                The regional seat <code>{nation.nativeDomain}</code> is held distinctly for {nation.shortName}, so
-                this chapter stands under the direct stewardship of its own people, kin, and chiefs running their own
-                jurisdiction.
-              </>
+            As the default interim solution, this chapter is reached directly at <code>{nation.domain}</code> (routing
+            to <code>juris.earth/{nation.slug}/</code>). Its files and content are kept cleanly separable so the people,
+            kin, and chiefs of {nation.shortName} are completely free to register and connect their own independent
+            domain{nation.optionalIndependentDomain ? (
+              <> (for example <code>{nation.optionalIndependentDomain}</code> or any standalone domain they choose)</>
             ) : (
-              <>
-                This chapter holds its own charter record and summons under the Internatural Trust, standing ready
-                for direct stewardship by the living people of {nation.shortName}.
-              </>
-            )}
+              <> of their choosing</>
+            )} whenever they wish.
           </p>
           <p class="note">
             The full summons for {nation.name} will be published here

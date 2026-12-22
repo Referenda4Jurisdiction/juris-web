@@ -6,6 +6,8 @@ status: starter
 
 # JURIS Occitània (Cathars)
 
+**Default interim address:** `occitania.juris.earth`
+
 **Primary founding charter:** The Occitan Furs (customary laws of Occitania)
 
 **Summons:** Voice of Raymond-Roger Trencavel

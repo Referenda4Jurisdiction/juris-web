@@ -6,6 +6,8 @@ status: starter
 
 # JURIS Catalunya & València
 
+**Default interim address:** `catalunya.juris.earth`
+
 **Primary founding charter:** The Usatges de Barcelona, the Constitucions de Catalunya and the Furs de València
 
 **Summons:** Voice of Rafael Casanova

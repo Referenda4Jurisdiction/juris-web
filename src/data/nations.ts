@@ -1,5 +1,8 @@
 // JURIS nation chapters — canonical order, taken from /workspace/JURIS/README.md
 // and each chapter's SUB-BRAND.md. Do not add claims that are not in the campaign files.
+// Default interim addressing: <slug>.juris.earth (free Cloudflare subdomains redirecting
+// cleanly to juris.earth/<slug>/). Any nation or local jurisdiction may register and connect
+// its own independent domain whenever it wishes.
 
 export interface Nation {
   /** Canonical order, 1–15 */
@@ -12,10 +15,10 @@ export interface Nation {
   shortName: string;
   /** Native-language / English place name pairing */
   place: string;
-  /** Domain or path as listed in the JURIS README */
+  /** Default interim web address (<slug>.juris.earth) */
   domain: string;
-  /** Standalone native-nation domain, if the chapter has one */
-  nativeDomain?: string;
+  /** Optional independent native-nation domain example, if a real TLD exists and the local chapter chooses to register it */
+  optionalIndependentDomain?: string;
   /** Primary founding charter */
   charter: string;
   /** Campaign piece and its voice */
@@ -37,8 +40,8 @@ export const nations: Nation[] = [
     name: 'JURIS Alba (Scotland)',
     shortName: 'Alba',
     place: 'Scotland · Alba',
-    domain: 'juris.scot',
-    nativeDomain: 'juris.scot',
+    domain: 'alba.juris.earth',
+    optionalIndependentDomain: 'juris.scot',
     charter: 'Scots customary law, the Declaration of Arbroath (1320), and the Claim of Right (1689)',
     piece: 'Piece 01 — Voice of William Wallace',
     languages: [
@@ -56,7 +59,7 @@ export const nations: Nation[] = [
     name: 'JURIS England',
     shortName: 'England',
     place: 'England',
-    domain: 'juris.earth/england',
+    domain: 'england.juris.earth',
     charter:
       "King Alfred's Common Law and Doom Book, the 1100 Charter of Liberties, and Magna Carta (1215) & Charter of the Forest (1217)",
     piece: 'Piece 02 — Voice of Hereward the Wake',
@@ -72,10 +75,10 @@ export const nations: Nation[] = [
     name: 'JURIS Éire (Ireland)',
     shortName: 'Éire',
     place: 'Ireland · Éire',
-    domain: 'juris.irish',
-    nativeDomain: 'juris.irish',
+    domain: 'eire.juris.earth',
+    optionalIndependentDomain: 'juris.irish',
     charter: 'Brehon Law (Fénechas / Dlí na mBreithiún) and the High Kingship of Ireland',
-    piece: 'Piece 03 — Voice of Hugh O\'Neill',
+    piece: "Piece 03 — Voice of Hugh O'Neill",
     languages: [
       { code: 'en', name: 'English' },
       { code: 'ga', name: 'Irish (Gaeilge)' },
@@ -91,8 +94,8 @@ export const nations: Nation[] = [
     name: 'JURIS Cymru (Wales)',
     shortName: 'Cymru',
     place: 'Wales · Cymru',
-    domain: 'juris.cymru',
-    nativeDomain: 'juris.cymru',
+    domain: 'cymru.juris.earth',
+    optionalIndependentDomain: 'juris.cymru',
     charter: "Cyfraith Hywel (the Laws of Hywel Dda) and Cymru's native title",
     piece: 'Piece 04 — Voice of Owain Glyndŵr',
     languages: [
@@ -110,7 +113,7 @@ export const nations: Nation[] = [
     name: 'JURIS Kernow (Cornwall)',
     shortName: 'Kernow',
     place: 'Cornwall · Kernow',
-    domain: 'juris.earth/kernow',
+    domain: 'kernow.juris.earth',
     charter: 'The Stannary Charter (1508) and the customary rights of Kernow',
     piece: 'Voice of Michael An Gof',
     languages: [
@@ -125,7 +128,7 @@ export const nations: Nation[] = [
     name: 'JURIS Ellan Vannin (Isle of Man)',
     shortName: 'Mannin',
     place: 'Isle of Man · Ellan Vannin',
-    domain: 'juris.earth/mannin',
+    domain: 'mannin.juris.earth',
     charter: "Tynwald's customary authority and the Breast Laws",
     piece: 'Voice of Illiam Dhone',
     languages: [
@@ -140,8 +143,8 @@ export const nations: Nation[] = [
     name: 'JURIS Breizh (Brittany)',
     shortName: 'Breizh',
     place: 'Brittany · Breizh',
-    domain: 'juris.bzh',
-    nativeDomain: 'juris.bzh',
+    domain: 'breizh.juris.earth',
+    optionalIndependentDomain: 'juris.bzh',
     charter: 'The Custom of Brittany and the guarantees of the 1532 Treaty of Union',
     piece: 'Voice of Nominoë',
     languages: [
@@ -156,8 +159,8 @@ export const nations: Nation[] = [
     name: 'JURIS Euskal Herria (Basque Country)',
     shortName: 'Euskal Herria',
     place: 'Basque Country · Euskal Herria',
-    domain: 'juris.eus',
-    nativeDomain: 'juris.eus',
+    domain: 'euskal-herria.juris.earth',
+    optionalIndependentDomain: 'juris.eus',
     charter: 'The sworn Foruak (Fueros) and the oath of Gernika (Batzar Nagusiak)',
     piece: 'Voice of the Defender of Gernika',
     languages: [
@@ -172,8 +175,8 @@ export const nations: Nation[] = [
     name: 'JURIS Catalunya & València',
     shortName: 'Catalunya',
     place: 'Catalunya & València',
-    domain: 'juris.cat',
-    nativeDomain: 'juris.cat',
+    domain: 'catalunya.juris.earth',
+    optionalIndependentDomain: 'juris.cat',
     charter: 'The Usatges de Barcelona, the Constitucions de Catalunya and the Furs de València',
     piece: 'Voice of Rafael Casanova',
     languages: [
@@ -188,7 +191,7 @@ export const nations: Nation[] = [
     name: 'JURIS Picts',
     shortName: 'Picts',
     place: 'The Pictish peoples',
-    domain: 'juris.earth/picts',
+    domain: 'picts.juris.earth',
     charter: 'The northern customary self-rule of the Pictish peoples',
     piece: 'Voice of Bridei mac Bili',
     languages: [{ code: 'en', name: 'English (Pictish has no surviving written language)' }],
@@ -200,7 +203,7 @@ export const nations: Nation[] = [
     name: 'JURIS Gauls',
     shortName: 'Gauls',
     place: 'Gaul',
-    domain: 'juris.earth/gauls',
+    domain: 'gauls.juris.earth',
     charter: "Gaul's native customary heritage",
     piece: 'Voice of Vercingetorix',
     languages: [
@@ -215,7 +218,7 @@ export const nations: Nation[] = [
     name: 'JURIS Occitània (Cathars)',
     shortName: 'Occitània',
     place: 'Occitània',
-    domain: 'juris.earth/occitania',
+    domain: 'occitania.juris.earth',
     charter: 'The Occitan Furs (customary laws of Occitania)',
     piece: 'Voice of Raymond-Roger Trencavel',
     languages: [
@@ -230,8 +233,8 @@ export const nations: Nation[] = [
     name: 'JURIS Celtiberians (incl. Galicia)',
     shortName: 'Celtiberians',
     place: 'Celtiberia & Galicia',
-    domain: 'juris.gal / juris.earth/celtiberians',
-    nativeDomain: 'juris.gal',
+    domain: 'celtiberians.juris.earth',
+    optionalIndependentDomain: 'juris.gal',
     charter: 'Celtiberian customary law and the local Fueros',
     piece: 'Voice of Viriathus',
     languages: [
@@ -247,7 +250,7 @@ export const nations: Nation[] = [
     name: 'JURIS Lepontii',
     shortName: 'Lepontii',
     place: 'The Alpine valleys',
-    domain: 'juris.earth/lepontii',
+    domain: 'lepontii.juris.earth',
     charter: 'Lepontic customary sovereignty and the valley compacts',
     piece: 'Voice of the Alpine Chieftain',
     languages: [
@@ -262,7 +265,7 @@ export const nations: Nation[] = [
     name: 'JURIS Galatians',
     shortName: 'Galatians',
     place: 'Galatia',
-    domain: 'juris.earth/galatians',
+    domain: 'galatians.juris.earth',
     charter: "The Drynemeton's customary self-rule",
     piece: 'Voice of Ortiagon',
     languages: [
