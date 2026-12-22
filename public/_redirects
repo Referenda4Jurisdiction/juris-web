@@ -20,6 +20,8 @@
 /catalonia       /catalunya/     301
 /galicia         /celtiberians/  301
 
-# Natural Regions section (formerly Nations)
-/nations          /natural-regions/ 301
-/nations/         /natural-regions/ 301
+# JURIS Regions section (formerly Nations, Natural Regions)
+/nations          /juris-regions/ 301
+/nations/         /juris-regions/ 301
+/natural-regions   /juris-regions/ 301
+/natural-regions/  /juris-regions/ 301
