@@ -1,6 +1,6 @@
 # JURIS Catalunya & València — handover package
 
-- **Chapter:** JURIS Catalunya & València (canonical order 09 of 16 & counting)
+- **Chapter:** JURIS Catalunya & València (canonical order 09 of 17 & counting)
 - **Default interim address:** `catalunya.juris.earth` (302 redirect to `https://juris.earth/catalunya/`)
 - **Umbrella path:** `https://juris.earth/catalunya/`
 - **Optional independent domain:** `juris.cat` (or any standalone domain the local chapter chooses to register)

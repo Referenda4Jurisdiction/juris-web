@@ -1,0 +1,18 @@
+{
+  "chapter": "JURIS Panjab",
+  "order": 17,
+  "slug": "panjab",
+  "defaultInterimDomain": "panjab.juris.earth",
+  "standaloneUrl": "https://panjab.juris.earth/",
+  "umbrellaPath": "https://juris.earth/panjab/",
+  "optionalIndependentDomain": null,
+  "status": "published",
+  "charter": "Pre-1849 Sovereign Empire of Panjab & Treaty of Amritsar (1809); Native Panjabi/Sikh Customary Governance (Panj Pyare, Sarbat Khalsa, Gurmata, Panchayats)",
+  "handover": {
+    "separable": true,
+    "standaloneOutput": "site/",
+    "suggestedRepository": "juris-panjab",
+    "suggestedPagesProject": "juris-panjab",
+    "notes": "Published two-tier architecture: juris.earth/panjab/ carries the Executive Case & Claim Lead and Six Tenets summary with a direct link to the standalone regional seat at https://panjab.juris.earth/, which deploys nations/17-panjab/site/ directly with the complete Comprehensive Regional Case and Court of Conscience Indictment."
+  }
+}

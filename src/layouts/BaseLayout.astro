@@ -16,7 +16,6 @@ const canonical = new URL(path, Astro.site ?? 'https://juris.earth').href;
 const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns' : `${title} · JURIS`;
 
 const nav = [
-  { href: '/', label: t('nav.home'), match: (p: string) => p === '/' },
   { href: '/trial-by-jury/', label: t('nav.trialByJury'), match: (p: string) => p.startsWith('/trial-by-jury') },
   { href: '/right-to-self-determination/', label: t('nav.selfDetermination'), match: (p: string) => p.startsWith('/right-to-self-determination') },
   { href: '/courts-of-conscience/', label: t('nav.courts'), match: (p: string) => p.startsWith('/courts-of-conscience') },
@@ -99,7 +98,7 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
           <div>
             <p class="footer-heading">JURIS Region Chapters</p>
             <ul class="footer-links">
-              <li><a href="/juris-regions/">All sixteen JURIS Region Chapters (&amp; counting)</a></li>
+              <li><a href="/juris-regions/">All seventeen JURIS Region Chapters (&amp; counting)</a></li>
               <li><a href="/alba/">Alba (Scotland)</a></li>
               <li><a href="/england/">England</a></li>
               <li><a href="/eire/">Éire (Ireland)</a></li>

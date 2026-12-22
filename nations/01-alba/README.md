@@ -1,6 +1,6 @@
 # JURIS Alba (Scotland) — handover package
 
-- **Chapter:** JURIS Alba (Scotland) (canonical order 01 of 16 & counting)
+- **Chapter:** JURIS Alba (Scotland) (canonical order 01 of 17 & counting)
 - **Default interim address:** `alba.juris.earth` (302 redirect to `https://juris.earth/alba/`)
 - **Umbrella path:** `https://juris.earth/alba/`
 - **Optional independent domain:** `juris.scot` (or any standalone domain the local chapter chooses to register)

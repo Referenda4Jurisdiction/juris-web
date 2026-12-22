@@ -5,7 +5,7 @@
 // its own independent domain whenever it wishes.
 
 export interface Nation {
-  /** Canonical order, 1–16 */
+  /** Canonical order, 1–17 & counting */
   order: number;
   /** URL slug on the umbrella site, e.g. /alba */
   slug: string;
@@ -288,6 +288,21 @@ export const nations: Nation[] = [
     piece: 'Three Jurisdictions Living and Thriving on One Shared Land — Foundational Case',
     languages: [{ code: 'en', name: 'English' }],
     folder: '01-JURIS-Nations/16-JURIS-The-Holy-Land/',
+  },
+  {
+    order: 17,
+    slug: 'panjab',
+    name: 'JURIS Panjab',
+    shortName: 'Panjab',
+    place: 'Panjab — The Land of the Five Rivers',
+    domain: 'panjab.juris.earth',
+    charter:
+      'Pre-1849 Sovereign Empire of Panjab & Treaty of Amritsar (1809); Native Panjabi/Sikh Customary Governance (Panj Pyare, Sarbat Khalsa, Gurmata, Panchayats)',
+    piece: 'Comprehensive Regional Case & Court of Conscience Indictment — Referendum by Authentic Trial by Jury',
+    languages: [{ code: 'en', name: 'English' }],
+    distinction:
+      'JURIS Panjab stands strictly against colonial conquest, imperial partition, and centralised statutory overreach — never against ordinary neighbouring peoples across South Asia.',
+    folder: '01-JURIS-Nations/JURIS-Panjab/',
   },
 ];
 

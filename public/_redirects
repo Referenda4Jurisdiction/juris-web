@@ -21,6 +21,8 @@
 /galicia         /celtiberians/  301
 /holy-land       /theholyland/   301
 /holy-land/      /theholyland/   301
+/punjab          /panjab/        301
+/punjab/         /panjab/        301
 
 # JURIS Regions section (formerly Nations, Natural Regions)
 /nations          /juris-regions/ 301

@@ -1,6 +1,6 @@
 # JURIS Kernow (Cornwall) — handover package
 
-- **Chapter:** JURIS Kernow (Cornwall) (canonical order 05 of 16 & counting)
+- **Chapter:** JURIS Kernow (Cornwall) (canonical order 05 of 17 & counting)
 - **Default interim address:** `kernow.juris.earth` (302 redirect to `https://juris.earth/kernow/`)
 - **Umbrella path:** `https://juris.earth/kernow/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)
