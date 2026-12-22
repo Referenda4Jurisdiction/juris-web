@@ -4,55 +4,51 @@ import Divider from '../components/Divider.astro';
 import { nations } from '../data/nations';
 ---
 <BaseLayout
-  title="Legal library"
-  description="The central JURIS legal library: Referenda for Jurisdiction of Natural Law for Indigenous People, Constitutional Trial by Jury across the lawful and legislative realms, and the founding charter of each nation chapter."
+  title="Charters & Law"
+  description="JURIS Charters and Law — the unbroken founding charters, customary laws, and two-realm constitutional case adjudicated by Authentic Trial by Jury."
   path="/legal/"
 >
   <header class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Central JURIS · legal.juris.earth</p>
-      <h1>Legal library</h1>
+      <p class="eyebrow">JURIS Internatural · legal.juris.earth</p>
+      <h1>Charters &amp; Law</h1>
       <p class="lead">
-        The common ground across every chapter: one Common Law, Constitutional Trial by Jury (twelve equals
-        selected by lot from the Indigenous people, judging both fact and law by unanimous conscience across
-        both the lawful and legislative realms), the right to bear arms, and private trust law — protecting
-        autonomy over mind, body and property.
+        The unbroken founding charters, customary laws, and two-realm lawful record standing behind every
+        <strong>Referendum for Jurisdiction of Natural Law for Indigenous People</strong> — adjudicated
+        <strong>by Authentic Trial by Jury</strong>.
       </p>
     </div>
   </header>
+
   <div class="wrap page-body">
-    <section class="section" aria-labelledby="jury-law-heading">
+    <section class="section" aria-labelledby="why-charters-heading">
       <div class="split">
         <div>
-          <p class="eyebrow">Constitutional authority</p>
-          <h2 id="jury-law-heading">Common Law Constitutional Trial by Jury</h2>
+          <p class="eyebrow">The Unbroken Inheritance</p>
+          <h2 id="why-charters-heading">Ancestral charters outrank every unconsented statute</h2>
           <p>
-            JURIS conducts <strong>Referenda for Jurisdiction of Natural Law for Indigenous People</strong> in
-            line with a <strong>Common Law Constitutional Trial by Jury</strong>, grounded in <strong>Lysander
-            Spooner's <em>An Essay on the Trial by Jury</em> (1852)</strong> and <strong><em>Democracy
-            Defined</em></strong> (Kenn d'Oudney, <em>Democracy Defined: The Manifesto</em>).
+            No free people was ever born into statutory bondage. Long before imperial unions, parliamentary
+            incorporations, or commercial crowns claimed authority over ancestral lands, the indigenous peoples of
+            these islands and Europe governed themselves under Natural Law, customary law, and solemn covenants
+            recorded in charter and memory.
           </p>
           <p>
-            In this tradition, a Jury is selected impartially and by lot from the Indigenous people of the
-            jurisdiction, independent of statutory or state interference. The Jury judges <strong>both the facts
-            and the law</strong> according to Natural Law and conscience, and decides by <strong>unanimous
-            verdict</strong>. Trial by Jury is the process used to determine the claims in both the
-            <strong>lawful realm</strong> (Natural Law, Common Law, Constitution) and the <strong>legislative
-            realm</strong> (statute, UN Rights), and to <strong>challenge the fraud</strong> inflicted on the
-            respective <strong>tribes, clans, and natural regions</strong> — making each referendum a lawful
-            constitutional act of the people rather than a state-licensed opinion poll.
+            Recovering these charters is not an exercise in nostalgia. It restores the living title by which families
+            defend their <strong>mind, body, and property</strong>, prove that no monarch or parliament ever held
+            lawful authority to sign away a people's sovereignty, and pass an unbroken legal birthright to future
+            generations.
           </p>
-          <p><a href="/courts-of-conscience/">Read the full Courts of Conscience referendum process</a></p>
         </div>
-        <aside class="panel" aria-labelledby="charter-priority-heading">
-          <h3 id="charter-priority-heading">Two realms, one lawful standard</h3>
+        <aside class="panel" aria-labelledby="two-realms-legal-heading">
+          <h3 id="two-realms-legal-heading">Two Realms, One Lawful Standard</h3>
           <p>
-            <strong>Lawful realm (Natural Law, Common Law, Constitution):</strong> Every Court of Conscience stands
-            first on its own nation's unbroken founding charter and customary law.
+            <strong>Lawful Realm (Natural Law, Common Law, Constitution):</strong> Every nation chapter stands first
+            on its own unbroken founding charter and customary law — never surrendered by any backroom treaty or act
+            of union.
           </p>
           <p>
-            <strong>Legislative realm (statute, UN Rights):</strong> Statutory instruments and UN Rights frameworks
-            are examined alongside imperial enactments to expose lack of lawful consent and challenge the fraud
+            <strong>Legislative Realm (Statute, UN Rights):</strong> Statutory enactments and international UN Rights
+            declarations are examined alongside imperial acts to expose lack of lawful consent and prove the fraud
             inflicted on tribes, clans, and natural regions — even on the usurper's own stated terms.
           </p>
         </aside>
@@ -61,12 +57,19 @@ import { nations } from '../data/nations';
 
     <Divider />
 
-    <section class="section" aria-labelledby="charters-heading">
-      <h2 id="charters-heading">Founding charters of the nation chapters</h2>
+    <section class="section" aria-labelledby="charters-table-heading">
+      <p class="eyebrow">The Lawful Record</p>
+      <h2 id="charters-table-heading">Primary founding charters of the fifteen nation chapters</h2>
+      <p>
+        Each chapter brings its primary charter before a <a href="/courts-of-conscience/">Court of Conscience</a>,
+        where claims in both the lawful and legislative realms are determined <strong>by Authentic Trial by Jury</strong>.
+        Where an imperial statute was drafted under England's own jurisdiction, Magna Carta (1215) serves as the
+        secondary proof that the enactment was void and treasonous even where it was written.
+      </p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th scope="col">Chapter</th><th scope="col">Primary founding charter</th></tr>
+            <tr><th scope="col">Nation Chapter</th><th scope="col">Primary Founding Charter</th></tr>
           </thead>
           <tbody>
             {nations.map((n) => (
@@ -78,7 +81,38 @@ import { nations } from '../data/nations';
           </tbody>
         </table>
       </div>
-      <p class="note">This central library is held centrally under the Internatural umbrella. Each regional chapter keeps its own copy of its charter materials so it can stand on its own under the stewardship of its own people.</p>
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="charter-stewardship-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Guarding Against Erasure</p>
+          <h2 id="charter-stewardship-heading">A charter left uninvoked is treated as abandoned</h2>
+          <p>
+            Imperial power relies on amnesia — hoping each generation forgets the charters its forebears forged and
+            mistakes statutory compliance for lawful consent. When a people leave their ancestral charters unread in
+            distant archives, every unlawful claim goes unanswered.
+          </p>
+          <p>
+            For this reason, each regional chapter keeps its own copy of its charter record under the direct
+            stewardship of its own people, so no single authority can ever conceal, alter, or revoke it.
+          </p>
+        </div>
+        <aside class="panel" aria-labelledby="legal-next-heading">
+          <h3 id="legal-next-heading">Attain the Knowledge, Stand in Law</h3>
+          <p>
+            Begin with the charter of your own nation, study how claims are judged <strong>by Authentic Trial by
+            Jury</strong>, and carry the record forward in your lifetime.
+          </p>
+          <p>
+            <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
+            <a href="/courts-of-conscience/">See how Courts of Conscience sit &rarr;</a><br />
+            <a href="/nations/">Open your Nation Chapter &rarr;</a>
+          </p>
+        </aside>
+      </div>
     </section>
   </div>
 </BaseLayout>

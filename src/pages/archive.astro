@@ -1,24 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
-  title="Archive"
-  description="The central JURIS archive: the historical record and campaign materials, kept for education and reference."
+  title="Historical Record"
+  description="The JURIS Historical Record — preserving founding charters, proclamations, Natural Law education, and Authentic Trial by Jury guidance for present and future generations."
   path="/archive/"
 >
   <header class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Central JURIS · archive.juris.earth</p>
-      <h1>Archive</h1>
-      <p class="lead">The historical record and campaign materials of JURIS, kept for education and reference.</p>
+      <p class="eyebrow">JURIS Internatural · archive.juris.earth</p>
+      <h1>Historical Record</h1>
+      <p class="lead">
+        The enduring record of JURIS — preserving founding charters, national summonses, constitutional literacy, and
+        guidance on conducting referenda <strong>by Authentic Trial by Jury</strong>.
+      </p>
     </div>
   </header>
+
   <div class="wrap page-body">
-    <p>
-      JURIS is designed to make itself unnecessary. Once the individual jurisdictions have been established with
-      full sovereignty, JURIS dismantles into an education-only and support mechanism, preserving constitutional
-      literacy, Common Law and Natural Law education, Trial by Jury guidance, and historical records.
-    </p>
-    <p class="note">Campaign documents will be added to this archive as they are approved for publication.</p>
+    <section class="section" aria-labelledby="why-record-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Memory as Sovereignty</p>
+          <h2 id="why-record-heading">Preserving the lawful record for future generations</h2>
+          <p>
+            A people who know their charters, their customary law, and the verdicts of their forebears cannot easily
+            be deceived into surrendering their birthright. Keeping a clear, open record ensures that every
+            generation can attain knowledge of Natural Law, distil lawful understanding, and embody wisdom in defence
+            of <strong>mind, body, and property</strong>.
+          </p>
+          <p>
+            When JURIS completes its active mandate and individual jurisdictions stand in full sovereignty, this
+            record becomes the lasting core of JURIS's education and support role — preserving constitutional
+            literacy, Common Law and Natural Law study, and Authentic Trial by Jury guidance.
+          </p>
+        </div>
+        <aside class="panel" aria-labelledby="record-scope-heading">
+          <h3 id="record-scope-heading">Held in Public Trust</h3>
+          <ul>
+            <li>Primary founding charters and customary law references across all fifteen nations</li>
+            <li>Constitutional guidance on <a href="/trial-by-jury/">Authentic Trial by Jury</a> (Spooner and <em>Democracy Defined</em>)</li>
+            <li>Proclamations and native-language summonses as each chapter publishes them</li>
+            <li>Records of <a href="/courts-of-conscience/">Courts of Conscience</a> verdicts and public notices</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="record-guard-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Guarding the Memory</p>
+          <h2 id="record-guard-heading">Lost records invite the same fraud again</h2>
+          <p>
+            Empires have always sought to suppress native tongues, obscure ancient charters, and rewrite history so
+            that unlawful rule appears inevitable. Keeping the record open — both centrally under the Internatural
+            Trust and locally within every self-governing nation chapter — ensures that the truth remains accessible
+            to every living soul.
+          </p>
+          <p class="note">
+            Proclamations, charters, and native-language editions are placed in this record as they are approved for
+            public release.
+          </p>
+        </div>
+        <aside class="panel" aria-labelledby="record-next-heading">
+          <h3 id="record-next-heading">Examine the Record Today</h3>
+          <p>
+            Do not wait for another generation to rediscover what stands before us now. Explore the charters and
+            constitutional method while the watch is ours.
+          </p>
+          <p>
+            <a href="/legal/">Examine the Founding Charters &rarr;</a><br />
+            <a href="/trust-governance/">Read the Trust &amp; Stewardship Charter &rarr;</a><br />
+            <a href="/nations/">Visit the fifteen Nation Chapters &rarr;</a>
+          </p>
+        </aside>
+      </div>
+    </section>
   </div>
 </BaseLayout>

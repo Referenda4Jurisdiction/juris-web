@@ -19,21 +19,22 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
 ---
 <BaseLayout
   title={nation.name}
-  description={`${nation.name} — ${nation.charter}. A chapter of JURIS, conducting a Referendum for Jurisdiction of Natural Law for Indigenous People through Common Law Constitutional Trial by Jury and Courts of Conscience.`}
+  description={`${nation.name} — ${nation.charter}. A self-governing chapter of JURIS Internatural conducting a Referendum for Jurisdiction of Natural Law for Indigenous People by Authentic Trial by Jury in Courts of Conscience.`}
   path={`/${nation.slug}/`}
 >
   <header class="page-head">
     <div class="wrap">
-      <p class="crumb"><a href="/nations/">← All nation chapters</a></p>
+      <p class="crumb"><a href="/nations/">&larr; All nation chapters</a></p>
       <p class="eyebrow">Chapter {num} of 15{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
       <h1>{nation.name}</h1>
-      <p class="lead">{nation.place}</p>
+      <p class="lead">{nation.place} — standing on {nation.charter}.</p>
     </div>
   </header>
+
   <div class="wrap page-body">
     <dl class="meta-list">
       <div>
-        <dt>Domain / path</dt>
+        <dt>Seat of jurisdiction</dt>
         <dd><code>{nation.domain}</code></dd>
       </div>
       <div>
@@ -50,52 +51,108 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
       </div>
     </dl>
 
-    {nation.distinction && (
-      <section class="section">
-        <h2>Historical distinction</h2>
-        <p>{nation.distinction}</p>
-      </section>
-    )}
+    <section class="section" aria-labelledby="chapter-standing-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The Lawful Birthright</p>
+          <h2 id="chapter-standing-heading">Jurisdictional independence for {nation.shortName}</h2>
+          <p>
+            {nation.name} stands for the restoration of lawful jurisdiction over <strong>mind, body, and
+            property</strong> — not national independence under a new political class, and never a bid for
+            government. Standing first on <strong>{nation.charter}</strong>, this chapter affirms that the living
+            people of {nation.shortName} never lawfully surrendered their sovereignty to any imperial crown,
+            parliamentary union, or statutory corporation.
+          </p>
+          {nation.distinction && (
+            <p>{nation.distinction}</p>
+          )}
+        </div>
+        <aside class="panel" aria-labelledby="chapter-stewardship-heading">
+          <h3 id="chapter-stewardship-heading">Stewardship of this Chapter</h3>
+          <p>
+            {nation.nativeDomain ? (
+              <>
+                The regional seat <code>{nation.nativeDomain}</code> is held distinctly for {nation.shortName}, so
+                this chapter stands under the direct stewardship of its own people, kin, and chiefs running their own
+                jurisdiction.
+              </>
+            ) : (
+              <>
+                This chapter holds its own charter record and summons under the Internatural Trust, standing ready
+                for direct stewardship by the living people of {nation.shortName}.
+              </>
+            )}
+          </p>
+          <p class="note">
+            The full summons for {nation.name} will be published here
+            {nativeLangs.length > 0
+              ? ` in English and ${nativeLangs.map((l) => l.name).join(' and ')}.`
+              : ' in English.'}
+          </p>
+          {nativeLangs.length > 0 && (
+            <p class="note">
+              Native-language edition forthcoming: {nativeLangs.map((l) => l.name).join(', ')}.
+            </p>
+          )}
+        </aside>
+      </div>
+    </section>
 
     <Divider />
 
-    <section class="section">
-      <h2>This chapter &amp; referendum process</h2>
+    <section class="section" aria-labelledby="chapter-referendum-heading">
+      <p class="eyebrow">The Referendum Process</p>
+      <h2 id="chapter-referendum-heading">Conducted by Authentic Trial by Jury</h2>
       <p>
-        {nation.name} is a chapter of JURIS Internatural. Like every chapter, it conducts a <strong>Referendum
-        for Jurisdiction of Natural Law for Indigenous People</strong> — calling for jurisdictional independence,
-        not national independence and not a bid for government, through Natural Law and Common Law
-        <a href="/courts-of-conscience/">Courts of Conscience</a> held by individuals and indigenous tribes.
+        Like every chapter of JURIS Internatural, {nation.name} conducts its <strong>Referendum for Jurisdiction of
+        Natural Law for Indigenous People</strong> <strong>by Authentic Trial by Jury</strong>, in line with Lysander
+        Spooner's <em>An Essay on the Trial by Jury</em> (1852) and Kenn d'Oudney's <em>Democracy Defined</em>.
       </p>
       <p>
-        In line with the <strong>Common Law Constitutional Trial by Jury</strong> set out in Lysander Spooner's
-        <em>An Essay on the Trial by Jury</em> (1852) and <em>Democracy Defined</em>, this chapter's referendum is
-        conducted by a Jury selected impartially by lot from the Indigenous people of the jurisdiction —
-        independent of statutory or state interference — judging both the facts and the law by unanimous conscience.
-        Trial by Jury is the process used to determine the claims in both the <strong>lawful realm</strong>
-        (Natural Law, Common Law, Constitution) and the <strong>legislative realm</strong> (statute, UN Rights),
-        and to challenge the fraud inflicted on the respective tribes, clans, and natural regions — a lawful
-        constitutional act of the people, not a state-licensed opinion poll.
+        Convening in Natural Law and Common Law <a href="/courts-of-conscience/">Courts of Conscience</a> held by
+        individuals and indigenous tribes, a Jury of twelve equals is selected impartially by lot from the Indigenous
+        people of the jurisdiction — completely independent of statutory or state interference — to judge
+        <strong>both the facts and the law</strong> by unanimous conscience.
       </p>
-      <p class="note">
-        The full summons for this chapter will be published here from the campaign materials
-        {nativeLangs.length > 0
-          ? `, in English and ${nativeLangs.map((l) => l.name).join(' and ')}.`
-          : ', in English.'}
+      <p>
+        Through this lawful constitutional act, the Jury determines the claims in both the <strong>lawful realm</strong>
+        (Natural Law, Common Law, Constitution — led by {nation.charter}) and the <strong>legislative realm</strong>
+        (statute, international UN Rights), challenging and undoing the fraud inflicted on the respective
+        <strong>tribes, clans, and natural regions</strong> of {nation.shortName}.
       </p>
-      {nativeLangs.length > 0 && (
-        <p class="note">Native-language edition coming soon: {nativeLangs.map((l) => `${l.name} (/${nation.slug}/${l.code}/)`).join(', ')}.</p>
-      )}
-      {nation.nativeDomain && (
-        <p class="note">
-          Regional domain <code>{nation.nativeDomain}</code> is held separately, so this chapter can be entrusted to its own people to run as their own jurisdiction.
-        </p>
-      )}
+    </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="chapter-summons-heading">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The Price of Waiting</p>
+          <h2 id="chapter-summons-heading">No parliament will restore a charter left unclaimed</h2>
+          <p>
+            A statutory poll asks the usurper for leave to breathe. Silence hands every temporary decree the force of
+            permanent rule. Only when the people of {nation.shortName} invoke their unbroken charter and stand
+            together <strong>by Authentic Trial by Jury</strong> does lawful jurisdiction return to living hands.
+          </p>
+        </div>
+        <aside class="panel" aria-labelledby="chapter-next-heading">
+          <h3 id="chapter-next-heading">Take Your Stand</h3>
+          <p>
+            We hold one finite lifetime to honour our ancestors and guard our children's inheritance. Study the
+            constitutional method and stand with {nation.shortName} today.
+          </p>
+          <p>
+            <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
+            <a href="/courts-of-conscience/">See how Courts of Conscience convene &rarr;</a><br />
+            <a href="/legal/">Review all Founding Charters &rarr;</a>
+          </p>
+        </aside>
+      </div>
     </section>
 
     <nav class="pager" aria-label="Chapter navigation">
-      {prev ? <a href={`/${prev.slug}/`}>← {prev.name}</a> : <a href="/nations/">← All chapters</a>}
-      {next ? <a href={`/${next.slug}/`} >{next.name} →</a> : <a href="/nations/">All chapters →</a>}
+      {prev ? <a href={`/${prev.slug}/`}>&larr; {prev.name}</a> : <a href="/nations/">&larr; All chapters</a>}
+      {next ? <a href={`/${next.slug}/`}>{next.name} &rarr;</a> : <a href="/nations/">All chapters &rarr;</a>}
     </nav>
   </div>
 </BaseLayout>
