@@ -1,6 +1,6 @@
 # juris-web
 
-Static website for **JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns**.
+Static website for **JURIS — Jurisdictional Unity Referenda of Indigenous Sovereigns**.
 
 - Umbrella: **JURIS Internatural** — `https://juris.earth` (live on Cloudflare Pages)
 - Programme: **JURIS Courts of Conscience** & **Authentic Trial by Jury**

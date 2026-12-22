@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, path = Astro.url.pathname, lang = 'en' } = Astro.props;
 const canonical = new URL(path, Astro.site ?? 'https://juris.earth').href;
-const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referendum of Indigenous Sovereigns' : `${title} · JURIS`;
+const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referenda of Indigenous Sovereigns' : `${title} · JURIS`;
 
 const nav = [
   { href: '/trial-by-jury/', label: t('nav.trialByJury'), match: (p: string) => p.startsWith('/trial-by-jury') },
@@ -53,7 +53,7 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
         <a class="wordmark" href="/" aria-label="JURIS Internatural — home">
           <Emblem class="emblem emblem-lg" size={104} />
           <span class="wordmark-name">JURIS</span>
-          <span class="wordmark-full">Jurisdictional Unity Referendum of Indigenous Sovereigns</span>
+          <span class="wordmark-full">Jurisdictional Unity Referenda of Indigenous Sovereigns</span>
         </a>
       </div>
       <nav class="primary-nav" aria-label="Primary">
@@ -92,6 +92,7 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
               <li><a href="/legal/">Charters &amp; Law</a></li>
               <li><a href="/trust-governance/">Trust &amp; Stewardship</a></li>
               <li><a href="/archive/">Historical Record</a></li>
+              <li><a href="/glossary/">Glossary &amp; Taxonomy</a></li>
               <li><a href="/about/">About JURIS</a></li>
             </ul>
           </div>
