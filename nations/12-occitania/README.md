@@ -1,6 +1,6 @@
 # JURIS Occitània (Cathars) — handover package
 
-- **Chapter:** JURIS Occitània (Cathars) (canonical order 12 of 15)
+- **Chapter:** JURIS Occitània (Cathars) (canonical order 12 of 16)
 - **Default interim address:** `occitania.juris.earth` (302 redirect to `https://juris.earth/occitania/`)
 - **Umbrella path:** `https://juris.earth/occitania/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)

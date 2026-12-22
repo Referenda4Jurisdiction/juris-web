@@ -1,6 +1,6 @@
 # JURIS Galatians — handover package
 
-- **Chapter:** JURIS Galatians (canonical order 15 of 15)
+- **Chapter:** JURIS Galatians (canonical order 15 of 16)
 - **Default interim address:** `galatians.juris.earth` (302 redirect to `https://juris.earth/galatians/`)
 - **Umbrella path:** `https://juris.earth/galatians/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)

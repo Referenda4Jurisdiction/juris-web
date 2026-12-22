@@ -1,6 +1,6 @@
 # JURIS Celtiberians (incl. Galicia) — handover package
 
-- **Chapter:** JURIS Celtiberians (incl. Galicia) (canonical order 13 of 15)
+- **Chapter:** JURIS Celtiberians (incl. Galicia) (canonical order 13 of 16)
 - **Default interim address:** `celtiberians.juris.earth` (302 redirect to `https://juris.earth/celtiberians/`)
 - **Umbrella path:** `https://juris.earth/celtiberians/`
 - **Optional independent domain:** `juris.gal` (or any standalone domain the local chapter chooses to register)

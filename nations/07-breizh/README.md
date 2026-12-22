@@ -1,6 +1,6 @@
 # JURIS Breizh (Brittany) — handover package
 
-- **Chapter:** JURIS Breizh (Brittany) (canonical order 07 of 15)
+- **Chapter:** JURIS Breizh (Brittany) (canonical order 07 of 16)
 - **Default interim address:** `breizh.juris.earth` (302 redirect to `https://juris.earth/breizh/`)
 - **Umbrella path:** `https://juris.earth/breizh/`
 - **Optional independent domain:** `juris.bzh` (or any standalone domain the local chapter chooses to register)

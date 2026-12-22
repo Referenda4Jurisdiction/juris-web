@@ -1,6 +1,6 @@
 # JURIS Ellan Vannin (Isle of Man) — handover package
 
-- **Chapter:** JURIS Ellan Vannin (Isle of Man) (canonical order 06 of 15)
+- **Chapter:** JURIS Ellan Vannin (Isle of Man) (canonical order 06 of 16)
 - **Default interim address:** `mannin.juris.earth` (302 redirect to `https://juris.earth/mannin/`)
 - **Umbrella path:** `https://juris.earth/mannin/`
 - **Optional independent domain:** any standalone domain the local chapter chooses to register (optional)

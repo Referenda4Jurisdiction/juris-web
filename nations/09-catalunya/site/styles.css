@@ -532,3 +532,20 @@ th {
 .standalone-top img { width: 6.5rem; height: 6.5rem; }
 .standalone-top .wordmark-name { display: block; margin-top: 0.618rem; }
 .standalone-note { font-size: 0.85rem; }
+
+/* ---------- Tenets bulleted list ---------- */
+.tenets-list {
+  margin: var(--s-4) 0;
+  padding: 0 0 0 var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+}
+.tenets-list li {
+  padding-left: var(--s-1);
+}
+.tenets-list li::marker {
+  color: var(--gold);
+}
+.tenets-list strong {
+  color: var(--navy);
+}

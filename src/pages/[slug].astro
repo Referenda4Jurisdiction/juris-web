@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Divider from '../components/Divider.astro';
 import { nations, type Nation } from '../data/nations';
+import { selfDeterminationTenets } from '../data/selfDeterminationTenets';
 
 export function getStaticPaths() {
   return nations.map((nation) => ({
@@ -16,6 +17,7 @@ const num = String(nation.order).padStart(2, '0');
 const prev = nations.find((n) => n.order === nation.order - 1);
 const next = nations.find((n) => n.order === nation.order + 1);
 const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
+const tenets = selfDeterminationTenets[nation.slug];
 ---
 <BaseLayout
   title={nation.name}
@@ -27,7 +29,7 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
   <header class="page-head">
     <div class="wrap">
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
-      <p class="eyebrow">JURIS Region · Chapter {num} of {nations.length}</p>
+      <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length}</p>
       <h1>{nation.name}</h1>
     </div>
   </header>
@@ -41,6 +43,37 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
     <section class="section">
       <p class="lead">{nation.holdingCopy}</p>
     </section>
+
+    <Divider />
+
+    <section class="section" aria-labelledby="chapter-tenets-heading">
+      <p class="eyebrow">International Law &amp; UN Tenets</p>
+      <h2 id="chapter-tenets-heading">Satisfying the Tenets of Self-Determination</h2>
+      <p>
+        Alongside verification against all three Scriptures, {nation.name} is evaluated against the recognised
+        international-law tenets of the <a href="/right-to-self-determination/">Right to Self-Determination</a>
+        (UN Charter Articles 1(2) and 55, ICCPR Common Article 1) and adjudicated in both the lawful and legislative
+        realms <strong>by Authentic Trial by Jury</strong>:
+      </p>
+      <ul class="tenets-list">
+        <li><strong>A defined territory:</strong> {tenets.definedTerritory}</li>
+        <li><strong>Precedent of historical rule:</strong> {tenets.historicalRule}</li>
+        <li><strong>The ability to govern:</strong> {tenets.abilityToGovern}</li>
+        <li><strong>Distinct identity:</strong> {tenets.distinctIdentity}</li>
+        <li><strong>Popular support:</strong> {tenets.popularSupport}</li>
+      </ul>
+      <p class="note">
+        <strong>Extreme circumstances:</strong> {tenets.extremeCircumstances}
+      </p>
+      <p>
+        <a href="/right-to-self-determination/">Read the full Right to Self-Determination framework &rarr;</a>
+      </p>
+    </section>
+
+    <nav class="pager" aria-label="Chapter navigation">
+      {prev ? <a href={`/${prev.slug}/`}>&larr; {prev.name}</a> : <a href="/juris-regions/">&larr; All chapters</a>}
+      {next ? <a href={`/${next.slug}/`}>{next.name} &rarr;</a> : <a href="/juris-regions/">All chapters &rarr;</a>}
+    </nav>
   </div>
   </>
   ) : (
@@ -94,10 +127,10 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
           <h3 id="chapter-stewardship-heading">Stewardship of this Chapter</h3>
           <p>
             As the default interim solution, this chapter is reached directly at <code>{nation.domain}</code> (routing
-            to <code>juris.earth/{nation.slug}/</code>). Its files and content are kept cleanly separable so the people,
-            kin, and chiefs of {nation.shortName} are completely free to register and connect their own independent
-            domain{nation.optionalIndependentDomain ? (
-              <> (for example <code>{nation.optionalIndependentDomain}</code> or any standalone domain they choose)</>
+            to <code>juris.earth/{nation.slug}/</code>). Its stewardship is held separately so the people, kin, and
+            chiefs of {nation.shortName} are completely free to register and connect their own independent
+            seat{nation.optionalIndependentDomain ? (
+              <> (for example <code>{nation.optionalIndependentDomain}</code> or any independent address they choose)</>
             ) : (
               <> of their choosing</>
             )} whenever they wish.
@@ -143,6 +176,33 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
 
     <Divider />
 
+    <section class="section" aria-labelledby="chapter-tenets-heading">
+      <p class="eyebrow">International Law &amp; UN Tenets</p>
+      <h2 id="chapter-tenets-heading">Satisfying the Tenets of Self-Determination</h2>
+      <p>
+        In the legislative and international-law realm — alongside the unbroken lawful standing of {nation.charter} —
+        {nation.name} addresses every recognised tenet of the
+        <a href="/right-to-self-determination/">Right to Self-Determination</a> (UN Charter Articles 1(2) and 55,
+        ICCPR Common Article 1, and international precedent), to be formally determined and adjudicated
+        <strong>by Authentic Trial by Jury</strong>:
+      </p>
+      <ul class="tenets-list">
+        <li><strong>A defined territory:</strong> {tenets.definedTerritory}</li>
+        <li><strong>Precedent of historical rule:</strong> {tenets.historicalRule}</li>
+        <li><strong>The ability to govern:</strong> {tenets.abilityToGovern}</li>
+        <li><strong>Distinct identity:</strong> {tenets.distinctIdentity}</li>
+        <li><strong>Popular support:</strong> {tenets.popularSupport}</li>
+      </ul>
+      <p class="note">
+        <strong>Extreme circumstances:</strong> {tenets.extremeCircumstances}
+      </p>
+      <p>
+        <a href="/right-to-self-determination/">Read the full Right to Self-Determination framework &rarr;</a>
+      </p>
+    </section>
+
+    <Divider />
+
     <section class="section" aria-labelledby="chapter-summons-heading">
       <div class="split">
         <div>
@@ -162,6 +222,7 @@ const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
           </p>
           <p>
             <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
+            <a href="/right-to-self-determination/">Review the Right to Self-Determination &rarr;</a><br />
             <a href="/courts-of-conscience/">See how Courts of Conscience convene &rarr;</a><br />
             <a href="/legal/">Review all Founding Charters &rarr;</a>
           </p>

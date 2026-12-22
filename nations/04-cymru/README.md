@@ -1,6 +1,6 @@
 # JURIS Cymru (Wales) — handover package
 
-- **Chapter:** JURIS Cymru (Wales) (canonical order 04 of 15)
+- **Chapter:** JURIS Cymru (Wales) (canonical order 04 of 16)
 - **Default interim address:** `cymru.juris.earth` (302 redirect to `https://juris.earth/cymru/`)
 - **Umbrella path:** `https://juris.earth/cymru/`
 - **Optional independent domain:** `juris.cymru` (or any standalone domain the local chapter chooses to register)
