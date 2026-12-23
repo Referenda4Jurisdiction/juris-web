@@ -257,4 +257,18 @@ export const selfDeterminationTenets: Record<string, SelfDeterminationTenets> = 
     extremeCircumstances:
       'Overwhelmingly documented historic and contemporary grievances engaging remedial external self-determination under UNGA Res. 2625 and the Quebec Reference (1998): unconsented 1947 Partition (Radcliffe Line) bisecting Panjab with mass displacement and bloodshed; repudiation of pre-1947 autonomy pledges and Article 25(2)(b) Explanation II; the Punjab Reorganisation Act 1966 removing Chandigarh, contiguous areas, and river-water control; Operation Blue Star (1–8 June 1984) at Sri Harmandir Sahib; the November 1984 anti-Sikh pogroms (investigated by the Justice Nanavati Commission, with independent diaspora sources citing over 30,000 killed while official commission tallies record far lower figures); and the 1984–1995/1996 counter-insurgency era of enforced disappearances and extrajudicial executions documented by Human Rights Watch and Ensaaf.',
   },
+  texas: {
+    definedTerritory:
+      'The clearly bounded historic territory of Texas — over 268,000 square miles across 254 counties, defined by the sovereign borders of the Republic of Texas (1836–1845), the 1845 Annexation Compact, and the 1850 boundary settlement — encompassing distinct ecological and cultural regions from the Piney Woods and Gulf Coast to the Hill Country, Panhandle, Rio Grande Valley, and Trans-Pecos.',
+    historicalRule:
+      'Nine full years of internationally recognised sovereign statehood as the Republic of Texas (1836–1845), formally recognised by the United States, France, Great Britain, the Netherlands, and Belgium — preceded by centuries of sovereign Indigenous nations (Caddo, Comanche, Lipan and Mescalero Apache, Tonkawa, Karankawa, Coahuiltecan) and Spanish/Mexican municipal self-government under the Federal Constitution of 1824.',
+    abilityToGovern:
+      'Demonstrated historically through the 1836 Republic Constitution, the pioneering 1839 Homestead Act, diplomatic legations, courts, and frontier self-defence — and today through one of the world’s largest regional economies, vast agricultural and energy self-sufficiency, 254 local counties, and decentralised JURIS multi-DAO governance under One Common Law.',
+    distinctIdentity:
+      'A singular, deeply rooted regional identity forged from Indigenous First Peoples (whose Caddo word táyshaʼ gave Texas its name), founding Tejano families and Hispanic civic traditions, and Anglo-Celtic frontier settlers carrying English Common Law — united by fierce devotion to Trial by Jury, the Right to Bear Arms ("Come and Take It"), and constitutional Homestead stewardship.',
+    popularSupport:
+      'Sustained, cross-generational civic attachment to Texan self-governance, reflected in decades of public polling, hundreds of thousands of petition signatories for a peaceful self-determination vote, and Texas’s deeply rooted culture of local county autonomy, constitutional carry, and private property stewardship.',
+    extremeCircumstances:
+      'Over 155 years of federal judicial foreclosure (Texas v. White, 74 U.S. 700 (1869)), unchecked federal regulatory and fiscal encroachment, statutory erosion of the Second Amendment and Tenth Amendment, suppression of jury nullification (reducing juries to mere fact-finders forbidden to judge unjust law), and legislative gatekeeping that denies Texans even a peaceful referendum on their own constitutional consent.',
+  },
 };

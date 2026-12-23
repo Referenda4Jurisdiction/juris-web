@@ -2,11 +2,11 @@
 /**
  * JURIS Brand Media Generator (idempotent)
  * Generates:
- *  - 1200x630 PNG social preview cards (og-juris-earth.png + 17 regional og-<slug>.png)
+ *  - 1200x630 PNG social preview cards (og-juris-earth.png + 18 regional og-<slug>.png)
  *  - 180x180 PNG apple-touch-icon.png
  *  - 32x32 PNG favicon-32x32.png
- *  - site.webmanifest for juris.earth and all 17 regional subdomains
- *  - Syncs favicon.svg into public/assets/ and all 17 nations/<dir>/site/assets/
+ *  - site.webmanifest for juris.earth and all 18 regional subdomains
+ *  - Syncs favicon.svg into public/assets/ and all 18 nations/<dir>/site/assets/
  */
 
 import fs from 'node:fs';
@@ -73,6 +73,7 @@ export const REGIONS = [
   { folder: '15-galatians', slug: 'galatians', ogSlug: 'galatians', domain: 'galatians.juris.earth', headline: 'JURIS Galatians', subtitleHtml: 'Galatia &middot; Galatya', shortName: 'JURIS Galatians', manifestName: 'JURIS Galatians — Regional Chapter' },
   { folder: '16-theholyland', slug: 'theholyland', ogSlug: 'holyland', domain: 'holyland.juris.earth', headline: 'JURIS Holy Land', subtitleHtml: '<span class="ar" dir="rtl" lang="ar">الأرض المقدسة</span> <span class="sep">&middot;</span> <span class="he" dir="rtl" lang="he">הארץ הקדושה</span>', shortName: 'JURIS Holy Land', manifestName: 'JURIS Holy Land — Regional Chapter' },
   { folder: '17-panjab', slug: 'panjab', ogSlug: 'panjab', domain: 'panjab.juris.earth', headline: 'JURIS Panjab', subtitleHtml: '<span class="pa" lang="pa">ਪੰਜਾਬ</span> <span class="sep">&middot;</span> The Land of the Five Rivers', shortName: 'JURIS Panjab', manifestName: 'JURIS Panjab — Regional Chapter' },
+  { folder: '18-texas', slug: 'texas', ogSlug: 'texas', domain: 'texas.juris.earth', headline: 'JURIS Texas', subtitleHtml: 'Texas &middot; Tejas', shortName: 'JURIS Texas', manifestName: 'JURIS Texas — Regional Chapter' },
 ];
 
 function buildCardHtml({ eyebrow, headline, subtitleHtml, tagline, domain, isUmbrella = false }) {
