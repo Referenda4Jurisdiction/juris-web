@@ -197,6 +197,7 @@ function buildRegionNavList(currentSlug) {
 
 function buildThreeLawsFooterNav(currentLaw = 'arms') {
   const isArms = currentLaw === 'arms';
+  const isTrust = currentLaw === 'trust';
   return [
     '        <nav class="footer-laws" aria-label="The Three Main Laws under One Common Law">',
     '          <p class="footer-laws-label">The Three Main Laws</p>',
@@ -204,7 +205,7 @@ function buildThreeLawsFooterNav(currentLaw = 'arms') {
     '            <li><a href="https://juris.earth/legal/">One Common Law</a></li>',
     '            <li><a href="https://juris.earth/trial-by-jury/">Authentic Trial by Jury</a></li>',
     '            <li><a href="https://arms.juris.earth/"' + (isArms ? ' aria-current="page"' : '') + '>The Right to Bear Arms</a></li>',
-    '            <li><span>Private Trust Law</span></li>',
+    '            <li><a href="https://trust.juris.earth/"' + (isTrust ? ' aria-current="page"' : '') + '>Private Trust Law</a></li>',
     '          </ul>',
     '        </nav>',
   ].join('\n');
@@ -593,9 +594,9 @@ ${buildRegionNavList('')}
       <li><a href="https://juris.earth/trial-by-jury/">Trial by Jury</a></li>
       <li><a href="#why-the-body-requires-a-law-of-its-own">Why the Body</a></li>
       <li><a href="#a-universal-law-across-temporal-and-spiritual-history">Global Lineage</a></li>
-      <li><a href="#the-unbroken-common-law-lineage">Common Law</a></li>
-      <li><a href="#the-three-main-laws-as-one-living-system">Three Main Laws</a></li>
       <li><a href="#regional-arms-heading">Regional Chapters</a></li>
+      <li><a href="https://arms.juris.earth/" aria-current="page">Right to Bear Arms</a></li>
+      <li><a href="https://trust.juris.earth/">Private Trust Law</a></li>
     </ul>
   </nav>
   <header class="page-head">
@@ -607,6 +608,7 @@ ${buildRegionNavList('')}
       <div class="arms-upward-bar">
         <a href="https://juris.earth/">&larr; Return to JURIS Internatural (juris.earth)</a>
         <a href="https://juris.earth/trial-by-jury/">Authentic Trial by Jury &rarr;</a>
+        <a href="https://trust.juris.earth/">Private Trust Law (trust.juris.earth) &rarr;</a>
       </div>
     </div>
   </header>
@@ -633,7 +635,8 @@ ${regionalCardsHtml}
             <li><a href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a></li>
             <li><a href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a></li>
             <li><a href="https://juris.earth/juris-regions/">All 17 JURIS Regions</a></li>
-            <li><a href="https://juris.earth/about/">About &amp; Multi-DAO Trust</a></li>
+            <li><a href="https://juris.earth/about/">About JURIS</a></li>
+            <li><a href="https://juris.earth/contact/">Contact</a></li>
           </ul>
         </div>
       </div>
@@ -1127,6 +1130,14 @@ ${langSwitchHtml}
       </div>
     </div>
   </header>
+  <nav class="primary-nav" aria-label="Primary sections">
+    <ul class="nav-list">
+      <li><a href="${cfg.homeHref}">${escapeHtml(cfg.breadcrumbHome)}</a></li>
+      <li><a href="https://juris.earth/trial-by-jury/">Trial by Jury</a></li>
+      <li><a href="${cfg.card.ctaHref}" aria-current="page">${escapeHtml(cfg.breadcrumbCurrent)}</a></li>
+      <li><a href="${cfg.homeHref}private-trust-law/">${cfg.lang === 'gd' ? 'Lagh nan Urrasan Prìobhaideach' : cfg.lang === 'cy' ? 'Cyfraith Ymddiriedolaethau Preifat' : cfg.lang === 'ga' ? 'Dlí na nIontaobhas Príobháideach' : 'Private Trust Law'}</a></li>
+    </ul>
+  </nav>
   <header class="page-head">
     <div class="wrap">
       <nav class="arms-breadcrumb" aria-label="Breadcrumb">
@@ -1138,6 +1149,8 @@ ${langSwitchHtml}
       <h1>${escapeHtml(cfg.h1)}</h1>
       <div class="arms-upward-bar">
         <a href="https://arms.juris.earth/">&uarr; Master Pillar: The Right to Bear Arms (arms.juris.earth)</a>
+        <a href="${cfg.homeHref}private-trust-law/">Private Trust Law (${escapeHtml(cfg.brandName)}) &rarr;</a>
+        <a href="https://trust.juris.earth/">Private Trust Law (trust.juris.earth) &rarr;</a>
         <a href="https://juris.earth/trial-by-jury/">Authentic Trial by Jury (juris.earth) &rarr;</a>
         <a href="${cfg.homeHref}">&larr; ${escapeHtml(cfg.breadcrumbHome)}</a>
       </div>
@@ -1165,7 +1178,10 @@ ${bodyHtml}
             <li><a href="https://juris.earth/trial-by-jury/">Authentic Trial by Jury</a></li>
             <li><a href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a></li>
             <li><a href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a></li>
+            <li><a href="https://trust.juris.earth/">Private Trust Law (trust.juris.earth)</a></li>
             <li><a href="https://juris.earth/juris-regions/">All 17 JURIS Regions</a></li>
+            <li><a href="https://juris.earth/about/">About JURIS</a></li>
+            <li><a href="https://juris.earth/contact/">Contact</a></li>
           </ul>
         </div>
       </div>

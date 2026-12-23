@@ -39,8 +39,8 @@ const nav = [
   { href: '/courts-of-conscience/', label: t('nav.courts'), match: (p: string) => p.startsWith('/courts-of-conscience') },
   { href: '/juris-regions/', label: t('nav.nations'), match: (p: string) => p.startsWith('/juris-regions') },
   { href: '/legal/', label: t('nav.legal'), match: (p: string) => p.startsWith('/legal') },
-  { href: '/about/', label: t('nav.about'), match: (p: string) => p.startsWith('/about') },
-  { href: '/contact/', label: t('nav.contact'), match: (p: string) => p.startsWith('/contact') },
+  { href: 'https://arms.juris.earth/', label: 'Right to Bear Arms', match: () => false },
+  { href: 'https://trust.juris.earth/', label: 'Private Trust Law', match: () => false },
 ];
 const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ? Astro.url.pathname : Astro.url.pathname + '/';
 const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n) => current === `/${n.slug}/`);
@@ -169,7 +169,7 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
               <li><a href="/england/">England</a></li>
               <li><a href="/eire/">Éire (Ireland)</a></li>
               <li><a href="/cymru/">Cymru (Wales)</a></li>
-              <li><a href="/contact/">Propose a JURIS Region</a></li>
+              <li><a href="/contact/">Contact &amp; Propose a JURIS Region</a></li>
             </ul>
           </div>
         </div>
@@ -179,7 +179,7 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
             <li><a href="/legal/">One Common Law</a></li>
             <li><a href="/trial-by-jury/">Authentic Trial by Jury</a></li>
             <li><a href="https://arms.juris.earth/">The Right to Bear Arms</a></li>
-            <li><span class="footer-law-static">Private Trust Law</span></li>
+            <li><a href="https://trust.juris.earth/">Private Trust Law</a></li>
           </ul>
         </nav>
         <p class="fineprint">

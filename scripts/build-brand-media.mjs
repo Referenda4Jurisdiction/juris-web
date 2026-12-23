@@ -216,6 +216,20 @@ async function main() {
         height: 630,
       },
       {
+        label: 'og-trust.png',
+        html: buildCardHtml({
+          eyebrow: 'JURIS INTERNATURAL &middot; THE THREE MAIN LAWS',
+          headline: 'Private Trust Law',
+          subtitleHtml: 'The Law That Protects Property &middot; Jurors&rsquo; United Referenda of Indigenous Sovereigns',
+          tagline: 'Natural Law &middot; Authentic Trial by Jury',
+          domain: 'trust.juris.earth',
+          isUmbrella: false,
+        }),
+        outPng: path.join(publicAssets, 'og-trust.png'),
+        width: 1200,
+        height: 630,
+      },
+      {
         label: 'apple-touch-icon.png',
         html: buildIconHtml(180, touchSealSvg, false),
         outPng: path.join(publicAssets, 'apple-touch-icon.png'),
@@ -246,7 +260,12 @@ async function main() {
     ];
 
     const onlyArms = process.argv.includes('--only=arms');
-    const activeJobs = onlyArms ? jobs.filter((j) => j.label === 'og-arms.png') : jobs;
+    const onlyTrust = process.argv.includes('--only=trust');
+    const activeJobs = onlyArms
+      ? jobs.filter((j) => j.label === 'og-arms.png')
+      : onlyTrust
+        ? jobs.filter((j) => j.label === 'og-trust.png')
+        : jobs;
 
     await runPool(activeJobs, 2, async (job) => {
       await renderHtmlToPng(job.html, job.outPng, job.width, job.height, tmpDir);
@@ -264,20 +283,40 @@ async function main() {
     } catch {}
 
     // Sync subdomains/arms/site/assets/ + site.webmanifest
-    const armsSiteDir = path.join(REPO, 'subdomains/arms/site');
-    const armsAssetsDir = path.join(armsSiteDir, 'assets');
-    fs.mkdirSync(armsAssetsDir, { recursive: true });
-    fs.copyFileSync(path.join(publicAssets, 'og-arms.png'), path.join(armsAssetsDir, 'og-arms.png'));
-    fs.copyFileSync(path.join(publicAssets, 'favicon.svg'), path.join(armsAssetsDir, 'favicon.svg'));
-    fs.copyFileSync(path.join(publicAssets, 'favicon-32x32.png'), path.join(armsAssetsDir, 'favicon-32x32.png'));
-    fs.copyFileSync(path.join(publicAssets, 'apple-touch-icon.png'), path.join(armsAssetsDir, 'apple-touch-icon.png'));
-    fs.writeFileSync(
-      path.join(armsSiteDir, 'site.webmanifest'),
-      buildManifest('JURIS — The Right to Bear Arms', 'JURIS Arms'),
-      'utf8'
-    );
+    if (!onlyTrust) {
+      const armsSiteDir = path.join(REPO, 'subdomains/arms/site');
+      const armsAssetsDir = path.join(armsSiteDir, 'assets');
+      fs.mkdirSync(armsAssetsDir, { recursive: true });
+      fs.copyFileSync(path.join(publicAssets, 'og-arms.png'), path.join(armsAssetsDir, 'og-arms.png'));
+      fs.copyFileSync(path.join(publicAssets, 'favicon.svg'), path.join(armsAssetsDir, 'favicon.svg'));
+      fs.copyFileSync(path.join(publicAssets, 'favicon-32x32.png'), path.join(armsAssetsDir, 'favicon-32x32.png'));
+      fs.copyFileSync(path.join(publicAssets, 'apple-touch-icon.png'), path.join(armsAssetsDir, 'apple-touch-icon.png'));
+      fs.writeFileSync(
+        path.join(armsSiteDir, 'site.webmanifest'),
+        buildManifest('JURIS — The Right to Bear Arms', 'JURIS Arms'),
+        'utf8'
+      );
+    }
 
+    // Sync subdomains/trust/site/assets/ + site.webmanifest
     if (!onlyArms) {
+      const trustSiteDir = path.join(REPO, 'subdomains/trust/site');
+      const trustAssetsDir = path.join(trustSiteDir, 'assets');
+      fs.mkdirSync(trustAssetsDir, { recursive: true });
+      if (fs.existsSync(path.join(publicAssets, 'og-trust.png'))) {
+        fs.copyFileSync(path.join(publicAssets, 'og-trust.png'), path.join(trustAssetsDir, 'og-trust.png'));
+      }
+      fs.copyFileSync(path.join(publicAssets, 'favicon.svg'), path.join(trustAssetsDir, 'favicon.svg'));
+      fs.copyFileSync(path.join(publicAssets, 'favicon-32x32.png'), path.join(trustAssetsDir, 'favicon-32x32.png'));
+      fs.copyFileSync(path.join(publicAssets, 'apple-touch-icon.png'), path.join(trustAssetsDir, 'apple-touch-icon.png'));
+      fs.writeFileSync(
+        path.join(trustSiteDir, 'site.webmanifest'),
+        buildManifest('JURIS — Private Trust Law', 'JURIS Trust'),
+        'utf8'
+      );
+    }
+
+    if (!onlyArms && !onlyTrust) {
       fs.writeFileSync(path.join(publicAssets, 'favicon.svg'), faviconSvgRaw, 'utf8');
       fs.writeFileSync(
         path.join(REPO, 'public/site.webmanifest'),
