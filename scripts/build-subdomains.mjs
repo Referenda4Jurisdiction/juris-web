@@ -1,5 +1,5 @@
 // Generates all 14 upgraded regional subdomains (EN + native-tongue editions),
-// injects the zero-JS CSP-safe Regions dropdown into ALL 17 regional subdomains
+// injects the zero-JS CSP-safe JURIS Regions dropdown into ALL 17 regional subdomains
 // (including 09-catalunya, 16-theholyland, and 17-panjab), and syncs unified styles.css + _headers.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,7 +81,7 @@ const REGION_NAV_CSS = [
 ].join('\n');
 
 function buildRegionDropdown(activeSlug, summaryLabel) {
-  const label = summaryLabel || 'Regions';
+  const label = summaryLabel || 'JURIS Regions';
   const items = ALL_REGIONS.map((r) => {
     const isCurrent = r.slug === activeSlug;
     const attrs = isCurrent ? ' class="is-current" aria-current="page"' : '';
@@ -127,7 +127,7 @@ function buildHreflangTags(region) {
 }
 
 function renderEnglishPage(r) {
-  const dropdown = buildRegionDropdown(r.slug, 'Regions');
+  const dropdown = buildRegionDropdown(r.slug, 'JURIS Regions');
   const langSwitch = buildLangSwitcher(r, 'en');
   const hreflangs = buildHreflangTags(r);
   const execParas = r.execSummary.map((p) => '        <p>' + p + '</p>').join('\n');
@@ -324,7 +324,7 @@ function renderEnglishPage(r) {
 }
 
 function renderNativePage(r, ed) {
-  const dropdown = buildRegionDropdown(r.slug, ed.regionsLabel || 'Regions');
+  const dropdown = buildRegionDropdown(r.slug, ed.regionsLabel || 'JURIS Regions');
   const langSwitch = buildLangSwitcher(r, ed.code);
   const hreflangs = buildHreflangTags(r);
   const dirAttr = ed.dir === 'rtl' ? ' dir="rtl"' : '';
@@ -446,9 +446,9 @@ for (const r of upgradedRegions) {
 }
 
 const existingPatches = [
-  { dir: '09-catalunya', slug: 'catalunya', pages: [['index.html', 'Regions'], ['ca/index.html', 'Regions']] },
-  { dir: '16-theholyland', slug: 'theholyland', pages: [['index.html', 'Regions'], ['ar/index.html', 'الأقاليم'], ['he/index.html', 'אזורים']] },
-  { dir: '17-panjab', slug: 'panjab', pages: [['index.html', 'Regions'], ['pa/index.html', 'ਖੇਤਰ']] },
+  { dir: '09-catalunya', slug: 'catalunya', pages: [['index.html', 'JURIS Regions'], ['ca/index.html', 'JURIS Regions']] },
+  { dir: '16-theholyland', slug: 'theholyland', pages: [['index.html', 'JURIS Regions'], ['ar/index.html', 'أقاليم JURIS'], ['he/index.html', 'אזורי JURIS']] },
+  { dir: '17-panjab', slug: 'panjab', pages: [['index.html', 'JURIS Regions'], ['pa/index.html', 'JURIS ਖੇਤਰ']] },
 ];
 
 for (const item of existingPatches) {

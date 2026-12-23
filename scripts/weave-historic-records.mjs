@@ -1,10 +1,9 @@
 // Weaves Historic Records into all 17 regional subdomains (34 HTML pages + 17 stylesheets)
-// structured around the 5-Pillar ESR Pentagon Model (What, Why, How, What If, When)
-// and Da Vinci School sacred geometry (regular pentagon + golden ratio phi = 1.618).
+// arranged into five natural thematic sections with Da Vinci School sacred geometry (phi = 1.618).
 // Zero JS, 100% CSP-safe (script-src 'none').
 import fs from 'node:fs';
 import path from 'node:path';
-import { STARTER_ARCHIVES, PILLAR_FIVE_WHEN, NATIVE_PENTAGON } from './historic-records-data.mjs';
+import { STARTER_ARCHIVES, ARCHIVE_COVENANT_COPY, NATIVE_ARCHIVE } from './historic-records-data.mjs';
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
@@ -55,14 +54,14 @@ function mdInline(raw = '') {
   return s;
 }
 
-const WHY_SUBSECTION_RE = /(union fraud|culloden|clearance|norman|yoke|enclosure|peterloo|1688|1694|bank of england|famine|plantation|partition|conquest|blue books|tryweryn|mandate|colonial|statutory fraud|state crimes|1984|impunity|suppression|dismemberment|radicalism|revolt|working-class)/i;
+const BREACH_SUBSECTION_RE = /(union fraud|culloden|clearance|norman|yoke|enclosure|peterloo|1688|1694|bank of england|famine|plantation|partition|conquest|blue books|tryweryn|mandate|colonial|statutory fraud|state crimes|1984|impunity|suppression|dismemberment|radicalism|revolt|working-class)/i;
 
 function parseFullArchive(filePath) {
   const txt = fs.readFileSync(filePath, 'utf8');
   const lines = txt.split(/\r?\n/);
   let section = 0;
   let subHeading = '';
-  const what = [], why = [], how = [], whatIf = [];
+  const heritage = [], breach = [], primary = [], documentary = [];
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
@@ -114,16 +113,16 @@ function parseFullArchive(filePath) {
     }
     if (!itemHtml) continue;
     if (section === 1) {
-      if (WHY_SUBSECTION_RE.test(subHeading)) why.push(itemHtml);
-      else what.push(itemHtml);
-    } else if (section === 2) whatIf.push(itemHtml);
-    else if (section === 3) how.push(itemHtml);
+      if (BREACH_SUBSECTION_RE.test(subHeading)) breach.push(itemHtml);
+      else heritage.push(itemHtml);
+    } else if (section === 2) documentary.push(itemHtml);
+    else if (section === 3) primary.push(itemHtml);
   }
-  if (why.length === 0 && what.length > 4) {
-    const split = Math.ceil(what.length / 2);
-    why.push(...what.splice(split));
+  if (breach.length === 0 && heritage.length > 4) {
+    const split = Math.ceil(heritage.length / 2);
+    breach.push(...heritage.splice(split));
   }
-  return { what, why, how, whatIf };
+  return { heritage, breach, primary, documentary };
 }
 
 function renderStarterItem(item) {
@@ -140,84 +139,84 @@ function renderStarterItem(item) {
 }
 
 function buildEnglishSection(regionDir, archive, isFullArchive) {
-  const whenCopy = PILLAR_FIVE_WHEN[regionDir];
-  const totalCount = archive.what.length + archive.why.length + archive.how.length + archive.whatIf.length;
+  const covenantCopy = ARCHIVE_COVENANT_COPY[regionDir];
+  const totalCount = archive.heritage.length + archive.breach.length + archive.primary.length + archive.documentary.length;
   const badgeText = isFullArchive
     ? 'Complete Regional Archive · ' + totalCount + ' Verified Records'
     : 'Verified Starter Archive · ' + totalCount + ' Primary Records';
   const renderList = (items) => items.map((li) => '              <li>' + li + '</li>').join('\n');
   return [
-    '<section class="learning-section pentagon-records" id="historic-records" aria-labelledby="historic-records-heading">',
+    '<section class="learning-section archive-records" id="historic-records" aria-labelledby="historic-records-heading">',
     '      <div class="wrap">',
-    '        <div class="pentagon-head">',
-    '          <img class="pentagon-emblem" src="assets/juris-pentagon.svg" alt="JURIS Sacred Geometry Pentagon" width="96" height="96" loading="lazy" />',
-    '          <div class="pentagon-head-copy">',
-    '            <p class="eyebrow">ESR Pentagon Model · Sacred Geometry (φ = 1.618) · ' + esc(badgeText) + '</p>',
+    '        <div class="archive-head">',
+    '          <img class="archive-emblem" src="assets/juris-archive-seal.svg" alt="JURIS Sacred Geometry Seal" width="96" height="96" loading="lazy" />',
+    '          <div class="archive-head-copy">',
+    '            <p class="eyebrow">Primary Source Archive · ' + esc(badgeText) + '</p>',
     '            <h2 id="historic-records-heading">Historic Records</h2>',
-    '            <p>Every record below is arranged along the five pillars of the <strong>Pentagon Content Model</strong> (<em>What · Why · How · What If · When</em>) in golden-ratio proportion, so every reader may test the facts from original sources and stand in lawful jurisdiction.</p>',
+    '            <p>Every record below is drawn from verifiable historical, legal, and documentary sources so every reader may examine the evidence firsthand and stand in lawful jurisdiction.</p>',
     '          </div>',
     '        </div>',
-    '        <div class="pentagon-stack">',
-    '          <details class="pentagon-panel" open>',
-    '            <summary class="pentagon-summary">',
-    '              <span class="pentagon-num">I · WHAT</span>',
-    '              <span class="pentagon-title">Living Heritage &amp; Foundational History</span>',
-    '              <span class="pentagon-meta">5% · Context before Content · ' + archive.what.length + ' records</span>',
+    '        <div class="archive-stack">',
+    '          <details class="archive-panel" open>',
+    '            <summary class="archive-summary">',
+    '              <span class="archive-num">Section I</span>',
+    '              <span class="archive-title">Living Heritage &amp; Foundational History</span>',
+    '              <span class="archive-meta">' + archive.heritage.length + ' records</span>',
     '            </summary>',
-    '            <div class="pentagon-body">',
+    '            <div class="archive-body">',
     '              <ul class="resource-list">',
-    renderList(archive.what),
+    renderList(archive.heritage),
     '              </ul>',
     '            </div>',
     '          </details>',
-    '          <details class="pentagon-panel">',
-    '            <summary class="pentagon-summary">',
-    '              <span class="pentagon-num">II · WHY</span>',
-    '              <span class="pentagon-title">The Wound, Usurpation &amp; Constitutional Breach</span>',
-    '              <span class="pentagon-meta">30% · Mind, Body &amp; Property · ' + archive.why.length + ' records</span>',
+    '          <details class="archive-panel">',
+    '            <summary class="archive-summary">',
+    '              <span class="archive-num">Section II</span>',
+    '              <span class="archive-title">The Wound, Usurpation &amp; Constitutional Breach</span>',
+    '              <span class="archive-meta">' + archive.breach.length + ' records</span>',
     '            </summary>',
-    '            <div class="pentagon-body">',
+    '            <div class="archive-body">',
     '              <ul class="resource-list">',
-    renderList(archive.why),
+    renderList(archive.breach),
     '              </ul>',
     '            </div>',
     '          </details>',
-    '          <details class="pentagon-panel">',
-    '            <summary class="pentagon-summary">',
-    '              <span class="pentagon-num">III · HOW</span>',
-    '              <span class="pentagon-title">Primary Charters, Archives &amp; Legal Record</span>',
-    '              <span class="pentagon-meta">40% · The System Gets the Credit · ' + archive.how.length + ' primary links</span>',
+    '          <details class="archive-panel">',
+    '            <summary class="archive-summary">',
+    '              <span class="archive-num">Section III</span>',
+    '              <span class="archive-title">Primary Charters, Archives &amp; Legal Record</span>',
+    '              <span class="archive-meta">' + archive.primary.length + ' primary links</span>',
     '            </summary>',
-    '            <div class="pentagon-body">',
+    '            <div class="archive-body">',
     '              <ul class="resource-list">',
-    renderList(archive.how),
+    renderList(archive.primary),
     '              </ul>',
     '            </div>',
     '          </details>',
-    '          <details class="pentagon-panel">',
-    '            <summary class="pentagon-summary">',
-    '              <span class="pentagon-num">IV · WHAT IF</span>',
-    '              <span class="pentagon-title">Documentary Record &amp; Living Testimony</span>',
-    '              <span class="pentagon-meta">15% · Cost of Inaction &amp; Living Proof · ' + archive.whatIf.length + ' records</span>',
+    '          <details class="archive-panel">',
+    '            <summary class="archive-summary">',
+    '              <span class="archive-num">Section IV</span>',
+    '              <span class="archive-title">Documentary Record &amp; Living Testimony</span>',
+    '              <span class="archive-meta">' + archive.documentary.length + ' records</span>',
     '            </summary>',
-    '            <div class="pentagon-body">',
+    '            <div class="archive-body">',
     '              <ul class="resource-list">',
-    renderList(archive.whatIf),
+    renderList(archive.documentary),
     '              </ul>',
     '            </div>',
     '          </details>',
-    '          <details class="pentagon-panel pentagon-when">',
-    '            <summary class="pentagon-summary">',
-    '              <span class="pentagon-num">V · WHEN</span>',
-    '              <span class="pentagon-title">Study, Verify &amp; Stand in Jurisdiction Now</span>',
-    '              <span class="pentagon-meta">10% · Scarcity &amp; Covenant Now</span>',
+    '          <details class="archive-panel archive-covenant-panel">',
+    '            <summary class="archive-summary">',
+    '              <span class="archive-num">Section V</span>',
+    '              <span class="archive-title">Study, Verify &amp; Stand in Jurisdiction</span>',
+    '              <span class="archive-meta">Next steps &amp; open covenants</span>',
     '            </summary>',
-    '            <div class="pentagon-body">',
-    '              <p class="pentagon-covenant">' + esc(whenCopy) + '</p>',
-    '              <p class="pentagon-links">',
-    '                <a class="pentagon-btn" href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a>',
-    '                <a class="pentagon-btn" href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a>',
-    '                <a class="pentagon-btn" href="https://juris.earth/about/">Multi-DAO &amp; Open Source</a>',
+    '            <div class="archive-body">',
+    '              <p class="archive-covenant">' + esc(covenantCopy) + '</p>',
+    '              <p class="archive-links">',
+    '                <a class="archive-btn" href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a>',
+    '                <a class="archive-btn" href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a>',
+    '                <a class="archive-btn" href="https://juris.earth/about/">Multi-DAO &amp; Open Source</a>',
     '              </p>',
     '            </div>',
     '          </details>',
@@ -228,64 +227,65 @@ function buildEnglishSection(regionDir, archive, isFullArchive) {
 }
 
 function buildNativeSection(langCode) {
-  const loc = NATIVE_PENTAGON[langCode];
-  if (!loc) throw new Error('Missing NATIVE_PENTAGON for lang: ' + langCode);
-  const cards = loc.pillars.map(([label, desc]) =>
-    '          <div class="pentagon-mini-card"><h3>' + esc(label) + '</h3><p>' + esc(desc) + '</p></div>'
+  const loc = NATIVE_ARCHIVE[langCode];
+  if (!loc) throw new Error('Missing NATIVE_ARCHIVE for lang: ' + langCode);
+  const cards = loc.sections.map(([label, desc]) =>
+    '          <div class="archive-mini-card"><h3>' + esc(label) + '</h3><p>' + esc(desc) + '</p></div>'
   ).join('\n');
   return [
-    '<section class="learning-section pentagon-records" id="historic-records" aria-labelledby="historic-records-heading">',
+    '<section class="learning-section archive-records" id="historic-records" aria-labelledby="historic-records-heading">',
     '      <div class="wrap">',
-    '        <div class="pentagon-head">',
-    '          <img class="pentagon-emblem" src="../assets/juris-pentagon.svg" alt="JURIS Sacred Geometry Pentagon" width="88" height="88" loading="lazy" />',
-    '          <div class="pentagon-head-copy">',
+    '        <div class="archive-head">',
+    '          <img class="archive-emblem" src="../assets/juris-archive-seal.svg" alt="JURIS Sacred Geometry Seal" width="88" height="88" loading="lazy" />',
+    '          <div class="archive-head-copy">',
     '            <p class="eyebrow">' + esc(loc.eyebrow) + '</p>',
     '            <h2 id="historic-records-heading">' + esc(loc.heading) + '</h2>',
     '            <p>' + esc(loc.intro) + '</p>',
     '          </div>',
     '        </div>',
-    '        <div class="pentagon-mini-grid">',
+    '        <div class="archive-mini-grid">',
     cards,
     '        </div>',
-    '        <p class="pentagon-native-cta"><a class="pentagon-btn" href="../#historic-records">' + esc(loc.cta) + ' &rarr;</a></p>',
+    '        <p class="archive-native-cta"><a class="archive-btn" href="../#historic-records">' + esc(loc.cta) + ' &rarr;</a></p>',
     '      </div>',
     '    </section>'
   ].join('\n');
 }
 
-const PENTAGON_CSS_MARKER = '/* ---------- Pentagon Historic Records (Sacred Geometry phi = 1.618, Zero-JS) ---------- */';
-const PENTAGON_CSS = [
+const OLD_CSS_MARKER = '/* ---------- Pentagon Historic Records (Sacred Geometry phi = 1.618, Zero-JS) ---------- */';
+const ARCHIVE_CSS_MARKER = '/* ---------- Historic Records Archive (Sacred Geometry phi = 1.618, Zero-JS) ---------- */';
+const ARCHIVE_CSS = [
   '',
-  PENTAGON_CSS_MARKER,
-  '.pentagon-head { display: grid; grid-template-columns: auto 1fr; gap: 1.618rem; align-items: center; margin-bottom: 1.618rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line, #d8d3c8); }',
-  '.pentagon-emblem { width: 5.5rem; height: 5.5rem; display: block; flex-shrink: 0; }',
-  '.pentagon-head-copy h2 { margin-top: 0.25rem; margin-bottom: 0.5rem; }',
-  '.pentagon-head-copy p:last-child { margin-bottom: 0; max-width: 54rem; }',
-  '.pentagon-stack { display: grid; gap: 0.85rem; }',
-  '.pentagon-panel { background: var(--white, #ffffff); border: 1px solid var(--line, #d8d3c8); border-left: 4px solid var(--gold, #b08d57); }',
-  '[dir="rtl"] .pentagon-panel { border-left: 1px solid var(--line, #d8d3c8); border-right: 4px solid var(--gold, #b08d57); }',
-  '.pentagon-panel[open] { border-left-color: var(--navy, #0a2240); box-shadow: 0 4px 16px rgba(10, 34, 64, 0.06); }',
-  '[dir="rtl"] .pentagon-panel[open] { border-left-color: var(--line, #d8d3c8); border-right-color: var(--navy, #0a2240); }',
-  '.pentagon-summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem 1.25rem; align-items: baseline; padding: 1rem 1.25rem; background: var(--ivory, #f8f7f4); user-select: none; }',
-  '.pentagon-summary::-webkit-details-marker { display: none; }',
-  '.pentagon-summary:hover { background: #f1eee6; }',
-  '.pentagon-num { font-family: var(--serif, Georgia, serif); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold, #b08d57); white-space: nowrap; }',
-  '.pentagon-title { font-family: var(--serif, Georgia, serif); font-size: 1.08rem; font-weight: 600; color: var(--navy, #0a2240); }',
-  '.pentagon-meta { font-size: 0.8rem; color: var(--muted, #5c6370); white-space: nowrap; }',
-  '.pentagon-body { padding: 1.15rem 1.35rem 1.35rem; border-top: 1px solid var(--line, #d8d3c8); }',
-  '.pentagon-body .resource-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.68rem; }',
-  '.pentagon-body .resource-list li { padding-bottom: 0.68rem; border-bottom: 1px solid rgba(216, 211, 200, 0.55); line-height: 1.55; }',
-  '.pentagon-body .resource-list li:last-child { padding-bottom: 0; border-bottom: none; }',
-  '.pentagon-body .resource-meta { display: block; margin-top: 0.2rem; font-size: 0.88rem; color: var(--muted, #5c6370); }',
-  '.pentagon-covenant { font-family: var(--serif, Georgia, serif); font-size: 1.06rem; line-height: 1.618; color: var(--navy, #0a2240); margin: 0 0 1rem; }',
-  '.pentagon-links, .pentagon-native-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 0; }',
-  '.pentagon-btn { display: inline-block; padding: 0.55rem 1.05rem; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; color: var(--navy, #0a2240); border: 1px solid var(--gold, #b08d57); background: var(--ivory, #f8f7f4); }',
-  '.pentagon-btn:hover { background: var(--navy, #0a2240); color: var(--white, #ffffff); border-color: var(--navy, #0a2240); }',
-  '.pentagon-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1rem; }',
-  '.pentagon-mini-card { background: var(--white, #ffffff); border: 1px solid var(--line, #d8d3c8); border-top: 3px solid var(--gold, #b08d57); padding: 1rem 1.15rem; }',
-  '.pentagon-mini-card h3 { font-family: var(--serif, Georgia, serif); font-size: 0.92rem; letter-spacing: 0.05em; color: var(--navy, #0a2240); margin: 0 0 0.45rem; }',
-  '.pentagon-mini-card p { margin: 0; font-size: 0.9rem; line-height: 1.55; }',
-  '@media (max-width: 720px) { .pentagon-head { grid-template-columns: 1fr; } .pentagon-summary { grid-template-columns: 1fr; gap: 0.25rem; } .pentagon-meta { white-space: normal; } }',
+  ARCHIVE_CSS_MARKER,
+  '.archive-head { display: grid; grid-template-columns: auto 1fr; gap: 1.618rem; align-items: center; margin-bottom: 1.618rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line, #d8d3c8); }',
+  '.archive-emblem { width: 5.5rem; height: 5.5rem; display: block; flex-shrink: 0; }',
+  '.archive-head-copy h2 { margin-top: 0.25rem; margin-bottom: 0.5rem; }',
+  '.archive-head-copy p:last-child { margin-bottom: 0; max-width: 54rem; }',
+  '.archive-stack { display: grid; gap: 0.85rem; }',
+  '.archive-panel { background: var(--white, #ffffff); border: 1px solid var(--line, #d8d3c8); border-left: 4px solid var(--gold, #b08d57); }',
+  '[dir="rtl"] .archive-panel { border-left: 1px solid var(--line, #d8d3c8); border-right: 4px solid var(--gold, #b08d57); }',
+  '.archive-panel[open] { border-left-color: var(--navy, #0a2240); box-shadow: 0 4px 16px rgba(10, 34, 64, 0.06); }',
+  '[dir="rtl"] .archive-panel[open] { border-left-color: var(--line, #d8d3c8); border-right-color: var(--navy, #0a2240); }',
+  '.archive-summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem 1.25rem; align-items: baseline; padding: 1rem 1.25rem; background: var(--ivory, #f8f7f4); user-select: none; }',
+  '.archive-summary::-webkit-details-marker { display: none; }',
+  '.archive-summary:hover { background: #f1eee6; }',
+  '.archive-num { font-family: var(--serif, Georgia, serif); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold, #b08d57); white-space: nowrap; }',
+  '.archive-title { font-family: var(--serif, Georgia, serif); font-size: 1.08rem; font-weight: 600; color: var(--navy, #0a2240); }',
+  '.archive-meta { font-size: 0.8rem; color: var(--muted, #5c6370); white-space: nowrap; }',
+  '.archive-body { padding: 1.15rem 1.35rem 1.35rem; border-top: 1px solid var(--line, #d8d3c8); }',
+  '.archive-body .resource-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.68rem; }',
+  '.archive-body .resource-list li { padding-bottom: 0.68rem; border-bottom: 1px solid rgba(216, 211, 200, 0.55); line-height: 1.55; }',
+  '.archive-body .resource-list li:last-child { padding-bottom: 0; border-bottom: none; }',
+  '.archive-body .resource-meta { display: block; margin-top: 0.2rem; font-size: 0.88rem; color: var(--muted, #5c6370); }',
+  '.archive-covenant { font-family: var(--serif, Georgia, serif); font-size: 1.06rem; line-height: 1.618; color: var(--navy, #0a2240); margin: 0 0 1rem; }',
+  '.archive-links, .archive-native-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 0; }',
+  '.archive-btn { display: inline-block; padding: 0.55rem 1.05rem; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; color: var(--navy, #0a2240); border: 1px solid var(--gold, #b08d57); background: var(--ivory, #f8f7f4); }',
+  '.archive-btn:hover { background: var(--navy, #0a2240); color: var(--white, #ffffff); border-color: var(--navy, #0a2240); }',
+  '.archive-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1rem; }',
+  '.archive-mini-card { background: var(--white, #ffffff); border: 1px solid var(--line, #d8d3c8); border-top: 3px solid var(--gold, #b08d57); padding: 1rem 1.15rem; }',
+  '.archive-mini-card h3 { font-family: var(--serif, Georgia, serif); font-size: 0.92rem; letter-spacing: 0.05em; color: var(--navy, #0a2240); margin: 0 0 0.45rem; }',
+  '.archive-mini-card p { margin: 0; font-size: 0.9rem; line-height: 1.55; }',
+  '@media (max-width: 720px) { .archive-head { grid-template-columns: 1fr; } .archive-summary { grid-template-columns: 1fr; gap: 0.25rem; } .archive-meta { white-space: normal; } }',
   ''
 ].join('\n');
 
@@ -298,9 +298,11 @@ function replaceHistoricSection(htmlPath, newSectionHtml) {
 
 function updateStylesheet(cssPath) {
   let css = fs.readFileSync(cssPath, 'utf8');
-  const idx = css.indexOf(PENTAGON_CSS_MARKER);
-  if (idx !== -1) css = css.slice(0, idx).trimEnd() + '\n';
-  fs.writeFileSync(cssPath, css.trimEnd() + '\n' + PENTAGON_CSS, 'utf8');
+  for (const marker of [OLD_CSS_MARKER, ARCHIVE_CSS_MARKER]) {
+    const idx = css.indexOf(marker);
+    if (idx !== -1) css = css.slice(0, idx).trimEnd() + '\n';
+  }
+  fs.writeFileSync(cssPath, css.trimEnd() + '\n' + ARCHIVE_CSS, 'utf8');
 }
 
 const nationDirs = fs.readdirSync(path.join(REPO, 'nations')).filter((d) => /^\d{2}-/.test(d)).sort();
@@ -312,10 +314,10 @@ for (const dir of nationDirs) {
   const archive = isFull
     ? parseFullArchive(FULL_ARCHIVE_FILES[dir])
     : {
-        what: STARTER_ARCHIVES[dir].what.map(renderStarterItem),
-        why: STARTER_ARCHIVES[dir].why.map(renderStarterItem),
-        how: STARTER_ARCHIVES[dir].how.map(renderStarterItem),
-        whatIf: STARTER_ARCHIVES[dir].whatIf.map(renderStarterItem),
+        heritage: STARTER_ARCHIVES[dir].what.map(renderStarterItem),
+        breach: STARTER_ARCHIVES[dir].why.map(renderStarterItem),
+        primary: STARTER_ARCHIVES[dir].how.map(renderStarterItem),
+        documentary: STARTER_ARCHIVES[dir].whatIf.map(renderStarterItem),
       };
   replaceHistoricSection(path.join(siteDir, 'index.html'), buildEnglishSection(dir, archive, isFull));
   updateStylesheet(path.join(siteDir, 'styles.css'));
@@ -328,8 +330,8 @@ for (const dir of nationDirs) {
   }
   summary.push({
     region: dir, tier: isFull ? 'FULL' : 'STARTER',
-    what: archive.what.length, why: archive.why.length, how: archive.how.length, whatIf: archive.whatIf.length,
-    total: archive.what.length + archive.why.length + archive.how.length + archive.whatIf.length,
+    heritage: archive.heritage.length, breach: archive.breach.length, primary: archive.primary.length, documentary: archive.documentary.length,
+    total: archive.heritage.length + archive.breach.length + archive.primary.length + archive.documentary.length,
     langs: subdirs.join(','),
   });
 }

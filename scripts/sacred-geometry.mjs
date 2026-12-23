@@ -83,7 +83,7 @@ export function emblem({ size = 240, bg = '#0A2240', gold = '#B08D57', ivory = '
     '\n    <circle cx="' + f(c) + '" cy="' + f(c) + '" r="' + f(R1) + '" stroke-width="' + f(s3) + '"/>' +
     '\n    <!-- Compass construction rays from the centre, every 30 degrees -->' +
     '\n    ' + rays(c, c, R, 12, s3, 0) +
-    '\n    <!-- Pentagon: five-fold Platonic symmetry -->' +
+    '\n    <!-- Five-fold Platonic symmetry (golden-ratio polygon) -->' +
     '\n    ' + poly(pent, ' stroke-width="' + f(s3) + '"') +
     '\n    <!-- Harmonic golden-ratio rings -->' +
     '\n    ' + phiRings +
@@ -147,7 +147,7 @@ export function divider({ w = 480, h = 48, gold = '#B08D57' } = {}) {
 }
 
 
-export function pentagon({ size = 240, gold = '#B08D57', navy = '#0A2240', label = 'JURIS Pentagon Sacred Geometry' } = {}) {
+export function archiveSeal({ size = 240, gold = '#B08D57', navy = '#0A2240', label = 'JURIS Sacred Geometry Seal' } = {}) {
   const c = size / 2;
   const m = size / (PHI ** 6 * 2);
   const R = c - m;
@@ -159,7 +159,7 @@ export function pentagon({ size = 240, gold = '#B08D57', navy = '#0A2240', label
   const innerPent = ngon(c, c, R / (PHI * PHI), 5, Math.PI / 2);
   // Harmonic phi-scaled concentric circles
   const phiRings = [1, 2, 3].map((k) => circ([c, c], R / PHI ** k, ' stroke-width="' + f(s3) + '"')).join('\n    ');
-  // Five vertex nodes marking the 5 ESR Pentagon pillars (72-degree intervals)
+  // Five golden-ratio vertex nodes (72-degree intervals)
   const dotR = R / PHI ** 6;
   const dots = outerPent.map((p) => circ(p, dotR, ' fill="' + gold + '" stroke="' + navy + '" stroke-width="' + f(s3) + '"')).join('\n    ');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="' + label + '">' +
@@ -170,13 +170,13 @@ export function pentagon({ size = 240, gold = '#B08D57', navy = '#0A2240', label
     '\n    ' + rays(c, c, R, 5, s3, -Math.PI / 2) +
     '\n    <!-- Harmonic golden-ratio rings (R/phi, R/phi^2, R/phi^3) -->' +
     '\n    ' + phiRings +
-    '\n    <!-- Regular outer pentagon (5 vertices at 72-degree intervals, -90 deg apex) -->' +
+    '\n    <!-- Outer five-fold golden-ratio polygon (5 vertices at 72-degree intervals, -90 deg apex) -->' +
     '\n    ' + poly(outerPent, ' stroke-width="' + f(s1) + '"') +
     '\n    <!-- Inscribed golden-ratio pentagram -->' +
     '\n    ' + poly(star, ' stroke-width="' + f(s2) + '"') +
-    '\n    <!-- Inner inverted pentagon at R/phi^2 -->' +
+    '\n    <!-- Inner inverted five-fold polygon at R/phi^2 -->' +
     '\n    ' + poly(innerPent, ' stroke-width="' + f(s2) + '"') +
-    '\n    <!-- Five pillar vertex nodes -->' +
+    '\n    <!-- Five golden-ratio vertex nodes -->' +
     '\n    ' + dots +
     '\n  </g>' +
     '\n</svg>\n';
@@ -186,6 +186,6 @@ const out = new URL('../public/assets/', import.meta.url);
 fs.writeFileSync(new URL('juris-emblem.svg', out), emblem({ size: 240 }));
 fs.writeFileSync(new URL('juris-flower-watermark.svg', out), watermark({ size: 720 }));
 fs.writeFileSync(new URL('juris-divider.svg', out), divider({}));
-fs.writeFileSync(new URL('juris-pentagon.svg', out), pentagon({ size: 240 }));
+fs.writeFileSync(new URL('juris-archive-seal.svg', out), archiveSeal({ size: 240 }));
 fs.writeFileSync(new URL('../favicon.svg', out), emblem({ size: 64, label: 'JURIS' }));
 console.log('wrote emblem, watermark, divider, favicon');

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Emblem from '../components/Emblem.astro';
 import { t } from '../i18n';
+import { nations } from '../data/nations';
 
 interface Props {
   title: string;
@@ -15,16 +16,18 @@ const { title, description, path = Astro.url.pathname, lang = 'en' } = Astro.pro
 const canonical = new URL(path, Astro.site ?? 'https://juris.earth').href;
 const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referenda of Indigenous Sovereigns' : `${title} · JURIS`;
 
-const nav = [
+const navBefore = [
   { href: '/trial-by-jury/', label: t('nav.trialByJury'), match: (p: string) => p.startsWith('/trial-by-jury') },
   { href: '/right-to-self-determination/', label: t('nav.selfDetermination'), match: (p: string) => p.startsWith('/right-to-self-determination') },
   { href: '/courts-of-conscience/', label: t('nav.courts'), match: (p: string) => p.startsWith('/courts-of-conscience') },
-  { href: '/juris-regions/', label: t('nav.nations'), match: (p: string) => p.startsWith('/juris-regions') },
+];
+const navAfter = [
   { href: '/legal/', label: t('nav.legal'), match: (p: string) => p.startsWith('/legal') },
   { href: '/about/', label: t('nav.about'), match: (p: string) => p.startsWith('/about') },
   { href: '/contact/', label: t('nav.contact'), match: (p: string) => p.startsWith('/contact') },
 ];
 const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ? Astro.url.pathname : Astro.url.pathname + '/';
+const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n) => current === `/${n.slug}/`);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -58,7 +61,40 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
       </div>
       <nav class="primary-nav" aria-label="Primary">
         <ul class="nav-list">
-          {nav.map((item) => (
+          {navBefore.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.match(current) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+          <li class="nav-dropdown-item">
+            <details class="nav-region-dropdown">
+              <summary class={isRegionsSection ? 'nav-region-trigger is-active' : 'nav-region-trigger'}>
+                {t('nav.nations')} <span class="nav-region-caret" aria-hidden="true">&#9662;</span>
+              </summary>
+              <div class="nav-region-panel" role="group" aria-label="JURIS Regions">
+                <a class="nav-region-all" href="/juris-regions/" aria-current={current === '/juris-regions/' ? 'page' : undefined}>
+                  All 17 JURIS Regions &amp; counting
+                </a>
+                <span class="nav-region-divider" role="separator"></span>
+                <ol class="nav-region-list">
+                  {nations.map((n) => {
+                    const href = `/${n.slug}/`;
+                    const isCurrent = current === href;
+                    return (
+                      <li>
+                        <a href={href} class={isCurrent ? 'is-current' : undefined} aria-current={isCurrent ? 'page' : undefined}>
+                          <span class="nav-region-num">{String(n.order).padStart(2, '0')}</span>
+                          <span class="nav-region-name">{n.shortName}</span>
+                          <span class="nav-region-domain">{n.domain}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            </details>
+          </li>
+          {navAfter.map((item) => (
             <li>
               <a href={item.href} aria-current={item.match(current) ? 'page' : undefined}>{item.label}</a>
             </li>

@@ -22,7 +22,7 @@
     <line x1="120" y1="120" x2="120" y2="6.6874" stroke-width="0.5729"/>
     <line x1="120" y1="120" x2="176.6563" y2="21.8684" stroke-width="0.5729"/>
     <line x1="120" y1="120" x2="218.1316" y2="63.3437" stroke-width="0.5729"/>
-    <!-- Pentagon: five-fold Platonic symmetry -->
+    <!-- Five-fold Platonic symmetry (golden-ratio polygon) -->
     <polygon points="120,6.6874 227.7667,84.9845 186.6035,211.6718 53.3965,211.6718 12.2333,84.9845" stroke-width="0.5729"/>
     <!-- Harmonic golden-ratio rings -->
     <circle cx="120" cy="120" r="70.0311" stroke-width="0.5729"/>
