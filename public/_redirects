@@ -44,3 +44,7 @@
 /nations/         /juris-regions/ 301
 /natural-regions   /juris-regions/ 301
 /natural-regions/  /juris-regions/ 301
+
+# Common Law page (formerly /legal/)
+/legal            /commonlaw/     301
+/legal/           /commonlaw/     301

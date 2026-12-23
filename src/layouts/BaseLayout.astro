@@ -38,7 +38,7 @@ const nav = [
   { href: '/right-to-self-determination/', label: t('nav.selfDetermination'), match: (p: string) => p.startsWith('/right-to-self-determination') },
   { href: '/courts-of-conscience/', label: t('nav.courts'), match: (p: string) => p.startsWith('/courts-of-conscience') },
   { href: '/juris-regions/', label: t('nav.nations'), match: (p: string) => p.startsWith('/juris-regions') },
-  { href: '/legal/', label: t('nav.legal'), match: (p: string) => p.startsWith('/legal') },
+  { href: '/commonlaw/', label: t('nav.legal'), match: (p: string) => p.startsWith('/commonlaw') },
   { href: 'https://arms.juris.earth/', label: 'Right to Bear Arms', match: () => false },
   { href: 'https://trust.juris.earth/', label: 'Private Trust Law', match: () => false },
 ];
@@ -154,7 +154,7 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
               <li><a href="/trial-by-jury/">Authentic Trial by Jury</a></li>
               <li><a href="/right-to-self-determination/">Right to Self-Determination</a></li>
               <li><a href="/courts-of-conscience/">Courts of Conscience</a></li>
-              <li><a href="/legal/">Charters &amp; Law</a></li>
+              <li><a href="/commonlaw/">Common Law</a></li>
               <li><a href="/trust-governance/">Trust &amp; Stewardship</a></li>
               <li><a href="/archive/">Historical Record</a></li>
               <li><a href="/glossary/">Glossary &amp; Taxonomy</a></li>
@@ -176,7 +176,7 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
         <nav class="footer-laws" aria-label="The Three Main Laws under One Common Law">
           <p class="footer-laws-label">The Three Main Laws</p>
           <ul class="footer-laws-list">
-            <li><a href="/legal/">One Common Law</a></li>
+            <li><a href="/commonlaw/">One Common Law</a></li>
             <li><a href="/trial-by-jury/">Authentic Trial by Jury</a></li>
             <li><a href="https://arms.juris.earth/">The Right to Bear Arms</a></li>
             <li><a href="https://trust.juris.earth/">Private Trust Law</a></li>

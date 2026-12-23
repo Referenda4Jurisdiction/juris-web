@@ -62,7 +62,7 @@ function normalizeEditorialText(md) {
     .replace(/\[([^\]]+)\]\(\/private-trust-law\/\)/g, '$1')
     .replace(/\]\(\/trust-governance\/\)/g, '](https://juris.earth/trust-governance/)')
     .replace(/\]\(\/courts-of-conscience\/\)/g, '](https://juris.earth/courts-of-conscience/)')
-    .replace(/\]\(\/legal\/\)/g, '](https://juris.earth/legal/)')
+    .replace(/\]\(\/(?:legal|commonlaw)\/\)/g, '](https://juris.earth/commonlaw/)')
     .replace(/\]\(\/contact\/\)/g, '](https://juris.earth/contact/)')
     .replace(/\]\(\/reading-and-watchlist\/\)/g, '](https://juris.earth/archive/)');
 }
@@ -204,7 +204,7 @@ function buildThreeLawsFooterNav(currentLaw = 'arms') {
     '        <nav class="footer-laws" aria-label="The Three Main Laws under One Common Law">',
     '          <p class="footer-laws-label">The Three Main Laws</p>',
     '          <ul class="footer-laws-list">',
-    '            <li><a href="https://juris.earth/legal/">One Common Law</a></li>',
+    '            <li><a href="https://juris.earth/commonlaw/">One Common Law</a></li>',
     '            <li><a href="https://juris.earth/trial-by-jury/">Authentic Trial by Jury</a></li>',
     '            <li><a href="https://arms.juris.earth/"' + (isArms ? ' aria-current="page"' : '') + '>The Right to Bear Arms</a></li>',
     '            <li><a href="https://trust.juris.earth/"' + (isTrust ? ' aria-current="page"' : '') + '>Private Trust Law</a></li>',

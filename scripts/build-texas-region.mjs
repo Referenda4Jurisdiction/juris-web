@@ -261,7 +261,7 @@ function buildFooter({ lang }) {
       <nav class="footer-laws" aria-label="The Three Main Laws under One Common Law">
         <p class="footer-laws-label">${isEs ? 'Las Tres Leyes Principales' : 'The Three Main Laws'}</p>
         <ul class="footer-laws-list">
-          <li><a href="https://juris.earth/legal/">${isEs ? 'Un Derecho Com&uacute;n' : 'One Common Law'}</a></li>
+          <li><a href="https://juris.earth/commonlaw/">${isEs ? 'Un Derecho Com&uacute;n' : 'One Common Law'}</a></li>
           <li><a href="https://juris.earth/trial-by-jury/">${isEs ? 'Juicio Aut&eacute;ntico por Jurado' : 'Authentic Trial by Jury'}</a></li>
           <li><a href="https://arms.juris.earth/">${isEs ? 'Derecho a Portar Armas' : 'The Right to Bear Arms'}</a></li>
           <li><a href="https://trust.juris.earth/">${isEs ? 'Derecho de Fideicomiso Privado' : 'Private Trust Law'}</a></li>
