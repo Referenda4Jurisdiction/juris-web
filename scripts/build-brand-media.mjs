@@ -19,43 +19,40 @@ const execFileAsync = promisify(execFile);
 const REPO = path.resolve(new URL('..', import.meta.url).pathname);
 const CHROME = '/usr/bin/google-chrome';
 
-const sealRaw = fs.readFileSync(path.join(REPO, 'public/assets/juris-archive-seal.svg'), 'utf8');
+const emblemRaw = fs.readFileSync(path.join(REPO, 'public/assets/juris-emblem.svg'), 'utf8');
 const faviconSvgRaw = fs.readFileSync(path.join(REPO, 'public/favicon.svg'), 'utf8');
 
-const sealInnerMatch = sealRaw.match(/<g[\s\S]*<\/g>/);
-if (!sealInnerMatch) throw new Error('Could not extract <g> from juris-archive-seal.svg');
-const sealInner = sealInnerMatch[0];
+const emblemInnerMatch = emblemRaw.match(/<g[\s\S]*<\/g>/);
+if (!emblemInnerMatch) throw new Error('Could not extract <g> from juris-emblem.svg');
+const emblemInner = emblemInnerMatch[0];
 
 const cardSealSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="320" height="320" aria-hidden="true">'
   + '<defs><radialGradient id="sealGlow" cx="50%" cy="50%" r="50%">'
   + '<stop offset="0%" stop-color="#153766" stop-opacity="0.72"/>'
   + '<stop offset="78%" stop-color="#0D284D" stop-opacity="0.45"/>'
   + '<stop offset="100%" stop-color="#0A2240" stop-opacity="0"/>'
-  + '</radialGradient></defs><circle cx="120" cy="120" r="118" fill="url(#sealGlow)"/>'
-  + sealInner
+  + '</radialGradient></defs><rect x="6.6874" y="6.6874" width="226.6253" height="226.6253" fill="url(#sealGlow)"/>'
+  + emblemInner
       .replaceAll('stroke="#B08D57"', 'stroke="#C9A86C"')
-      .replaceAll('fill="#B08D57"', 'fill="#D4B57B"')
-      .replaceAll('stroke-width="0.6111"', 'stroke-width="0.85"')
-      .replaceAll('stroke-width="0.9889"', 'stroke-width="1.35"')
-      .replaceAll('stroke-width="1.6"', 'stroke-width="2.1"')
+      .replaceAll('stroke-width="0.5729"', 'stroke-width="0.707"')
+      .replaceAll('stroke-width="0.9271"', 'stroke-width="1.143"')
+      .replaceAll('stroke-width="1.5"', 'stroke-width="1.85"')
   + '</svg>';
 
-const touchSealSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="136" height="136" aria-hidden="true">'
-  + sealInner
+const touchSealSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="144" height="144" aria-hidden="true">'
+  + emblemInner
       .replaceAll('stroke="#B08D57"', 'stroke="#CCA96E"')
-      .replaceAll('fill="#B08D57"', 'fill="#D8B97E"')
-      .replaceAll('stroke-width="0.6111"', 'stroke-width="1.15"')
-      .replaceAll('stroke-width="0.9889"', 'stroke-width="1.75"')
-      .replaceAll('stroke-width="1.6"', 'stroke-width="2.6"')
+      .replaceAll('stroke-width="0.5729"', 'stroke-width="0.84"')
+      .replaceAll('stroke-width="0.9271"', 'stroke-width="1.36"')
+      .replaceAll('stroke-width="1.5"', 'stroke-width="2.2"')
   + '</svg>';
 
-const favicon32SealSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="26" height="26" aria-hidden="true">'
-  + sealInner
+const favicon32SealSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" aria-hidden="true">'
+  + emblemInner
       .replaceAll('stroke="#B08D57"', 'stroke="#D4B47A"')
-      .replaceAll('fill="#B08D57"', 'fill="#E0C38A"')
-      .replaceAll('stroke-width="0.6111"', 'stroke-width="2.4"')
-      .replaceAll('stroke-width="0.9889"', 'stroke-width="3.6"')
-      .replaceAll('stroke-width="1.6"', 'stroke-width="5.2"')
+      .replaceAll('stroke-width="0.5729"', 'stroke-width="2.0"')
+      .replaceAll('stroke-width="0.9271"', 'stroke-width="3.2"')
+      .replaceAll('stroke-width="1.5"', 'stroke-width="5.2"')
   + '</svg>';
 
 export const REGIONS = [
@@ -206,7 +203,7 @@ async function main() {
       },
       {
         label: 'apple-touch-icon.png',
-        html: buildIconHtml(180, touchSealSvg, true),
+        html: buildIconHtml(180, touchSealSvg, false),
         outPng: path.join(publicAssets, 'apple-touch-icon.png'),
         width: 180,
         height: 180,
