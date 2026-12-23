@@ -14,7 +14,7 @@ interface Props {
 
 const { title, description, path = Astro.url.pathname, lang = 'en' } = Astro.props;
 const canonical = new URL(path, Astro.site ?? 'https://juris.earth').href;
-const pageTitle = title === 'JURIS' ? 'JURIS — Jurisdictional Unity Referenda of Indigenous Sovereigns' : `${title} · JURIS`;
+const pageTitle = title === 'JURIS' ? "JURIS — Jurors' United Referenda of Indigenous Sovereigns" : `${title} · JURIS`;
 
 const nav = [
   { href: '/trial-by-jury/', label: t('nav.trialByJury'), match: (p: string) => p.startsWith('/trial-by-jury') },
@@ -90,7 +90,7 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
         <a class="wordmark" href="/" aria-label="JURIS Internatural — home">
           <Emblem class="emblem emblem-lg" size={104} />
           <span class="wordmark-name">JURIS</span>
-          <span class="wordmark-full">Jurisdictional Unity Referenda of Indigenous Sovereigns</span>
+          <span class="wordmark-full">Jurors&rsquo; United Referenda of Indigenous Sovereigns</span>
         </a>
       </div>
       <nav class="primary-nav" aria-label="Primary">

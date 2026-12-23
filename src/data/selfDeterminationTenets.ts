@@ -239,7 +239,7 @@ export const selfDeterminationTenets: Record<string, SelfDeterminationTenets> = 
     distinctIdentity:
       'Living indigenous peoples, tribes, clans, and traditional communities rooted in the Land — Palestinian Muslim and Christian families, ancient Levantine and Ethiopian Christian communities, traditional Old Yishuv and Torah-observant Jewish communities, Samaritans, Druze, and Bedouin tribes — explicitly distinguished as ordinary living souls from colonial, imperial, and corporate state apparatuses.',
     popularSupport:
-      'Demonstrated and verified peacefully through a people-initiated Jurisdictional Unity Referendum adjudicated by Authentic Trial by Jury — twelve equals drawn impartially from the jurisdiction\'s pool of peers verifying free, uncoerced popular will (UDHR Art. 21(3)) rather than party-state elections or armed faction rule.',
+      'Demonstrated and verified peacefully through a people-initiated Jurors\' United Referendum adjudicated by Authentic Trial by Jury — twelve equals drawn impartially from the jurisdiction\'s pool of peers verifying free, uncoerced popular will (UDHR Art. 21(3)) rather than party-state elections or armed faction rule.',
     extremeCircumstances:
       'Overwhelmingly documented historic and contemporary denial of meaningful internal self-determination, mass displacement (beginning with the 1948 Nakba and continuing across decades), prolonged military occupation and blockade, widespread destruction of civilian life and sacred sites, and persistent failure of statutory international and UN mechanisms — decisively engaging external self-determination under the Quebec Reference threshold, realised peacefully through Three Jurisdictions on One Shared Land.',
   },
