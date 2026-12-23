@@ -1,7 +1,7 @@
 // JURIS nation chapters — canonical order, taken from /workspace/JURIS/README.md
 // and each chapter's SUB-BRAND.md. Do not add claims that are not in the campaign files.
-// Default interim addressing: <slug>.juris.earth (free Cloudflare subdomains redirecting
-// cleanly to juris.earth/<slug>/). Any nation or local jurisdiction may register and connect
+// Standalone regional seats: <slug>.juris.earth (each operating as a standalone Tier 2
+// regional site linked directly from juris.earth/<slug>/). Any nation or local jurisdiction may register and connect
 // its own independent domain whenever it wishes.
 
 export interface Nation {

@@ -144,7 +144,7 @@ const tenets = selfDeterminationTenets[nation.slug];
               sacred places, and any dispute crossing communal boundaries are adjudicated impartially under
               <strong>Natural Law</strong> and <strong>Common Law Constitutional Trial by Jury</strong> (grounded in
               Lysander Spooner's <em>An Essay on the Trial by Jury</em> and <em>Democracy Defined</em>), where a
-              <strong>Jury selected impartially by lot from the Indigenous peoples of the land</strong> sits in
+              <strong>Jury of twelve equals drawn impartially from the jurisdiction's pool of peers</strong> sits in
               <a href="/courts-of-conscience/">Courts of Conscience</a>.
             </li>
             <li>
@@ -272,8 +272,7 @@ const tenets = selfDeterminationTenets[nation.slug];
             <strong>JURIS Catalunya &amp; Val&egrave;ncia</strong> lifts that unbroken civic courage onto an
             unassailable foundation: <strong>Natural Law Common Law Constitutional Trial by Jury</strong> (Lysander
             Spooner, <em>An Essay on the Trial by Jury</em>; Kenn d'Oudney, <em>Democracy Defined</em>) convened in
-            independent <a href="/courts-of-conscience/">JURIS Courts of Conscience</a>. Twelve Indigenous equals drawn
-            impartially by lot judge both fact and law by unanimous conscience across both the <strong>lawful realm</strong>
+            independent <a href="/courts-of-conscience/">JURIS Courts of Conscience</a>. Twelve equals drawn impartially from the jurisdiction's pool of peers judge both fact and law by unanimous conscience across both the <strong>lawful realm</strong>
             (Catalunya's pre-1716 constitutional pacts &mdash; the <em>Usatges de Barcelona</em>, <em>Corts Catalanes</em>,
             <em>Constitucions de Catalunya</em>, and <em>Furs de Val&egrave;ncia</em>, suppressed by force under the
             Bourbon <em>Decretos de Nueva Planta</em>) and the <strong>legislative realm</strong> (UN Charter Articles
@@ -309,6 +308,7 @@ const tenets = selfDeterminationTenets[nation.slug];
             <a class="btn btn-navy" href="https://catalunya.juris.earth/">Open catalunya.juris.earth &rarr;</a>
           </p>
           <p class="note">
+            <a href="https://catalunya.juris.earth/#indictment-caption">Court of Conscience Indictment Template &rarr;</a><br />
             <a href="/right-to-self-determination/">Right to Self-Determination &rarr;</a><br />
             <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
             <a href="/courts-of-conscience/">Courts of Conscience &rarr;</a><br />
@@ -442,6 +442,7 @@ const tenets = selfDeterminationTenets[nation.slug];
             <a class="btn btn-navy" href="https://panjab.juris.earth/">Open panjab.juris.earth &rarr;</a>
           </p>
           <p class="note">
+            <a href="https://panjab.juris.earth/#indictment-caption">Court of Conscience Indictment Template &rarr;</a><br />
             <a href="/right-to-self-determination/">Right to Self-Determination &rarr;</a><br />
             <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
             <a href="/courts-of-conscience/">Courts of Conscience &rarr;</a><br />
@@ -490,25 +491,25 @@ const tenets = selfDeterminationTenets[nation.slug];
   <header class="page-head">
     <div class="wrap">
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
-      <p class="eyebrow">Chapter {num} of {nations.length} &amp; counting{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
+      <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length} &amp; counting{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
       <h1>{nation.name}</h1>
-      <p class="lead">{nation.place} — standing on {nation.charter}.</p>
+      <p class="lead">{nation.place} &mdash; standing on {nation.charter} to advance a Referendum for Jurisdiction of Natural Law for Indigenous People <strong>by Authentic Trial by Jury</strong>.</p>
     </div>
   </header>
 
   <div class="wrap page-body">
     <dl class="meta-list">
       <div>
-        <dt>Default interim address</dt>
-        <dd><code>{nation.domain}</code></dd>
+        <dt>Standalone regional seat</dt>
+        <dd><a href={`https://${nation.domain}/`}><code>{nation.domain}</code></a></dd>
+      </div>
+      <div>
+        <dt>Jurisdictional scope</dt>
+        <dd>Internatural (Natural Law umbrella; <em>international</em> reserved strictly for statutory and UN law)</dd>
       </div>
       <div>
         <dt>Primary founding charter</dt>
         <dd>{nation.charter}</dd>
-      </div>
-      <div>
-        <dt>Summons</dt>
-        <dd>{nation.piece}</dd>
       </div>
       <div>
         <dt>Languages</dt>
@@ -519,40 +520,52 @@ const tenets = selfDeterminationTenets[nation.slug];
     <section class="section" aria-labelledby="chapter-standing-heading">
       <div class="split">
         <div>
-          <p class="eyebrow">The Lawful Birthright</p>
-          <h2 id="chapter-standing-heading">Jurisdictional independence for {nation.shortName}</h2>
+          <p class="eyebrow">Executive Case &amp; Claim Lead</p>
+          <h2 id="chapter-standing-heading">Jurisdictional Independence for {nation.shortName}</h2>
           <p>
             {nation.name} stands for the restoration of lawful jurisdiction over <strong>mind, body, and
-            property</strong> — not national independence under a new political class, and never a bid for
+            property</strong> &mdash; not national independence under a new political class, and never a bid for
             government. Standing first on <strong>{nation.charter}</strong>, this chapter affirms that the living
             people of {nation.shortName} never lawfully surrendered their sovereignty to any imperial crown,
             parliamentary union, or statutory corporation.
           </p>
+          <p>
+            Within JURIS (<strong>Jurisdictional Unity Referenda of Indigenous Sovereigns</strong>), the
+            <a href="/glossary/#referendum">referendum</a> (<em>referre</em> &mdash; referred directly to the people)
+            determines the <strong>scope of the jurisdiction</strong>, while the <strong>mechanism itself</strong> is a
+            <strong>Natural / Common Law Constitutional Authentic Trial by Jury</strong> case of the people within that
+            jurisdiction, convened in independent <a href="/courts-of-conscience/">Courts of Conscience</a>.
+          </p>
           {nation.distinction && (
-            <p>{nation.distinction}</p>
+            <p class="note"><strong>Foundational Distinction:</strong> {nation.distinction}</p>
           )}
         </div>
-        <aside class="panel" aria-labelledby="chapter-stewardship-heading">
-          <h3 id="chapter-stewardship-heading">Stewardship of this Chapter</h3>
+        <aside class="panel cta-panel" aria-labelledby="chapter-stewardship-heading">
+          <p class="eyebrow">Full Regional Publication</p>
+          <h3 id="chapter-stewardship-heading">Read the Complete {nation.shortName} Case &amp; Court of Conscience Indictment</h3>
           <p>
-            As the default interim solution, this chapter is reached directly at <code>{nation.domain}</code> (routing
-            to <code>juris.earth/{nation.slug}/</code>). Its stewardship is held separately so the people, kin, and
-            chiefs of {nation.shortName} are completely free to register and connect their own independent
-            seat{nation.optionalIndependentDomain ? (
-              <> (for example <code>{nation.optionalIndependentDomain}</code> or any independent address they choose)</>
-            ) : (
-              <> of their choosing</>
-            )} whenever they wish.
+            The complete standalone regional publication &mdash; containing the full <strong>{nation.name} Regional
+            Case</strong> (founding charters, documented historical usurpation, two-realm adjudication, six Core Tenets
+            of Self-Determination, and autonomous multi-DAO Trust governance), the formal <strong>Court of Conscience
+            Indictment &amp; Jurisdictional Filing Template</strong>, and <strong>Historic Records</strong> &mdash; is
+            published at the standalone {nation.shortName} regional seat.
+          </p>
+          <p>
+            <a class="btn btn-navy" href={`https://${nation.domain}/`}>Open {nation.domain} &rarr;</a>
           </p>
           <p class="note">
-            The full summons for {nation.name} will be published here
-            {nativeLangs.length > 0
-              ? ` in English and ${nativeLangs.map((l) => l.name).join(' and ')}.`
-              : ' in English.'}
+            <a href={`https://${nation.domain}/#indictment-caption`}>Court of Conscience Indictment Template &rarr;</a><br />
+            <a href="/glossary/#referendum">Referendum Scope vs. Mechanism (Glossary) &rarr;</a><br />
+            <a href="/right-to-self-determination/">Right to Self-Determination &rarr;</a><br />
+            <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
+            <a href="/courts-of-conscience/">Courts of Conscience &rarr;</a><br />
+            <a href="/juris-regions/">All JURIS Region Chapters &rarr;</a>
           </p>
-          {nativeLangs.length > 0 && (
+          {nation.optionalIndependentDomain && (
             <p class="note">
-              Native-language edition forthcoming: {nativeLangs.map((l) => l.name).join(', ')}.
+              Stewardship is held separately so the living people of {nation.shortName} remain free to connect any
+              independent domain of their choosing (for example <code>{nation.optionalIndependentDomain}</code>)
+              whenever they wish.
             </p>
           )}
         </aside>
@@ -571,13 +584,13 @@ const tenets = selfDeterminationTenets[nation.slug];
       </p>
       <p>
         Convening in Natural Law and Common Law <a href="/courts-of-conscience/">Courts of Conscience</a> held by
-        individuals and indigenous tribes, a Jury of twelve equals is selected impartially by lot from the Indigenous
-        people of the jurisdiction — completely independent of statutory or state interference — to judge
+        individuals and indigenous tribes, a Jury of twelve equals drawn impartially from the jurisdiction's pool of
+        peers &mdash; completely independent of statutory or state interference &mdash; judges
         <strong>both the facts and the law</strong> by unanimous conscience.
       </p>
       <p>
         Through this lawful constitutional act, the Jury determines the claims in both the <strong>lawful realm</strong>
-        (Natural Law, Common Law, Constitution — led by {nation.charter}) and the <strong>legislative realm</strong>
+        (Natural Law, Common Law, Constitution &mdash; led by {nation.charter}) and the <strong>legislative realm</strong>
         (statute, international UN Rights), challenging and undoing the fraud inflicted on the respective
         <strong>tribes, clans, and natural regions</strong> of {nation.shortName}.
       </p>
@@ -589,7 +602,7 @@ const tenets = selfDeterminationTenets[nation.slug];
       <p class="eyebrow">International Law &amp; UN Tenets</p>
       <h2 id="chapter-tenets-heading">Satisfying the Tenets of Self-Determination</h2>
       <p>
-        In the legislative and international-law realm — alongside the unbroken lawful standing of {nation.charter} —
+        In the legislative and international-law realm &mdash; alongside the unbroken lawful standing of {nation.charter} &mdash;
         {nation.name} addresses every recognised tenet of the
         <a href="/right-to-self-determination/">Right to Self-Determination</a> (UN Charter Articles 1(2) and 55,
         ICCPR Common Article 1, and international precedent), to be formally determined and adjudicated
@@ -606,37 +619,9 @@ const tenets = selfDeterminationTenets[nation.slug];
         <strong>Extreme circumstances:</strong> {tenets.extremeCircumstances}
       </p>
       <p>
+        <a href={`https://${nation.domain}/#indictment-caption`}>Open the {nation.shortName} Court of Conscience Indictment Template on {nation.domain} &rarr;</a><br />
         <a href="/right-to-self-determination/">Read the full Right to Self-Determination framework &rarr;</a>
       </p>
-    </section>
-
-    <Divider />
-
-    <section class="section" aria-labelledby="chapter-summons-heading">
-      <div class="split">
-        <div>
-          <p class="eyebrow">The Price of Waiting</p>
-          <h2 id="chapter-summons-heading">No parliament will restore a charter left unclaimed</h2>
-          <p>
-            A statutory poll asks the usurper for leave to breathe. Silence hands every temporary decree the force of
-            permanent rule. Only when the people of {nation.shortName} invoke their unbroken charter and stand
-            together <strong>by Authentic Trial by Jury</strong> does lawful jurisdiction return to living hands.
-          </p>
-        </div>
-        <aside class="panel" aria-labelledby="chapter-next-heading">
-          <h3 id="chapter-next-heading">Take Your Stand</h3>
-          <p>
-            We hold one finite lifetime to honour our ancestors and guard our children's inheritance. Study the
-            constitutional method and stand with {nation.shortName} today.
-          </p>
-          <p>
-            <a href="/trial-by-jury/">Study Authentic Trial by Jury &rarr;</a><br />
-            <a href="/right-to-self-determination/">Review the Right to Self-Determination &rarr;</a><br />
-            <a href="/courts-of-conscience/">See how Courts of Conscience convene &rarr;</a><br />
-            <a href="/legal/">Review all Founding Charters &rarr;</a>
-          </p>
-        </aside>
-      </div>
     </section>
 
     <nav class="pager" aria-label="Chapter navigation">
