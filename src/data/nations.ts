@@ -329,3 +329,40 @@ export const nations: Nation[] = [
 export function nationPath(slug: string): string {
   return `/${slug}/`;
 }
+
+/**
+ * Native-language editions published on each regional subdomain, matching the
+ * zero-JS `.lang-switch` pills on the regional sites exactly (labels, codes, paths).
+ * England (02) and Picts (10) are English-only and intentionally absent.
+ */
+export interface NativeEdition {
+  code: string;
+  /** Native endonym as shown on the regional subdomain language switch */
+  label: string;
+  /** Absolute URL of the native-language edition on the regional subdomain */
+  href: string;
+}
+export const nativeEditions: Record<string, NativeEdition[]> = {
+  alba: [{ code: 'gd', label: 'Gàidhlig', href: 'https://alba.juris.earth/gd/' }],
+  eire: [{ code: 'ga', label: 'Gaeilge', href: 'https://eire.juris.earth/ga/' }],
+  cymru: [{ code: 'cy', label: 'Cymraeg', href: 'https://cymru.juris.earth/cy/' }],
+  kernow: [{ code: 'kw', label: 'Kernewek', href: 'https://kernow.juris.earth/kw/' }],
+  mannin: [{ code: 'gv', label: 'Gaelg', href: 'https://mannin.juris.earth/gv/' }],
+  breizh: [{ code: 'br', label: 'Brezhoneg', href: 'https://breizh.juris.earth/br/' }],
+  'euskal-herria': [{ code: 'eu', label: 'Euskara', href: 'https://euskal-herria.juris.earth/eu/' }],
+  catalunya: [{ code: 'ca', label: 'Català', href: 'https://catalunya.juris.earth/ca/' }],
+  gauls: [{ code: 'fr', label: 'Français', href: 'https://gauls.juris.earth/fr/' }],
+  occitania: [{ code: 'oc', label: 'Occitan', href: 'https://occitania.juris.earth/oc/' }],
+  celtiberians: [
+    { code: 'es', label: 'Español', href: 'https://celtiberians.juris.earth/es/' },
+    { code: 'gl', label: 'Galego', href: 'https://celtiberians.juris.earth/gl/' },
+  ],
+  lepontii: [{ code: 'it', label: 'Italiano', href: 'https://lepontii.juris.earth/it/' }],
+  galatians: [{ code: 'tr', label: 'Türkçe', href: 'https://galatians.juris.earth/tr/' }],
+  theholyland: [
+    { code: 'ar', label: 'العربية', href: 'https://holyland.juris.earth/ar/' },
+    { code: 'he', label: 'עברית', href: 'https://holyland.juris.earth/he/' },
+  ],
+  panjab: [{ code: 'pa', label: 'ਪੰਜਾਬੀ', href: 'https://panjab.juris.earth/pa/' }],
+  texas: [{ code: 'es', label: 'Español', href: 'https://texas.juris.earth/es/' }],
+};

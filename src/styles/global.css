@@ -252,6 +252,66 @@ a:hover { color: #7a5f33; }
   }
 }
 
+
+/* ---------- Masthead language toggle on regional chapter pages (Zero-JS CSP-Safe) ---------- */
+.masthead-bar-tools {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  min-width: 0;
+}
+.masthead-lang {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  padding: 0.14rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(176, 141, 87, 0.6);
+}
+.masthead-lang .lang-pill {
+  display: inline-block;
+  padding: 0.2rem 0.62rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+  text-decoration: none;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.masthead-lang a.lang-pill:hover,
+.masthead-lang a.lang-pill:focus-visible {
+  background: rgba(176, 141, 87, 0.22);
+  color: var(--white);
+  border-color: #b08d57;
+}
+.masthead-lang a.lang-pill:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+.masthead-lang .lang-pill-active {
+  background: var(--gold-soft);
+  color: #071a33;
+  border-color: var(--gold-soft);
+  cursor: default;
+}
+@media (max-width: 640px) {
+  .masthead-bar-inner:has(.masthead-lang) {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+  .masthead-lang .lang-pill {
+    font-size: 0.78rem;
+    padding: 0.18rem 0.55rem;
+  }
+}
+
 .masthead {
   background: var(--navy);
   color: var(--ivory);

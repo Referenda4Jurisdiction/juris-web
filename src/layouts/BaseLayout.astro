@@ -15,6 +15,11 @@ interface Props {
   ogImageAlt?: string;
   ogType?: string;
   noindex?: boolean;
+  /**
+   * Native-language editions for a regional chapter page. When non-empty, the
+   * masthead bar renders a zero-JS language toggle (English active + native links).
+   */
+  languageLinks?: Array<{ label: string; href: string; lang: string }>;
 }
 
 const {
@@ -27,7 +32,9 @@ const {
   ogImageAlt = "JURIS — Jurors' United Referenda of Indigenous Sovereigns — Natural Law and Authentic Trial by Jury",
   ogType = 'website',
   noindex = false,
+  languageLinks = [],
 } = Astro.props;
+const showLanguageToggle = languageLinks.length > 0;
 const siteOrigin = Astro.site ?? 'https://juris.earth';
 const canonical = new URL(canonicalPath ?? path, siteOrigin).href;
 const ogImageUrl = new URL(ogImage, siteOrigin).href;
@@ -82,6 +89,15 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
       <div class="masthead-bar">
         <div class="wrap masthead-bar-inner">
           <span class="masthead-bar-label">JURIS Internatural</span>
+          <div class="masthead-bar-tools">
+          {showLanguageToggle && (
+            <nav class="masthead-lang" aria-label="Language">
+              <span class="lang-pill lang-pill-active" lang="en" aria-current="page">English</span>
+              {languageLinks.map((l) => (
+                <a class="lang-pill" href={l.href} lang={l.lang} hreflang={l.lang}>{l.label}</a>
+              ))}
+            </nav>
+          )}
           <details class="masthead-regions">
             <summary class={isRegionsSection ? 'masthead-regions-trigger is-active' : 'masthead-regions-trigger'}>
               {t('nav.nations')} <span class="masthead-regions-caret" aria-hidden="true">&#9662;</span>
@@ -112,6 +128,7 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
               </ol>
             </div>
           </details>
+          </div>
         </div>
       </div>
       <div class="masthead">
