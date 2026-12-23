@@ -223,8 +223,8 @@ ${buildRegionNavList()}
           </nav>
         </details>
         <nav class="lang-switch" aria-label="${isEs ? 'Idioma' : 'Language'}">
-          <a href="${enHref}"${!isEs ? ' class="is-active" aria-current="page"' : ''}>English</a>
-          <a href="${esHref}"${isEs ? ' class="is-active" aria-current="page"' : ''}>Espa&ntilde;ol</a>
+          <a class="lang-pill${!isEs ? ' is-active' : ''}" href="${enHref}" hreflang="en" lang="en"${!isEs ? ' aria-current="page"' : ''}>English</a>
+          <a class="lang-pill${isEs ? ' is-active' : ''}" href="${esHref}" hreflang="es" lang="es"${isEs ? ' aria-current="page"' : ''}>Espa&ntilde;ol</a>
         </nav>
         <a class="header-umbrella" href="https://juris.earth/">juris.earth &rarr;</a>
       </div>

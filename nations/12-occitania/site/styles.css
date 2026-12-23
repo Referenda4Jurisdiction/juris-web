@@ -716,28 +716,48 @@ th {
   border: 1px solid rgba(176, 141, 87, 0.6);
   padding: 0.18rem;
 }
-.lang-pill {
+.lang-pill,
+.lang-switch a {
   display: inline-block;
   padding: 0.28rem 0.72rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #e6e2d8;
+  color: var(--ivory);
   text-decoration: none;
   border: 1px solid transparent;
   transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
 }
-.lang-pill:hover {
+.lang-pill:hover,
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
   background: rgba(176, 141, 87, 0.2);
   color: var(--white);
 }
-.lang-pill.is-active {
+.lang-pill.is-active,
+.lang-switch a.is-active,
+.lang-switch a[aria-current="page"] {
   background: var(--gold);
   color: var(--navy);
   border-color: var(--gold);
 }
-.lang-pill.is-active:hover {
+.lang-pill.is-active:hover,
+.lang-switch a.is-active:hover,
+.lang-switch a[aria-current="page"]:hover {
   background: var(--gold-soft);
   color: var(--navy);
+}
+
+/* ---------- Header umbrella link (juris.earth return) ---------- */
+.header-umbrella {
+  color: var(--gold-soft);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.header-umbrella:hover,
+.header-umbrella:focus-visible {
+  color: var(--white);
 }
 
 /* ---------- Historic Records — Reading & Watchlist Section ---------- */
