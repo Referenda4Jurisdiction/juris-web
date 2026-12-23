@@ -311,6 +311,7 @@ code {
   padding: var(--s-4) var(--s-5) var(--s-5);
 }
 .panel p:last-child { margin-bottom: 0; }
+.section > .panel { margin-block: var(--s-4); }
 
 .briefing {
   border-left: 3px solid var(--gold);
@@ -410,7 +411,7 @@ code {
 .meta-list {
   display: grid;
   gap: var(--s-3);
-  margin: var(--s-5) 0 0;
+  margin: var(--s-5) 0 var(--s-4);
 }
 .meta-list div {
   border-top: 1px solid var(--line);
@@ -429,6 +430,7 @@ code {
 .crumb a { text-decoration: none; }
 
 .note {
+  margin-block: var(--s-4);
   background: var(--ivory-2);
   border-left: 3px solid var(--gold);
   padding: var(--s-3) var(--s-4);

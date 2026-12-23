@@ -216,7 +216,7 @@ function buildThreeLawsFooterNav(currentLaw = 'arms') {
 const SHARED_ARMS_CSS = `
 /* === RIGHT TO BEAR ARMS STYLES === */
 .arms-summary-card {
-  margin: 0 0 2.25rem;
+  margin: 2.25rem 0;
   padding: 1.75rem 2rem;
   background: var(--navy);
   color: #e6e2d8;
