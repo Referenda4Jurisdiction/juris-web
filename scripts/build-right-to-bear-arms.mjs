@@ -29,6 +29,7 @@ const ALL_REGIONS_NAV = [
   { num: '15', name: 'Galatians', url: 'https://galatians.juris.earth/', slug: 'galatians' },
   { num: '16', name: 'The Holy Land', url: 'https://holyland.juris.earth/', slug: 'holyland' },
   { num: '17', name: 'Panjab', url: 'https://panjab.juris.earth/', slug: 'panjab' },
+  { num: '18', name: 'Texas', url: 'https://texas.juris.earth/', slug: 'texas' },
 ];
 
 const ARMS_CHAPTERS = [
@@ -38,6 +39,7 @@ const ARMS_CHAPTERS = [
   { name: 'JURIS Éire (Ireland)', sub: 'eire.juris.earth', url: 'https://eire.juris.earth/right-to-bear-arms/', desc: 'Brehon Law (Fénechas), the 1317 Remonstrance, the Irish Volunteers of 1782, and 1916.' },
   { name: 'JURIS Holy Land', sub: 'holyland.juris.earth', url: 'https://holyland.juris.earth/right-to-bear-arms/', desc: 'Lawful defence across the Torah, Gospel, and Qur\u2019an on one shared land.' },
   { name: 'JURIS Panjab', sub: 'panjab.juris.earth', url: 'https://panjab.juris.earth/right-to-bear-arms/', desc: 'Miri-Piri, the Sant-Sipahi (Saint-Soldier), Akal Takht, and sovereign Khalsa discipline.' },
+  { name: 'JURIS Texas', sub: 'texas.juris.earth', url: 'https://texas.juris.earth/right-to-bear-arms/', desc: 'From English Common Law and 1776 to Gonzales ("Come and Take It"), the 1836 Republic of Texas (§14), and Cockrum v. State (1859).' },
 ];
 
 function escapeHtml(s) {
@@ -520,7 +522,7 @@ function buildMasterArmsSite() {
 
   const regionalCardsHtml = [
     '<section class="arms-regions-section" aria-labelledby="regional-arms-heading">',
-    '  <p class="eyebrow">Regional Chapters · Six Living Traditions</p>',
+    '  <p class="eyebrow">Regional Chapters · Seven Living Traditions</p>',
     '  <h2 id="regional-arms-heading">Explore the Right to Bear Arms in Your JURIS Region</h2>',
     '  <ul class="arms-regions-grid">',
     ...ARMS_CHAPTERS.map((c) =>
@@ -634,7 +636,7 @@ ${regionalCardsHtml}
             <li><a href="https://juris.earth/trial-by-jury/">Authentic Trial by Jury</a></li>
             <li><a href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a></li>
             <li><a href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a></li>
-            <li><a href="https://juris.earth/juris-regions/">All 17 JURIS Regions</a></li>
+            <li><a href="https://juris.earth/juris-regions/">All 18 JURIS Regions</a></li>
             <li><a href="https://juris.earth/about/">About JURIS</a></li>
             <li><a href="https://juris.earth/contact/">Contact</a></li>
           </ul>
@@ -706,7 +708,7 @@ ${buildRegionNavList('')}
     <div class="wrap">
       <p class="eyebrow">HTTP 404 · Page Not Found</p>
       <h1>That page could not be found on arms.juris.earth</h1>
-      <p class="lead">Return to the Right to Bear Arms master estate, or visit JURIS Internatural to explore Authentic Trial by Jury and all seventeen regional chapters.</p>
+      <p class="lead">Return to the Right to Bear Arms master estate, or visit JURIS Internatural to explore Authentic Trial by Jury and all eighteen regional chapters.</p>
       <div class="arms-upward-bar">
         <a href="/">&larr; The Right to Bear Arms Home</a>
         <a href="https://juris.earth/">JURIS Internatural (juris.earth) &rarr;</a>
@@ -1179,7 +1181,7 @@ ${bodyHtml}
             <li><a href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a></li>
             <li><a href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a></li>
             <li><a href="https://trust.juris.earth/">Private Trust Law (trust.juris.earth)</a></li>
-            <li><a href="https://juris.earth/juris-regions/">All 17 JURIS Regions</a></li>
+            <li><a href="https://juris.earth/juris-regions/">All 18 JURIS Regions</a></li>
             <li><a href="https://juris.earth/about/">About JURIS</a></li>
             <li><a href="https://juris.earth/contact/">Contact</a></li>
           </ul>

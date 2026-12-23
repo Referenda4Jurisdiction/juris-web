@@ -5,7 +5,7 @@
 // its own independent domain whenever it wishes.
 
 export interface Nation {
-  /** Canonical order, 1–17 & counting */
+  /** Canonical order, 1–18 & counting */
   order: number;
   /** URL slug on the umbrella site, e.g. /alba */
   slug: string;
@@ -305,6 +305,24 @@ export const nations: Nation[] = [
     distinction:
       'JURIS Panjab stands strictly against colonial conquest, imperial partition, and centralised statutory overreach — never against ordinary neighbouring peoples across South Asia.',
     folder: '01-JURIS-Nations/JURIS-Panjab/',
+  },
+  {
+    order: 18,
+    slug: 'texas',
+    name: 'JURIS Texas',
+    shortName: 'Texas',
+    place: 'Texas · Tejas',
+    domain: 'texas.juris.earth',
+    charter:
+      'English Common Law, the 1776 Declaration of Independence, the Texas Declaration of Independence (2 March 1836), the Constitution of the Republic of Texas (17 March 1836), and the 1845 Sovereign Annexation Compact',
+    piece: 'Comprehensive Regional Case, Right to Bear Arms & Private Trust Law — Referendum by Authentic Trial by Jury',
+    languages: [
+      { code: 'en', name: 'English' },
+      { code: 'es', name: 'Spanish (Español)' },
+    ],
+    distinction:
+      'JURIS Texas honours the original Indigenous stewardship of the Caddo (táyshaʼ), Comanche (Nʉmʉnʉʉ), Lipan & Mescalero Apache, Tonkawa, Karankawa, Coahuiltecan, Kickapoo, Alabama-Coushatta, and Tigua peoples alongside founding Tejano families and Anglo-Celtic Common Law settlers — standing against centralised statutory usurpation, never against any living neighbour.',
+    folder: '01-JURIS-Nations/18-JURIS-Texas/',
   },
 ];
 

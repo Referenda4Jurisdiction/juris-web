@@ -2,8 +2,8 @@
 /**
  * build-regional-404.mjs
  *
- * Generates clean, stately civic-editorial 404.html pages for all 17 standalone
- * JURIS regional subdomains (nations/01-alba through nations/17-panjab),
+ * Generates clean, stately civic-editorial 404.html pages for all 18 standalone
+ * JURIS regional subdomains (nations/01-alba through nations/18-texas),
  * reading each region's own index.html to preserve its exact header, zero-JS
  * JURIS Regions dropdown, language links, and footer — with all local asset and
  * page paths converted to root-relative (/...) so Cloudflare Pages renders them
@@ -226,7 +226,7 @@ for (const slug of nationDirs) {
       const langAttr = ed.lang ? " lang=\"" + escapeHtml(ed.lang) + "\" hreflang=\"" + escapeHtml(ed.hreflang) + "\"" : "";
       return "<a href=\"" + escapeHtml(ed.href) + "\"" + langAttr + dirAttr + ">" + escapeHtml(ed.text) + " Edition</a>";
     }),
-    "<a href=\"https://juris.earth/juris-regions/\">All 17 JURIS Regions</a>",
+    "<a href=\"https://juris.earth/juris-regions/\">All 18 JURIS Regions</a>",
   ];
 
   const html = [

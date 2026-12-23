@@ -30,6 +30,7 @@ const ALL_REGIONS_NAV = [
   { num: '15', name: 'Galatians', url: 'https://galatians.juris.earth/', slug: 'galatians' },
   { num: '16', name: 'The Holy Land', url: 'https://holyland.juris.earth/', slug: 'holyland' },
   { num: '17', name: 'Panjab', url: 'https://panjab.juris.earth/', slug: 'panjab' },
+  { num: '18', name: 'Texas', url: 'https://texas.juris.earth/', slug: 'texas' },
 ];
 
 const TRUST_CHAPTERS = [
@@ -39,6 +40,7 @@ const TRUST_CHAPTERS = [
   { name: 'JURIS Éire (Ireland)', sub: 'eire.juris.earth', url: 'https://eire.juris.earth/private-trust-law/', desc: 'Brehon Law (Fénechas), derbfhine and fintiu stewardship, Penal Law equitable trusts, and 32-county lawful trusts.' },
   { name: 'JURIS Holy Land', sub: 'holyland.juris.earth', url: 'https://holyland.juris.earth/private-trust-law/', desc: 'Torah Jubilee & Shemittah, Gospel oikonomoi stewardship, and Islamic Waqf endowment united on one shared land.' },
   { name: 'JURIS Panjab', sub: 'panjab.juris.earth', url: 'https://panjab.juris.earth/private-trust-law/', desc: 'Ik Onkar, Kirat Karo, Dasvandh, Langar, Guru ki Golak, ancestral pind & shamlat commons, and Sarkar-i-Khalsa.' },
+  { name: 'JURIS Texas', sub: 'texas.juris.earth', url: 'https://texas.juris.earth/private-trust-law/', desc: 'English Common Law equity, the 1839 Republic of Texas Homestead Act, Spanish and Mexican ancestral land grants, Indigenous land stewardship, and Private Express Trusts held in conscience.' },
 ];
 
 function escapeHtml(s) {
@@ -226,7 +228,7 @@ function buildMasterTrustSite() {
 
   const regionalCardsHtml = [
     '<section class="arms-regions-section" aria-labelledby="regional-trust-heading">',
-    '  <p class="eyebrow">Regional Chapters &middot; Six Living Traditions</p>',
+    '  <p class="eyebrow">Regional Chapters &middot; Seven Living Traditions</p>',
     '  <h2 id="regional-trust-heading">Explore Private Trust Law in Your JURIS Region</h2>',
     '  <ul class="arms-regions-grid">',
     ...TRUST_CHAPTERS.map((c) =>
@@ -342,7 +344,7 @@ ${regionalCardsHtml}
             <li><a href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a></li>
             <li><a href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a></li>
             <li><a href="https://juris.earth/trust-governance/">JURIS Trust &amp; Stewardship</a></li>
-            <li><a href="https://juris.earth/juris-regions/">All 17 JURIS Regions</a></li>
+            <li><a href="https://juris.earth/juris-regions/">All 18 JURIS Regions</a></li>
             <li><a href="https://juris.earth/about/">About JURIS</a></li>
             <li><a href="https://juris.earth/contact/">Contact</a></li>
           </ul>
@@ -881,7 +883,7 @@ ${bodyHtml}
             <li><a href="https://juris.earth/trial-by-jury/">Authentic Trial by Jury</a></li>
             <li><a href="https://juris.earth/right-to-self-determination/">Right to Self-Determination</a></li>
             <li><a href="https://juris.earth/courts-of-conscience/">Courts of Conscience</a></li>
-            <li><a href="https://juris.earth/juris-regions/">All 17 JURIS Regions</a></li>
+            <li><a href="https://juris.earth/juris-regions/">All 18 JURIS Regions</a></li>
             <li><a href="https://juris.earth/about/">About JURIS</a></li>
             <li><a href="https://juris.earth/contact/">Contact</a></li>
           </ul>
