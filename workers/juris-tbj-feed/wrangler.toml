@@ -1,0 +1,13 @@
+name = "juris-tbj-feed"
+main = "index.js"
+compatibility_date = "2026-12-23"
+
+[[routes]]
+pattern = "juris.earth/trial-by-jury*"
+zone_name = "juris.earth"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
