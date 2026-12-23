@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Divider from '../components/Divider.astro';
 import { nations, type Nation } from '../data/nations';
 import { selfDeterminationTenets } from '../data/selfDeterminationTenets';
+import PeoplesBanner from '../components/PeoplesBanner.astro';
 
 export function getStaticPaths() {
   return nations.map((nation) => ({
@@ -31,6 +32,7 @@ const ogSlug = nation.slug === 'theholyland' ? 'holyland' : nation.slug;
   <>
   <header class="page-head">
     <div class="wrap">
+      <PeoplesBanner />
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
       <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length} &amp; counting</p>
       <h1>{nation.name}</h1>
@@ -83,6 +85,7 @@ const ogSlug = nation.slug === 'theholyland' ? 'holyland' : nation.slug;
   <>
   <header class="page-head">
     <div class="wrap">
+      <PeoplesBanner />
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
       <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length} &amp; counting</p>
       <h1>{nation.name}</h1>
@@ -222,6 +225,7 @@ const ogSlug = nation.slug === 'theholyland' ? 'holyland' : nation.slug;
   <>
   <header class="page-head">
     <div class="wrap">
+      <PeoplesBanner />
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
       <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length} &amp; counting</p>
       <h1>{nation.name}</h1>
@@ -361,6 +365,7 @@ const ogSlug = nation.slug === 'theholyland' ? 'holyland' : nation.slug;
   <>
   <header class="page-head">
     <div class="wrap">
+      <PeoplesBanner />
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
       <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length} &amp; counting</p>
       <h1>{nation.name}</h1>
@@ -493,6 +498,7 @@ const ogSlug = nation.slug === 'theholyland' ? 'holyland' : nation.slug;
   <>
   <header class="page-head">
     <div class="wrap">
+      <PeoplesBanner />
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
       <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length} &amp; counting</p>
       <h1>{nation.name}</h1>
@@ -636,6 +642,7 @@ const ogSlug = nation.slug === 'theholyland' ? 'holyland' : nation.slug;
   <>
   <header class="page-head">
     <div class="wrap">
+      <PeoplesBanner />
       <p class="crumb"><a href="/juris-regions/">&larr; All JURIS Region Chapters</a></p>
       <p class="eyebrow">JURIS Region &middot; Chapter {num} of {nations.length} &amp; counting{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</p>
       <h1>{nation.name}</h1>

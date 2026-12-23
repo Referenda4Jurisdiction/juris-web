@@ -1329,3 +1329,109 @@ button.btn {
     text-align: left;
   }
 }
+
+/* ---------- Peoples & Regions scrolling banner (zero JavaScript) ----------
+   Sits in the top-right of the hero (home) and page-head (inner pages) bands.
+   Pace: 452s per pass ≈ 2.6s per name across 174 names. */
+.peoples-banner {
+  width: 100%;
+  max-width: 32.5rem; /* 520px */
+  margin: 0 0 var(--s-4);
+  border: 1px solid rgba(176, 141, 87, 0.35);
+  background: rgba(10, 34, 64, 0.92);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 3px rgba(10, 34, 64, 0.9), inset 0 0 0 4px rgba(176, 141, 87, 0.18);
+}
+.peoples-banner-label {
+  margin: 0;
+  padding: 0.5rem 0.9rem 0.3rem;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.22);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.peoples-banner-label a { color: var(--gold-soft); text-decoration: none; }
+.peoples-banner-label a:hover,
+.peoples-banner-label a:focus-visible { color: var(--white); text-decoration: underline; text-underline-offset: 0.2em; }
+.peoples-banner-viewport {
+  overflow: hidden;
+  padding-block: 0.5rem 0.6rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.peoples-banner-track {
+  display: flex;
+  width: max-content;
+  animation: peoples-banner-scroll 452s linear infinite;
+}
+.peoples-banner-list {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.peoples-banner-item {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  color: #ece7dc;
+}
+.peoples-banner-item.is-juris-region { color: var(--gold-soft); }
+.peoples-banner-item::after {
+  content: "\25C6";
+  margin-inline: 0.85rem;
+  font-size: 0.5rem;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.peoples-banner:hover .peoples-banner-track,
+.peoples-banner:focus-within .peoples-banner-track { animation-play-state: paused; }
+@keyframes peoples-banner-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Placement: top-right of the title band on wide screens; stacked beneath the title on narrower screens. */
+@media (min-width: 1024px) {
+  .hero-inner,
+  .page-head > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 36%, 32.5rem);
+    column-gap: var(--s-5);
+    align-items: start;
+  }
+  .hero-inner > :not(.peoples-banner),
+  .page-head > .wrap > :not(.peoples-banner) { grid-column: 1; }
+  .hero-inner > .peoples-banner,
+  .page-head > .wrap > .peoples-banner {
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    justify-self: end;
+    margin: 0.2rem 0 0;
+  }
+  .hero-inner > .peoples-banner { position: relative; z-index: 1; }
+}
+@media (max-width: 1023.98px) {
+  .hero-inner > .peoples-banner,
+  .page-head > .wrap > .peoples-banner {
+    max-width: none;
+    margin: var(--s-4) 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peoples-banner-track { animation: none; }
+  .peoples-banner-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .peoples-banner-list[aria-hidden="true"] { display: none; }
+}

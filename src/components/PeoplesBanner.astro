@@ -1,0 +1,25 @@
+---
+// Zero-JavaScript scrolling banner of the peoples, tribes and nations fighting for
+// self-determination or independence, together with the 18 active JURIS Regions.
+// Pure HTML + CSS: the track holds two identical lists and glides by exactly one list width.
+import { bannerPeoples } from '../data/peoplesBanner';
+---
+<aside class="peoples-banner" aria-label="Peoples and regions fighting for self-determination">
+  <p class="peoples-banner-label">
+    <a href="/juris-regions/">Peoples &amp; Regions <span aria-hidden="true">&middot;</span> Self-Determination</a>
+  </p>
+  <div class="peoples-banner-viewport">
+    <div class="peoples-banner-track">
+      <ul class="peoples-banner-list">
+        {bannerPeoples.map((p) => (
+          <li class={p.jurisRegion ? 'peoples-banner-item is-juris-region' : 'peoples-banner-item'}>{p.name}</li>
+        ))}
+      </ul>
+      <ul class="peoples-banner-list" aria-hidden="true">
+        {bannerPeoples.map((p) => (
+          <li class={p.jurisRegion ? 'peoples-banner-item is-juris-region' : 'peoples-banner-item'}>{p.name}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</aside>

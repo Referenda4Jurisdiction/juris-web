@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import NationCard from '../components/NationCard.astro';
 import Divider from '../components/Divider.astro';
 import { nations } from '../data/nations';
+import PeoplesBanner from '../components/PeoplesBanner.astro';
 ---
 <BaseLayout
   title="JURIS"
@@ -12,6 +13,7 @@ import { nations } from '../data/nations';
   <section class="hero" aria-labelledby="hero-title">
     <img class="hero-watermark" src="/assets/juris-flower-watermark.svg" width="720" height="720" alt="" aria-hidden="true" />
     <div class="wrap hero-inner">
+      <PeoplesBanner />
       <p class="eyebrow">JURIS Internatural · juris.earth</p>
       <h1 id="hero-title">JURIS &mdash; the Jurors&rsquo; United Referenda of Indigenous Sovereigns</h1>
       <p class="lead">
