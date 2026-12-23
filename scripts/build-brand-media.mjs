@@ -202,6 +202,20 @@ async function main() {
         height: 630,
       },
       {
+        label: 'og-arms.png',
+        html: buildCardHtml({
+          eyebrow: 'JURIS INTERNATURAL &middot; THE THREE MAIN LAWS',
+          headline: 'The Right to Bear Arms',
+          subtitleHtml: 'The Law That Protects the Body &middot; Jurors&rsquo; United Referenda of Indigenous Sovereigns',
+          tagline: 'Natural Law &middot; Authentic Trial by Jury',
+          domain: 'arms.juris.earth',
+          isUmbrella: false,
+        }),
+        outPng: path.join(publicAssets, 'og-arms.png'),
+        width: 1200,
+        height: 630,
+      },
+      {
         label: 'apple-touch-icon.png',
         html: buildIconHtml(180, touchSealSvg, false),
         outPng: path.join(publicAssets, 'apple-touch-icon.png'),
@@ -231,39 +245,59 @@ async function main() {
       })),
     ];
 
-    await runPool(jobs, 2, async (job) => {
+    const onlyArms = process.argv.includes('--only=arms');
+    const activeJobs = onlyArms ? jobs.filter((j) => j.label === 'og-arms.png') : jobs;
+
+    await runPool(activeJobs, 2, async (job) => {
       await renderHtmlToPng(job.html, job.outPng, job.width, job.height, tmpDir);
     });
 
     // Optional Pillow PNG quantization/optimization pass (~130 KB crisp indexed PNGs)
     try {
+      const pngPaths = activeJobs.map((j) => j.outPng);
       await execFileAsync('python3', ['-c', [
-        'import glob, os; from PIL import Image',
-        'for p in glob.glob(' + JSON.stringify(path.join(publicAssets, '*.png')) + '):',
+        'from PIL import Image',
+        'for p in ' + JSON.stringify(pngPaths) + ':',
         '  im = Image.open(p).convert("RGB")',
         '  im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(p, format="PNG", optimize=True)',
       ].join('\n')]);
     } catch {}
 
-    fs.writeFileSync(path.join(publicAssets, 'favicon.svg'), faviconSvgRaw, 'utf8');
+    // Sync subdomains/arms/site/assets/ + site.webmanifest
+    const armsSiteDir = path.join(REPO, 'subdomains/arms/site');
+    const armsAssetsDir = path.join(armsSiteDir, 'assets');
+    fs.mkdirSync(armsAssetsDir, { recursive: true });
+    fs.copyFileSync(path.join(publicAssets, 'og-arms.png'), path.join(armsAssetsDir, 'og-arms.png'));
+    fs.copyFileSync(path.join(publicAssets, 'favicon.svg'), path.join(armsAssetsDir, 'favicon.svg'));
+    fs.copyFileSync(path.join(publicAssets, 'favicon-32x32.png'), path.join(armsAssetsDir, 'favicon-32x32.png'));
+    fs.copyFileSync(path.join(publicAssets, 'apple-touch-icon.png'), path.join(armsAssetsDir, 'apple-touch-icon.png'));
     fs.writeFileSync(
-      path.join(REPO, 'public/site.webmanifest'),
-      buildManifest("JURIS — Jurors' United Referenda of Indigenous Sovereigns", 'JURIS'),
+      path.join(armsSiteDir, 'site.webmanifest'),
+      buildManifest('JURIS — The Right to Bear Arms', 'JURIS Arms'),
       'utf8'
     );
 
-    for (const r of REGIONS) {
-      const siteDir = path.join(REPO, 'nations', r.folder, 'site');
-      const siteAssets = path.join(siteDir, 'assets');
-      fs.mkdirSync(siteAssets, { recursive: true });
-      fs.copyFileSync(path.join(publicAssets, 'og-' + r.ogSlug + '.png'), path.join(siteAssets, 'og-' + r.ogSlug + '.png'));
-      fs.copyFileSync(path.join(publicAssets, 'favicon.svg'), path.join(siteAssets, 'favicon.svg'));
-      fs.copyFileSync(path.join(publicAssets, 'favicon-32x32.png'), path.join(siteAssets, 'favicon-32x32.png'));
-      fs.copyFileSync(path.join(publicAssets, 'apple-touch-icon.png'), path.join(siteAssets, 'apple-touch-icon.png'));
-      fs.writeFileSync(path.join(siteDir, 'site.webmanifest'), buildManifest(r.manifestName, r.shortName), 'utf8');
+    if (!onlyArms) {
+      fs.writeFileSync(path.join(publicAssets, 'favicon.svg'), faviconSvgRaw, 'utf8');
+      fs.writeFileSync(
+        path.join(REPO, 'public/site.webmanifest'),
+        buildManifest("JURIS — Jurors' United Referenda of Indigenous Sovereigns", 'JURIS'),
+        'utf8'
+      );
+
+      for (const r of REGIONS) {
+        const siteDir = path.join(REPO, 'nations', r.folder, 'site');
+        const siteAssets = path.join(siteDir, 'assets');
+        fs.mkdirSync(siteAssets, { recursive: true });
+        fs.copyFileSync(path.join(publicAssets, 'og-' + r.ogSlug + '.png'), path.join(siteAssets, 'og-' + r.ogSlug + '.png'));
+        fs.copyFileSync(path.join(publicAssets, 'favicon.svg'), path.join(siteAssets, 'favicon.svg'));
+        fs.copyFileSync(path.join(publicAssets, 'favicon-32x32.png'), path.join(siteAssets, 'favicon-32x32.png'));
+        fs.copyFileSync(path.join(publicAssets, 'apple-touch-icon.png'), path.join(siteAssets, 'apple-touch-icon.png'));
+        fs.writeFileSync(path.join(siteDir, 'site.webmanifest'), buildManifest(r.manifestName, r.shortName), 'utf8');
+      }
     }
 
-    const stats = jobs.map((j) => ({
+    const stats = activeJobs.map((j) => ({
       file: j.label,
       bytes: fs.statSync(j.outPng).size,
       kb: (fs.statSync(j.outPng).size / 1024).toFixed(1),
