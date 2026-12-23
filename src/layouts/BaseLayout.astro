@@ -9,11 +9,28 @@ interface Props {
   description: string;
   /** Path of this page, e.g. "/alba/" */
   path?: string;
+  canonicalPath?: string;
   lang?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: string;
+  noindex?: boolean;
 }
 
-const { title, description, path = Astro.url.pathname, lang = 'en' } = Astro.props;
-const canonical = new URL(path, Astro.site ?? 'https://juris.earth').href;
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  canonicalPath,
+  lang = 'en',
+  ogImage = '/assets/og-juris-earth.png',
+  ogImageAlt = "JURIS — Jurors' United Referenda of Indigenous Sovereigns — Natural Law and Authentic Trial by Jury",
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+const siteOrigin = Astro.site ?? 'https://juris.earth';
+const canonical = new URL(canonicalPath ?? path, siteOrigin).href;
+const ogImageUrl = new URL(ogImage, siteOrigin).href;
 const pageTitle = title === 'JURIS' ? "JURIS — Jurors' United Referenda of Indigenous Sovereigns" : `${title} · JURIS`;
 
 const nav = [
@@ -35,18 +52,29 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0A2240" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="JURIS Internatural" />
+    <meta name="color-scheme" content="light" />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="JURIS — Jurors' United Referenda of Indigenous Sovereigns" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_GB" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
   </head>
   <body>
     <a class="skip-link" href="#content">{t('nav.skip')}</a>

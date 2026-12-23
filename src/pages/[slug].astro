@@ -18,11 +18,14 @@ const prev = nations.find((n) => n.order === nation.order - 1);
 const next = nations.find((n) => n.order === nation.order + 1);
 const nativeLangs = nation.languages.filter((l) => l.code !== 'en');
 const tenets = selfDeterminationTenets[nation.slug];
+const ogSlug = nation.slug === 'theholyland' ? 'holyland' : nation.slug;
 ---
 <BaseLayout
   title={nation.name}
   description={nation.holdingCopy ? `${nation.name} — ${nation.holdingCopy}` : `${nation.name} — ${nation.charter}. A self-governing chapter of JURIS Internatural conducting a Referendum for Jurisdiction of Natural Law for Indigenous People by Authentic Trial by Jury in Courts of Conscience.`}
   path={`/${nation.slug}/`}
+  ogImage={`/assets/og-${ogSlug}.png`}
+  ogImageAlt={`${nation.name} (${nation.domain}) — Regional Chapter of JURIS, Jurors' United Referenda of Indigenous Sovereigns`}
 >
   {nation.holdingCopy ? (
   <>
