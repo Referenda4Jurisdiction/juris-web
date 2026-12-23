@@ -96,6 +96,162 @@ a:hover { color: #7a5f33; }
   border-bottom: 1px solid var(--gold);
 }
 
+/* ---------- Masthead utility bar & JURIS Regions dropdown (Zero-JS CSP-Safe) ---------- */
+.masthead-bar {
+  background: #071a33;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.3);
+}
+.masthead-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: 0.45rem;
+}
+.masthead-bar-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(216, 195, 154, 0.85);
+}
+.masthead-regions {
+  position: relative;
+}
+.masthead-regions-trigger {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  padding: 0.34rem 0.78rem;
+  border: 1px solid rgba(176, 141, 87, 0.58);
+  background: rgba(255, 255, 255, 0.04);
+  user-select: none;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.masthead-regions-trigger::-webkit-details-marker {
+  display: none;
+}
+.masthead-regions-trigger:hover,
+.masthead-regions-trigger.is-active,
+.masthead-regions[open] .masthead-regions-trigger {
+  background: rgba(176, 141, 87, 0.18);
+  color: var(--white);
+  border-color: var(--gold);
+}
+.masthead-regions-caret {
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--gold);
+  transition: transform 140ms ease;
+}
+.masthead-regions[open] .masthead-regions-caret {
+  transform: rotate(180deg);
+}
+.masthead-regions-panel {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  z-index: 80;
+  width: min(22rem, calc(100vw - 2 * var(--s-5)));
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 0.45rem 0;
+  background: var(--navy);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  box-shadow: 0 12px 32px rgba(5, 16, 32, 0.45);
+  text-align: left;
+}
+.masthead-regions-all {
+  display: block;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-soft);
+  text-decoration: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+.masthead-regions-all:hover,
+.masthead-regions-all[aria-current="page"] {
+  background: rgba(176, 141, 87, 0.18);
+  color: var(--white);
+}
+.masthead-regions-divider {
+  display: block;
+  height: 1px;
+  margin: 0.35rem 0.85rem;
+  background: rgba(176, 141, 87, 0.35);
+}
+.masthead-regions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.masthead-regions-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.42rem 0.95rem;
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  border-left: 3px solid transparent;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.masthead-regions-list a:hover {
+  background: rgba(176, 141, 87, 0.16);
+  color: var(--white);
+  border-left-color: var(--gold-soft);
+}
+.masthead-regions-list a.is-current {
+  background: rgba(176, 141, 87, 0.22);
+  color: var(--white);
+  font-weight: 700;
+  border-left-color: var(--gold);
+}
+.masthead-regions-num {
+  font-family: var(--serif);
+  font-size: 0.76rem;
+  color: var(--gold-soft);
+  min-width: 1.35rem;
+}
+.masthead-regions-name {
+  flex: 1 1 auto;
+}
+.masthead-regions-domain {
+  font-size: 0.72rem;
+  color: rgba(248, 247, 244, 0.68);
+  letter-spacing: 0.02em;
+}
+@media (max-width: 640px) {
+  .masthead-bar-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+  .masthead-regions-trigger {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.62rem;
+  }
+  .masthead-regions-panel {
+    width: min(21rem, calc(100vw - 2 * var(--s-5)));
+  }
+  .masthead-regions-domain {
+    display: none;
+  }
+}
+
 .masthead {
   background: var(--navy);
   color: var(--ivory);

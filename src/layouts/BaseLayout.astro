@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Emblem from '../components/Emblem.astro';
 import { t } from '../i18n';
+import { nations } from '../data/nations';
 
 interface Props {
   title: string;
@@ -25,6 +26,7 @@ const nav = [
   { href: '/contact/', label: t('nav.contact'), match: (p: string) => p.startsWith('/contact') },
 ];
 const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ? Astro.url.pathname : Astro.url.pathname + '/';
+const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n) => current === `/${n.slug}/`);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -49,6 +51,41 @@ const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ?
   <body>
     <a class="skip-link" href="#content">{t('nav.skip')}</a>
     <header class="site-header">
+      <div class="masthead-bar">
+        <div class="wrap masthead-bar-inner">
+          <span class="masthead-bar-label">JURIS Internatural</span>
+          <details class="masthead-regions">
+            <summary class={isRegionsSection ? 'masthead-regions-trigger is-active' : 'masthead-regions-trigger'}>
+              {t('nav.nations')} <span class="masthead-regions-caret" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="masthead-regions-panel" role="group" aria-label="JURIS Regions">
+              <a
+                class="masthead-regions-all"
+                href="/juris-regions/"
+                aria-current={current === '/juris-regions/' ? 'page' : undefined}
+              >
+                All 17 JURIS Regions &amp; counting
+              </a>
+              <span class="masthead-regions-divider" role="separator"></span>
+              <ol class="masthead-regions-list">
+                {nations.map((n) => {
+                  const href = `/${n.slug}/`;
+                  const isCurrent = current === href;
+                  return (
+                    <li>
+                      <a href={href} class={isCurrent ? 'is-current' : undefined} aria-current={isCurrent ? 'page' : undefined}>
+                        <span class="masthead-regions-num">{String(n.order).padStart(2, '0')}</span>
+                        <span class="masthead-regions-name">{n.shortName}</span>
+                        <span class="masthead-regions-domain">{n.domain}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
       <div class="masthead">
         <a class="wordmark" href="/" aria-label="JURIS Internatural — home">
           <Emblem class="emblem emblem-lg" size={104} />
