@@ -1379,7 +1379,7 @@ th {
 .dict:has(#sr-bou:checked) .maxim:not([data-source~="bouvier"]),
 .dict:has(#sr-bro:checked) .maxim:not([data-source~="broom"]),
 .dict:has(#sr-sta:checked) .maxim:not([data-source~="statute"]),
-.dict:has(#sr-box:checked) .maxim:not([data-source~="box"]),
+.dict:has(#sr-ref:checked) .maxim:not([data-source~="ref"]),
 .dict:has(#sr-gr:checked) .maxim:not([data-source~="graves"]),
 .dict:has(#sr-tr:checked) .maxim:not([data-source~="trust"]) { display: none; }
 
