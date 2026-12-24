@@ -48,6 +48,8 @@ const nav = [
   { href: '/commonlaw/', label: t('nav.legal'), match: (p: string) => p.startsWith('/commonlaw') },
   { href: 'https://arms.juris.earth/', label: 'Right to Bear Arms', match: () => false },
   { href: 'https://trust.juris.earth/', label: 'Private Trust Law', match: () => false },
+  { href: '/fraud/', label: 'Fraud', match: (p: string) => p.startsWith('/fraud') },
+  { href: '/article-61/', label: 'Article 61', match: (p: string) => p.startsWith('/article-61') },
 ];
 const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ? Astro.url.pathname : Astro.url.pathname + '/';
 const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n) => current === `/${n.slug}/`);
