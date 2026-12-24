@@ -1,0 +1,18 @@
+// article61.juris.earth — Article 61: Lawful Remedy & Historic Record (complete case and evidence hub)
+// Prepared for Cloudflare Workers Static Assets (no Worker script; assets only),
+// because Cloudflare Pages Free reached the 20-project cap.
+// Nothing has been deployed. To preview locally:  npx wrangler dev
+// To deploy later (only after review and approval):  npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "juris-article61",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "article61.juris.earth", "custom_domain": true }
+  ]
+}
