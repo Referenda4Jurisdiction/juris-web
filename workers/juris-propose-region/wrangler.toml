@@ -1,0 +1,27 @@
+name = "juris-propose-region"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[[routes]]
+pattern = "juris.earth/api/propose-region"
+zone_name = "juris.earth"
+
+[[routes]]
+pattern = "www.juris.earth/api/propose-region"
+zone_name = "juris.earth"
+
+[[routes]]
+pattern = "juris.earth/api/contact"
+zone_name = "juris.earth"
+
+[[routes]]
+pattern = "www.juris.earth/api/contact"
+zone_name = "juris.earth"
+
+[[kv_namespaces]]
+binding = "JURIS_PROPOSALS"
+id = "546562b8ed6742ba829c4db0fa191b0e"
+
+[[send_email]]
+name = "PROPOSAL_EMAIL"
+destination_address = "js113198035gb@protonmail.com"
