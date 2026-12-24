@@ -1,6 +1,6 @@
-# JURIS Éire (Ireland) — handover package
+# JURIS na hÉireann (Ireland) — handover package
 
-- **Chapter:** JURIS Éire (Ireland) (canonical order 03 of 17 & counting)
+- **Chapter:** JURIS na hÉireann (Ireland) (canonical order 03 of 17 & counting)
 - **Default interim address:** `eire.juris.earth` (302 redirect to `https://juris.earth/eire/`)
 - **Umbrella path:** `https://juris.earth/eire/`
 - **Optional independent domain:** `juris.irish` (or any standalone domain the local chapter chooses to register)

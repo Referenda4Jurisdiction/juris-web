@@ -1,10 +1,10 @@
 ---
-chapter: "JURIS Éire (Ireland)"
+chapter: "JURIS na hÉireann (Ireland)"
 lang: en
 status: starter
 ---
 
-# JURIS Éire (Ireland)
+# JURIS na hÉireann (Ireland)
 
 **Default interim address:** `eire.juris.earth`
 

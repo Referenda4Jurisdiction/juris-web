@@ -425,7 +425,7 @@ const ALL_18_CHAPTERS = [
     trustDesc: 'Medieval uses, Magna Carta, the Charter of the Forest, classical English Equity, Knight v Knight, Milroy v Lord, and Form RX1.'
   },
   {
-    name: 'JURIS Éire (Ireland)', sub: 'eire.juris.earth',
+    name: 'JURIS na hÉireann (Ireland)', sub: 'eire.juris.earth',
     armsDesc: 'Brehon Law (Fénechas), the 1317 Remonstrance, the Irish Volunteers of 1782, and 1916.',
     trustDesc: 'Brehon Law (Fénechas), derbfhine and fintiu stewardship, Penal Law equitable trusts, and 32-county lawful trusts.'
   },

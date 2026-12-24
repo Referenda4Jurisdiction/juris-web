@@ -45,7 +45,7 @@ See [`central/README.md`](central/README.md) for the central hub map.
 | `/404` | Not found | — |
 | `/alba/` | JURIS Alba (Scotland) | `alba.juris.earth` (optional independent: `juris.scot`) |
 | `/england/` | JURIS England | `england.juris.earth` |
-| `/eire/` | JURIS Éire (Ireland) | `eire.juris.earth` (optional independent: `juris.irish`) |
+| `/eire/` | JURIS na hÉireann (Ireland) | `eire.juris.earth` (optional independent: `juris.irish`) |
 | `/cymru/` | JURIS Cymru (Wales) | `cymru.juris.earth` (optional independent: `juris.cymru`) |
 | `/kernow/` | JURIS Kernow (Cornwall) | `kernow.juris.earth` |
 | `/mannin/` | JURIS Ellan Vannin (Isle of Man) | `mannin.juris.earth` |

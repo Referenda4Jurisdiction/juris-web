@@ -74,7 +74,7 @@ export const nations: Nation[] = [
   {
     order: 3,
     slug: 'eire',
-    name: 'JURIS Éire (Ireland)',
+    name: 'JURIS na hÉireann (Ireland)',
     shortName: 'Éire',
     place: 'Ireland · Éire',
     domain: 'eire.juris.earth',

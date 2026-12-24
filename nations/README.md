@@ -6,7 +6,7 @@ As the **default interim solution**, all seventeen JURIS Region chapters (& coun
 |---|---|---|---|
 | `01-alba/` | JURIS Alba (Scotland) | `alba.juris.earth` (standalone Tier 2) | `juris.scot` (optional) |
 | `02-england/` | JURIS England | `england.juris.earth` (standalone Tier 2) | Any chosen by chapter |
-| `03-eire/` | JURIS Éire (Ireland) | `eire.juris.earth` (standalone Tier 2) | `juris.irish` (optional) |
+| `03-eire/` | JURIS na hÉireann (Ireland) | `eire.juris.earth` (standalone Tier 2) | `juris.irish` (optional) |
 | `04-cymru/` | JURIS Cymru (Wales) | `cymru.juris.earth` (standalone Tier 2) | `juris.cymru` (optional) |
 | `05-kernow/` | JURIS Kernow (Cornwall) | `kernow.juris.earth` (standalone Tier 2) | Any chosen by chapter |
 | `06-mannin/` | JURIS Ellan Vannin (Isle of Man) | `mannin.juris.earth` (standalone Tier 2) | Any chosen by chapter |
