@@ -1,0 +1,25 @@
+{
+  "name": "JURIS — Postmaster General & Quantum Syntax Grammar",
+  "short_name": "JURIS PMG",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0A2240",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

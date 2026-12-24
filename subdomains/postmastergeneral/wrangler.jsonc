@@ -1,0 +1,16 @@
+// postmastergeneral.juris.earth — Postmaster General & Quantum Syntax Grammar
+// Cloudflare Workers Static Assets (assets only, no Worker script),
+// because Cloudflare Pages Free reached the 20-project cap.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "juris-postmastergeneral",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "postmastergeneral.juris.earth", "custom_domain": true }
+  ]
+}
