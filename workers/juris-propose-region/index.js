@@ -3,6 +3,7 @@ import { EmailMessage } from "cloudflare:email";
 const DEST_EMAIL = "JS113198035GB@protonmail.com";
 const DEST_EMAIL_LOWER = "js113198035gb@protonmail.com";
 const FROM_EMAIL = "proposals@juris.earth";
+const GENERAL_FROM_EMAIL = "general.contact@juris.earth";
 const STYLESHEET_HREF = "/_astro/_slug_.CFM1UOGq.css";
 
 const SECURITY_HEADERS = {
@@ -294,7 +295,7 @@ async function handleGeneralContact(request, env) {
   ].join("\r\n");
 
   const rawMime = [
-    `From: "JURIS General Contact" <${FROM_EMAIL}>`,
+    `From: "JURIS General Contact" <${GENERAL_FROM_EMAIL}>`,
     `To: ${DEST_EMAIL}`,
     `Reply-To: ${safeReplyTo}`,
     `Subject: ${subjectLine}`,
@@ -308,7 +309,7 @@ async function handleGeneralContact(request, env) {
   ].join("\r\n");
 
   try {
-    const msg = new EmailMessage(FROM_EMAIL, DEST_EMAIL_LOWER, rawMime);
+    const msg = new EmailMessage(GENERAL_FROM_EMAIL, DEST_EMAIL_LOWER, rawMime);
     await env.PROPOSAL_EMAIL.send(msg);
     record.emailed = true;
   } catch (err) {
