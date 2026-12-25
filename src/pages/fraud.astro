@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -18,6 +19,11 @@ import Divider from '../components/Divider.astro';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Visit fraud.juris.earth","href":"https://fraud.juris.earth/","external":true}}
+    jumps={[{"label":"What Is Fraud?","href":"#what-is-fraud"},{"label":"Fraud Vitiates All","href":"#fraud-vitiates-all"},{"label":"No Time Limit","href":"#no-time-limit"},{"label":"Indigenous Peoples","href":"#indigenous-peoples"},{"label":"Learn More","href":"#learn-more"}]}
+  />
 
   <div class="wrap page-body">
     <section class="section" id="what-is-fraud" aria-labelledby="what-is-fraud-heading">

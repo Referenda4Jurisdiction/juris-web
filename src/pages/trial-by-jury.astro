@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -18,6 +19,11 @@ import Divider from '../components/Divider.astro';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Explore JURIS Regions","href":"/juris-regions/"}}
+    jumps={[{"label":"Why the Jury","href":"#why-jury-heading"},{"label":"Five Essential Marks","href":"#how-jury-heading"},{"label":"Two Realms","href":"#two-realms-jury-heading"},{"label":"Referenda Scope","href":"#referenda-and-trial-by-jury"},{"label":"Dispatches","href":"#trial-by-jury-dispatches"}]}
+  />
 
   <div class="wrap page-body">
     <blockquote class="briefing">

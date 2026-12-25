@@ -1,0 +1,42 @@
+---
+export interface ActionPrimary {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface ActionJump {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  primary: ActionPrimary;
+  jumps: ActionJump[];
+  ariaLabel?: string;
+}
+
+const { primary, jumps, ariaLabel = 'On this page' } = Astro.props;
+---
+<div class="action-strip">
+  <div class="wrap action-strip-inner">
+    <a
+      class="action-strip-primary"
+      href={primary.href}
+      rel={primary.external ? 'noopener noreferrer' : undefined}
+    >
+      <span>{primary.label}</span>
+      <span class="action-strip-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <nav class="action-strip-jumps" aria-label={ariaLabel}>
+      <span class="action-strip-label">On this page</span>
+      <ul class="action-strip-list">
+        {jumps.map((item) => (
+          <li>
+            <a class="action-strip-pill" href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</div>

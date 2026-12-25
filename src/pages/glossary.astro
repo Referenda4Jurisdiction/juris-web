@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -20,6 +21,11 @@ import Divider from '../components/Divider.astro';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Jump to Term Definitions","href":"#glossary"}}
+    jumps={[{"label":"Jurisdictional Taxonomy","href":"#taxonomy"},{"label":"Term Definitions","href":"#glossary"},{"label":"About JURIS","href":"/about/"}]}
+  />
 
   <div class="wrap page-body">
     <section class="section" id="taxonomy" aria-labelledby="taxonomy-heading">

@@ -9,19 +9,81 @@ import { nations } from '../data/nations';
   description="The eighteen JURIS Region Chapters (& counting), each conducting its Referendum for Jurisdiction of Natural Law for Indigenous People by Authentic Trial by Jury in Courts of Conscience."
   path="/juris-regions/"
 >
-  <header class="page-head">
-    <div class="wrap">
-      <p class="eyebrow">JURIS Regions · Eighteen Chapters &amp; Counting</p>
-      <h1>The JURIS Region Chapters</h1>
-      <p class="lead">
-        Eighteen self-governing JURIS Region Chapters (&amp; counting) — each standing on its own unbroken ancestral
-        charter, native tongue, and customary law to conduct its <strong>Referendum for Jurisdiction of Natural Law for
-        Indigenous People</strong> <strong>by Authentic Trial by Jury</strong>.
-      </p>
+  <header class="page-head regions-head">
+    <div class="wrap regions-head-grid">
+      <div>
+        <p class="eyebrow">JURIS Regions · Eighteen Chapters &amp; Counting</p>
+        <h1>The JURIS Region Chapters</h1>
+        <p class="lead">
+          Eighteen self-governing JURIS Region Chapters (&amp; counting) — each standing on its own unbroken ancestral
+          charter, native tongue, and customary law to conduct its <strong>Referendum for Jurisdiction of Natural Law for
+          Indigenous People</strong> <strong>by Authentic Trial by Jury</strong>.
+        </p>
+      </div>
+      <aside class="regions-head-index" aria-label="Eighteen JURIS Region Chapters quick index">
+        <p class="regions-head-index-title">
+          Regional Case-File Index <span>18 Chapters &amp; Counting</span>
+        </p>
+        <ul class="regions-mini-grid">
+          {nations.map((nation) => {
+            const num = String(nation.order).padStart(2, '0');
+            return (
+              <li>
+                <a class="regions-mini-link" href={`/${nation.slug}/`}>
+                  <span class="regions-mini-num">{num}</span>
+                  <span class="regions-mini-name">{nation.name}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </aside>
     </div>
   </header>
 
+  <section class="regions-directory-band" aria-labelledby="regions-dir-heading">
+    <div class="wrap">
+      <div class="regions-directory-head">
+        <h2 class="regions-directory-title" id="regions-dir-heading">Eighteen Regional Case Files</h2>
+        <p class="regions-directory-note">Open any chapter record directly</p>
+      </div>
+      <ul class="regions-dir-grid">
+        {nations.map((nation) => {
+          const num = String(nation.order).padStart(2, '0');
+          return (
+            <li>
+              <a class="region-tile" href={`/${nation.slug}/`}>
+                <span class="region-tile-top">
+                  <span class="region-tile-num">{num}</span>
+                  <span class="region-tile-name">{nation.name}</span>
+                </span>
+                <span class="region-tile-domain">{nation.domain}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="regions-action-bar">
+        <a class="action-strip-primary" href="/contact/">
+          <span>Propose a JURIS Region</span>
+          <span class="action-strip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="action-strip-pill" href="#all-chapters-heading">Full Charter Cards &darr;</a>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap page-body">
+    <section class="section" aria-labelledby="all-chapters-heading">
+      <p class="eyebrow">Canonical Order</p>
+      <h2 id="all-chapters-heading">All eighteen JURIS Region Chapters &amp; counting</h2>
+      <ul class="nation-grid">
+        {nations.map((nation) => <NationCard nation={nation} />)}
+      </ul>
+    </section>
+
+    <Divider />
+
     <section class="section" aria-labelledby="nations-purpose-heading">
       <div class="split">
         <div>
@@ -57,16 +119,6 @@ import { nations } from '../data/nations';
           </p>
         </aside>
       </div>
-    </section>
-
-    <Divider />
-
-    <section class="section" aria-labelledby="all-chapters-heading">
-      <p class="eyebrow">Canonical Order</p>
-      <h2 id="all-chapters-heading">All eighteen JURIS Region Chapters &amp; counting</h2>
-      <ul class="nation-grid">
-        {nations.map((nation) => <NationCard nation={nation} />)}
-      </ul>
     </section>
 
     <Divider />

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -17,6 +18,11 @@ import Divider from '../components/Divider.astro';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Compare Founding Charters","href":"/commonlaw/"}}
+    jumps={[{"label":"Lawful Record","href":"#why-record-heading"},{"label":"Preserving Evidence","href":"#record-guard-heading"},{"label":"Glossary","href":"/glossary/"}]}
+  />
 
   <div class="wrap page-body">
     <section class="section" aria-labelledby="why-record-heading">

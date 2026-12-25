@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -18,6 +19,11 @@ import Divider from '../components/Divider.astro';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Submit Region Proposal","href":"#proposal-form-heading"}}
+    jumps={[{"label":"Why Propose","href":"#propose-why-heading"},{"label":"Proposal Form","href":"#proposal-form-heading"},{"label":"General Contact","href":"#general-contact"},{"label":"JURIS Regions","href":"/juris-regions/"}]}
+  />
 
   <div class="wrap page-body">
     <section class="section" aria-labelledby="propose-why-heading">

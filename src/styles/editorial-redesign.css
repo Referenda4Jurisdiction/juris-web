@@ -1,0 +1,769 @@
+/*
+  JURIS — Civic Editorial Mobile-First Redesign.
+  Refines vertical pacing, typographic hierarchy, above-the-fold calls to action,
+  the 18-region quick directory on /juris-regions/, shared Category 1 action strips,
+  and executive desktop header proportions.
+  Palette: Deep Navy (#0A2240), Ivory (#FAF8F4), Warm Parchment (#F3EFE6), Muted Gold (#B08D57).
+  Zero JavaScript, zero inline styles, zero block capitals: strict CSP (script-src 'none') safe.
+*/
+
+/* ==========================================================================
+   1. HOMEPAGE — ARCHITECTURAL HERO + IVORY EDITORIAL MANIFESTO BAND
+   ========================================================================== */
+
+.hero-deck {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #e8e3d8;
+  max-width: 40rem;
+  margin: 0;
+}
+
+.hero-eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* Ivory Editorial Manifesto Band — preserves 100% of original lead prose cleanly below the hero */
+.manifesto-band {
+  background: #faf8f4;
+  color: #162133;
+  border-top: 3px solid #b08d57;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.45);
+  padding-block: 2rem;
+}
+
+.manifesto-inner {
+  display: grid;
+  grid-template-columns: 1.618fr 1fr;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+
+.manifesto-lead {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: #162133;
+  margin: 0;
+  padding-left: 1.15rem;
+  border-left: 3px solid #b08d57;
+}
+
+.manifesto-lead strong {
+  color: #0a2240;
+  font-weight: 600;
+}
+
+.manifesto-lead a {
+  color: #0a2240;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #b08d57;
+  text-underline-offset: 0.2em;
+  display: inline-block;
+  margin-left: 0.15rem;
+}
+
+.manifesto-lead a:hover,
+.manifesto-lead a:focus-visible {
+  color: #7a5f33;
+}
+
+.manifesto-kicker {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #7a5f33;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  background: #f3efe6;
+  border: 1px solid rgba(176, 141, 87, 0.4);
+}
+
+/* ==========================================================================
+   2. SHARED CATEGORY 1 — EDITORIAL ACTION & JUMP STRIP
+   ========================================================================== */
+
+.action-strip {
+  background: #f3efe6;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.55);
+  padding-block: 0.85rem;
+}
+
+.action-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.action-strip-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.65rem 1.15rem;
+  background: #0a2240;
+  color: #faf8f4;
+  border: 1px solid #0a2240;
+  border-bottom: 2px solid #b08d57;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  flex: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.action-strip-primary:hover,
+.action-strip-primary:focus-visible {
+  background: #133159;
+  color: #ffffff;
+  border-bottom-color: #d8c39a;
+}
+
+.action-strip-primary:focus-visible {
+  outline: 2px solid #0a2240;
+  outline-offset: 2px;
+}
+
+.action-strip-arrow {
+  color: #d8c39a;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.action-strip-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.action-strip-label {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7a5f33;
+  letter-spacing: 0.02em;
+  margin-right: 0.15rem;
+  white-space: nowrap;
+}
+
+.action-strip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.action-strip-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.45rem 0.85rem;
+  background: #faf8f4;
+  color: #0a2240;
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.action-strip-pill:hover,
+.action-strip-pill:focus-visible {
+  background: #ffffff;
+  border-color: #0a2240;
+  color: #0a2240;
+}
+
+.action-strip-pill:focus-visible {
+  outline: 2px solid #0a2240;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. JURIS REGIONS (/juris-regions/) — 18-REGION CASE-FILE DIRECTORY
+   ========================================================================== */
+
+.regions-head-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2rem 2.5rem;
+  align-items: start;
+}
+
+.regions-head-index {
+  background: #f3efe6;
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  border-top: 3px solid #b08d57;
+  padding: 1rem 1.15rem 1.1rem;
+}
+
+.regions-head-index-title {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0a2240;
+  margin: 0 0 0.65rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.regions-head-index-title span {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #7a5f33;
+}
+
+.regions-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.regions-mini-link {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 48px;
+  padding: 0.3rem 0.5rem;
+  background: #faf8f4;
+  border: 1px solid rgba(176, 141, 87, 0.4);
+  text-decoration: none;
+  color: #0a2240;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.regions-mini-link:hover,
+.regions-mini-link:focus-visible {
+  background: #ffffff;
+  border-color: #0a2240;
+  color: #0a2240;
+}
+
+.regions-mini-num {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #8c6d3f;
+  flex: none;
+}
+
+.regions-mini-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile-first 18-Region Case-File Directory Band */
+.regions-directory-band {
+  background: #faf8f4;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.45);
+  padding-block: 1.25rem 1.45rem;
+}
+
+.regions-directory-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.regions-directory-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0a2240;
+  margin: 0;
+}
+
+.regions-directory-note {
+  font-size: 0.84rem;
+  color: #7a5f33;
+  margin: 0;
+}
+
+.regions-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.region-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.14rem;
+  min-height: 54px;
+  height: 100%;
+  padding: 0.5rem 0.65rem;
+  background: #f3efe6;
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  border-left: 3px solid #b08d57;
+  text-decoration: none;
+  color: #0a2240;
+  min-width: 0;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.region-tile:hover,
+.region-tile:focus-visible {
+  background: #ffffff;
+  border-color: #0a2240;
+  border-left-color: #0a2240;
+  color: #0a2240;
+}
+
+.region-tile:focus-visible {
+  outline: 2px solid #0a2240;
+  outline-offset: 2px;
+}
+
+.region-tile-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.region-tile-num {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #8c6d3f;
+  flex: none;
+}
+
+.region-tile-name {
+  font-family: var(--serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0a2240;
+  overflow-wrap: break-word;
+}
+
+.region-tile-domain {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #546072;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.regions-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(176, 141, 87, 0.35);
+}
+
+.regions-action-bar .action-strip-primary {
+  flex: 1 1 14rem;
+}
+
+.regions-action-bar .action-strip-pill {
+  flex: 1 1 11rem;
+}
+
+/* ==========================================================================
+   4. MOBILE REFINEMENTS (below 960px)
+   ========================================================================== */
+
+@media (max-width: 959.98px) {
+  /* Homepage Hero: quiet authority, compact (~470–530px), both CTAs above the fold */
+  .hero {
+    border-bottom: 0;
+  }
+
+  .hero-watermark {
+    right: -13rem;
+    top: 46%;
+    width: 28rem;
+    height: 28rem;
+    opacity: 0.08;
+  }
+
+  .hero-inner {
+    padding-block: 1.4rem 1.6rem;
+  }
+
+  .hero .eyebrow {
+    margin: 0 0 0.7rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero .eyebrow::before {
+    width: 1.8rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.68rem, 7.1vw, 1.875rem);
+    line-height: 1.16;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.006em;
+  }
+
+  .hero-deck {
+    font-size: 1.08rem;
+    line-height: 1.48;
+    color: #ebe6dc;
+    margin: 0 0 1.2rem;
+  }
+
+  .hero .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    margin-top: 0;
+  }
+
+  .hero .cta-row .btn {
+    min-height: 52px;
+    padding: 0.75rem 1.15rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .hero .btn-primary {
+    background: #faf8f4;
+    color: #0a2240;
+    border: 1px solid #faf8f4;
+    border-bottom: 2px solid #b08d57;
+  }
+
+  .hero .btn-primary:hover,
+  .hero .btn-primary:focus-visible {
+    background: #ffffff;
+    color: #0a2240;
+    border-color: #d8c39a;
+  }
+
+  .hero .btn-ghost {
+    background: rgba(250, 248, 244, 0.04);
+    border: 1px solid rgba(216, 195, 154, 0.8);
+    color: #faf8f4;
+  }
+
+  /* Manifesto band on mobile */
+  .manifesto-band {
+    padding-block: 1.35rem 1.45rem;
+  }
+
+  .manifesto-inner {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .manifesto-lead {
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    padding-left: 0.9rem;
+  }
+
+  .manifesto-kicker {
+    font-size: 0.96rem;
+    padding: 0.75rem 0.95rem;
+  }
+
+  /* Pillars band tightens slightly to sit right beneath manifesto */
+  .pillars-band {
+    border-top: 0;
+    padding-block: 1.25rem 1.65rem;
+  }
+
+  /* Category 1 Page Head: calm editorial scale (28-30px h1, 17.5px lead, ~210-320px tall) */
+  .page-head {
+    background: #faf8f4;
+    padding-block: 1.3rem 1.35rem;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.5);
+  }
+
+  .page-head .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.55rem;
+    font-size: 0.78rem;
+    color: #7a5f33;
+  }
+
+  .page-head .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 1.5rem;
+    height: 1px;
+    background: #b08d57;
+  }
+
+  .page-head h1 {
+    font-size: clamp(1.72rem, 7vw, 1.9rem);
+    line-height: 1.16;
+    margin: 0 0 0.65rem;
+    letter-spacing: -0.006em;
+  }
+
+  .page-head .lead {
+    font-size: 1.09rem;
+    line-height: 1.52;
+    color: #2c3749;
+    margin: 0;
+  }
+
+  /* Briefing / statement callouts on mobile: refined 19px serif instead of 25.9px */
+  .briefing {
+    font-size: 1.18rem;
+    line-height: 1.52;
+    padding: 0.55rem 0 0.55rem 1rem;
+    margin-block: 0.75rem 1.25rem;
+  }
+
+  /* Action strip on mobile */
+  .action-strip {
+    padding-block: 0.75rem 0.85rem;
+  }
+
+  .action-strip-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .action-strip-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .action-strip-jumps {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+
+  .action-strip-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .action-strip-list > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .action-strip-pill {
+    width: 100%;
+    text-align: center;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.83rem;
+  }
+
+  /* Hide desktop right-column mini-index on mobile (mobile uses the full-width directory band) */
+  .regions-head-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .regions-head-index {
+    display: none;
+  }
+
+  /* Compact regional cards on mobile so 18 cards read crisply */
+  .nation-grid {
+    gap: 0.75rem;
+  }
+
+  .nation-card {
+    padding: 0.95rem 1rem 1rem;
+    gap: 0.25rem;
+  }
+
+  .nation-card h3 {
+    font-size: 1.18rem;
+  }
+
+  .nation-charter {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .page-body {
+    padding-block: 1.5rem 2.25rem;
+  }
+
+  .section {
+    padding-block: 1.75rem;
+  }
+}
+
+/* Ultra-narrow 320px safeguard: zero horizontal overflow */
+@media (max-width: 359.98px) {
+  .regions-dir-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-strip-list {
+    grid-template-columns: 1fr;
+  }
+
+  .region-tile {
+    min-height: 48px;
+  }
+}
+
+/* ==========================================================================
+   5. DESKTOP EXECUTIVE PROPORTIONS (960px and up)
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  /* Tighten desktop header from 392px down to ~258px */
+  .masthead-bar-inner {
+    padding-block: 0.35rem;
+  }
+
+  .masthead {
+    padding: 0.68rem var(--s-4) 0.65rem;
+  }
+
+  .wordmark {
+    gap: 0.25rem;
+  }
+
+  .emblem-lg {
+    width: 3.65rem;
+    height: 3.65rem;
+  }
+
+  .wordmark-name {
+    font-size: 1.9rem;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+    line-height: 1.05;
+  }
+
+  .wordmark-full {
+    font-size: 0.78rem;
+  }
+
+  .nav-list a {
+    padding: 0.65rem 0 0.55rem;
+  }
+
+  /* Desktop homepage hero: both primary CTAs comfortably above the 900px fold */
+  .hero-inner {
+    padding-block: 2.65rem 2.65rem;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 0.85rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.45rem, 3.6vw, 3.35rem);
+    line-height: 1.12;
+    margin-bottom: 1rem;
+    max-width: 46rem;
+  }
+
+  .hero-deck {
+    font-size: 1.25rem;
+    line-height: 1.48;
+    margin-bottom: 1.65rem;
+  }
+
+  .hero .cta-row {
+    margin-top: 0;
+  }
+
+  .hero .btn-primary {
+    background: #faf8f4;
+    color: #0a2240;
+    border-color: #faf8f4;
+    border-bottom: 2px solid #b08d57;
+  }
+
+  .hero .btn-primary:hover,
+  .hero .btn-primary:focus-visible {
+    background: #ffffff;
+    color: #0a2240;
+  }
+
+  /* Desktop Category 1 page heads: calmer executive framing */
+  .page-head {
+    padding-block: 2.35rem 2.1rem;
+  }
+
+  .page-head h1 {
+    font-size: clamp(2.25rem, 3.4vw, 3.15rem);
+    line-height: 1.14;
+    margin-bottom: 0.85rem;
+  }
+
+  .page-head .lead {
+    font-size: 1.24rem;
+    line-height: 1.52;
+    margin-bottom: 0;
+  }
+
+  /* On desktop /juris-regions/, the page-head right column carries the 18-region jump index,
+     so hide the duplicate mobile-only directory band while keeping the Propose bar inside the page */
+  .page-head.regions-head > .wrap.regions-head-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.18fr;
+    gap: 1.5rem 2.25rem;
+    align-items: start;
+  }
+
+  .page-head.regions-head > .wrap.regions-head-grid > div {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .page-head.regions-head > .wrap.regions-head-grid > .regions-head-index {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .regions-mini-link {
+    min-height: 48px;
+    padding: 0.25rem 0.48rem;
+    font-size: 0.79rem;
+  }
+
+  .regions-directory-band {
+    display: none;
+  }
+}

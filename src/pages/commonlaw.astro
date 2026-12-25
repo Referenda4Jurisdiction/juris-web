@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 import { nations } from '../data/nations';
 ---
@@ -19,6 +20,11 @@ import { nations } from '../data/nations';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Browse 18 Founding Charters","href":"#charters-table-heading"}}
+    jumps={[{"label":"Why Charters Outrank Statute","href":"#why-charters-heading"},{"label":"18 Regional Charters","href":"#charters-table-heading"},{"label":"Charter Stewardship","href":"#charter-stewardship-heading"},{"label":"JURIS Regions","href":"/juris-regions/"}]}
+  />
 
   <div class="wrap page-body">
     <section class="section" aria-labelledby="why-charters-heading">

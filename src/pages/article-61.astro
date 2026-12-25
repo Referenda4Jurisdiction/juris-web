@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -18,17 +19,12 @@ import Divider from '../components/Divider.astro';
     </div>
   </header>
 
+  <PageActionStrip
+    primary={{"label":"Study Authentic Trial by Jury","href":"/trial-by-jury/"}}
+    jumps={[{"label":"Overview & the Case","href":"#overview"},{"label":"Historic Records","href":"#historic-records"},{"label":"Authorities","href":"#authorities"},{"label":"Across Faiths","href":"#across-faiths"},{"label":"Voluntary Unity","href":"#voluntary-unity"},{"label":"The Complete Case","href":"#complete-case"}]}
+  />
+
   <div class="wrap page-body">
-    <nav class="a61-toc" aria-label="On this page">
-      <ol>
-        <li><a href="#overview">Overview &amp; the Case</a></li>
-        <li><a href="#historic-records">Historic Records</a></li>
-        <li><a href="#authorities">Authorities</a></li>
-        <li><a href="#across-faiths">Across Faiths</a></li>
-        <li><a href="#voluntary-unity">Voluntary Unity &amp; the Three Laws</a></li>
-        <li><a href="#complete-case">The Complete Case</a></li>
-      </ol>
-    </nav>
 
     <section class="section" id="overview" aria-labelledby="overview-heading">
       <p class="eyebrow">1 &middot; Overview &amp; the Case</p>

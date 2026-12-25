@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -18,6 +19,11 @@ import Divider from '../components/Divider.astro';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Visit trust.juris.earth","href":"https://trust.juris.earth/","external":true}}
+    jumps={[{"label":"Anti-Capture Guard","href":"#why-trust-heading"},{"label":"Four Principles","href":"#four-principles-heading"},{"label":"Appointed Sunset","href":"#trust-guard-heading"}]}
+  />
 
   <div class="wrap page-body">
     <section class="section" aria-labelledby="why-trust-heading">

@@ -5,7 +5,7 @@ interface Props { nation: Nation }
 const { nation } = Astro.props;
 const num = String(nation.order).padStart(2, '0');
 ---
-<li>
+<li id={`region-${num}`}>
   <a class="nation-card" href={`/${nation.slug}/`}>
     <span class="nation-order">{num}{nation.fourNationsPart ? ` · ${nation.fourNationsPart}` : ''}</span>
     <h3>{nation.name}</h3>

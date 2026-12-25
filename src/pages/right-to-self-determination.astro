@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 ---
 <BaseLayout
@@ -19,6 +20,11 @@ import Divider from '../components/Divider.astro';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Explore JURIS Regions","href":"/juris-regions/"}}
+    jumps={[{"label":"Birthright Standing","href":"#birthright-standing-heading"},{"label":"Core Tenets","href":"#tenets-heading"},{"label":"International Law","href":"#doctrines-heading"},{"label":"JURIS Distinction","href":"#juris-distinct-heading"}]}
+  />
 
   <div class="wrap page-body">
     <blockquote class="briefing">

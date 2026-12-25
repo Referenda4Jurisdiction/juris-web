@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageActionStrip from '../components/PageActionStrip.astro';
 import Divider from '../components/Divider.astro';
 import { nations } from '../data/nations';
 ---
@@ -19,6 +20,11 @@ import { nations } from '../data/nations';
       </p>
     </div>
   </header>
+
+  <PageActionStrip
+    primary={{"label":"Explore JURIS Regions","href":"/juris-regions/"}}
+    jumps={[{"label":"Purpose","href":"#about-purpose-heading"},{"label":"Not Mob Rule","href":"#not-mob-rule"},{"label":"Stewardship","href":"#about-trust-heading"},{"label":"Regional DAOs","href":"#about-dao-heading"},{"label":"Open Source","href":"#about-opensource-heading"}]}
+  />
 
   <div class="wrap page-body">
     <section class="section" aria-labelledby="about-purpose-heading">
