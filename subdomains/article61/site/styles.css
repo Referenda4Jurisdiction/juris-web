@@ -2083,3 +2083,363 @@ th {
   .m-bar .m-lang-menu > .m-lang .lang-pill { min-width: 48px; }
   .m-brand { min-width: 48px; }
 }
+
+/* SUBDOMAIN-EDITORIAL-TIGHTENING:START
+   Matches juris.earth (336c6c5) mobile-first civic editorial tightening:
+   restrained page-head type scale, zero-JS Editorial Action & Jump Strip,
+   tightened briefing/callout spacing, and executive desktop header proportions.
+   Zero JavaScript, zero inline styles, zero block capitals: strict CSP safe. */
+
+.action-strip {
+  background: #f3efe6;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.55);
+  padding-block: 0.72rem;
+}
+.page-body > .action-strip {
+  border-top: 0;
+  border-inline: 1px solid rgba(176, 141, 87, 0.45);
+  padding-inline: 1rem;
+  margin-bottom: 1.25rem;
+}
+.page-body > .action-strip > .wrap {
+  padding-inline: 0;
+  max-width: none;
+}
+.action-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.15rem;
+}
+.action-strip-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.58rem 1.05rem;
+  background: #0a2240;
+  color: #faf8f4;
+  border: 1px solid #0a2240;
+  border-bottom: 2px solid #b08d57;
+  font-family: var(--sans);
+  font-size: 0.89rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  flex: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.action-strip-primary:hover,
+.action-strip-primary:focus-visible {
+  background: #133159;
+  color: #ffffff;
+  border-bottom-color: #d8c39a;
+}
+.action-strip-primary:focus-visible {
+  outline: 2px solid #0a2240;
+  outline-offset: 2px;
+}
+.action-strip-arrow {
+  color: #d8c39a;
+  font-size: 1rem;
+  line-height: 1;
+  flex: none;
+}
+.action-strip-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.action-strip-label {
+  font-family: var(--serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #7a5f33;
+  letter-spacing: 0.02em;
+  margin-inline-end: 0.1rem;
+  white-space: nowrap;
+}
+.action-strip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.action-strip-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.42rem 0.8rem;
+  background: #faf8f4;
+  color: #0a2240;
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.action-strip-pill:hover,
+.action-strip-pill:focus-visible {
+  background: #ffffff;
+  color: #0a2240;
+  border-color: #0a2240;
+}
+.action-strip-pill:focus-visible {
+  outline: 2px solid #0a2240;
+  outline-offset: 2px;
+}
+
+@media (max-width: 959.98px) {
+  .section-nav {
+    display: none;
+  }
+  .m-bar .m-lang a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .page-head {
+    background: #faf8f4;
+    padding-block: 0.88rem 0.95rem;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.5);
+  }
+  .page-body > .page-head {
+    padding-top: 0.25rem;
+  }
+  .page-head .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.45rem;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: #7a5f33;
+    letter-spacing: 0.04em;
+  }
+  .page-head .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 1.35rem;
+    height: 1px;
+    background: #b08d57;
+  }
+  .page-head h1 {
+    font-size: clamp(1.68rem, 7vw, 1.85rem);
+    line-height: 1.16;
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.006em;
+    color: #0a2240;
+  }
+  .page-head .lead {
+    font-size: 1.02rem;
+    line-height: 1.46;
+    color: #2c3749;
+    margin: 0;
+  }
+  .page-head p:not(.eyebrow):not(.lead):not(.latin-line) {
+    font-size: 0.89rem;
+    line-height: 1.45;
+    color: #364152;
+    margin: 0.42rem 0 0;
+  }
+  .page-head .latin-line {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin: 0.5rem 0 0;
+  }
+  .fraud-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .fraud-hero-emblem {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    justify-self: start;
+  }
+  .arms-breadcrumb {
+    margin: 0 0 0.35rem;
+    font-size: 0.82rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .arms-breadcrumb a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .arms-upward-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0.55rem;
+    gap: 0.35rem;
+  }
+  .arms-upward-bar > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .arms-upward-bar a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  .action-strip {
+    padding-block: 0.68rem 0.75rem;
+  }
+  .page-body > .action-strip {
+    margin-inline: 0;
+    padding-inline: 0.75rem;
+  }
+  .action-strip-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+  .action-strip-primary {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .action-strip-jumps {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+  .action-strip-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.38rem;
+  }
+  .action-strip-list > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .action-strip-pill {
+    width: 100%;
+    text-align: center;
+    padding: 0.42rem 0.5rem;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+  .briefing,
+  .fraud-quote {
+    font-size: 1.08rem;
+    line-height: 1.52;
+    padding: 0.55rem 0 0.55rem 0.9rem;
+    margin-block: 0.75rem 1.15rem;
+  }
+  [dir="rtl"] .briefing,
+  [dir="rtl"] .fraud-quote {
+    padding: 0.55rem 0.9rem 0.55rem 0;
+  }
+  .page-body {
+    padding-block: 1.15rem 2rem;
+  }
+  .meta-list {
+    padding: 0.85rem 1rem;
+    margin-block: 0 1.2rem;
+  }
+  .toc,
+  .edition-note {
+    padding: 0.85rem 1rem;
+    margin-block: 0 1.2rem;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .action-strip-list,
+  .arms-upward-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .header-inner {
+    padding-block: 0.45rem;
+    gap: 0.5rem 1rem;
+  }
+  .header-brand img {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+  .header-wordmark-name {
+    font-size: 1.08rem;
+    letter-spacing: 0.14em;
+  }
+  .header-wordmark-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+  .lang-switch {
+    gap: 0.25rem;
+  }
+  .lang-pill {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.76rem;
+    min-height: 30px;
+  }
+  .primary-nav .nav-list {
+    gap: 0 1.15rem;
+    padding: 0 1rem;
+  }
+  .primary-nav .nav-list a {
+    padding: 0.48rem 0 0.42rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+  }
+  .section-nav ul {
+    gap: 0.2rem 0.8rem;
+    padding-block: 0.35rem;
+  }
+  .page-head {
+    padding-block: 1.45rem 1.35rem;
+  }
+  .page-head .eyebrow {
+    margin-bottom: 0.45rem;
+    font-size: 0.78rem;
+  }
+  .page-head h1 {
+    font-size: clamp(1.95rem, 2.75vw, 2.55rem);
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .page-head .lead {
+    font-size: 1.14rem;
+    line-height: 1.52;
+    max-width: 54rem;
+    margin: 0;
+  }
+  .page-head p:not(.eyebrow):not(.lead):not(.latin-line) {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 54rem;
+    margin: 0.55rem 0 0;
+  }
+  .fraud-hero {
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .fraud-hero-emblem {
+    width: 118px;
+    height: 118px;
+  }
+  .page-body {
+    padding-block: 1.65rem 3rem;
+  }
+}
+/* SUBDOMAIN-EDITORIAL-TIGHTENING:END */

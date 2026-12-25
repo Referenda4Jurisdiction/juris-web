@@ -58,6 +58,174 @@ function balancedBlock(s, start, tag) {
 
 const collapse = (t) => t.replace(/\s+/g, ' ').trim();
 
+
+const EDITORIAL_START = '/* SUBDOMAIN-EDITORIAL-TIGHTENING:START';
+const EDITORIAL_BLOCK = "/* SUBDOMAIN-EDITORIAL-TIGHTENING:START\n   Matches juris.earth (336c6c5) mobile-first civic editorial tightening:\n   restrained page-head type scale, zero-JS Editorial Action & Jump Strip,\n   tightened briefing/callout spacing, and executive desktop header proportions.\n   Zero JavaScript, zero inline styles, zero block capitals: strict CSP safe. */\n\n.action-strip {\n  background: #f3efe6;\n  border-bottom: 1px solid rgba(176, 141, 87, 0.55);\n  padding-block: 0.72rem;\n}\n.page-body > .action-strip {\n  border-top: 0;\n  border-inline: 1px solid rgba(176, 141, 87, 0.45);\n  padding-inline: 1rem;\n  margin-bottom: 1.25rem;\n}\n.page-body > .action-strip > .wrap {\n  padding-inline: 0;\n  max-width: none;\n}\n.action-strip-inner {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.65rem 1.15rem;\n}\n.action-strip-primary {\n  display: inline-flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.6rem;\n  min-height: 48px;\n  padding: 0.58rem 1.05rem;\n  background: #0a2240;\n  color: #faf8f4;\n  border: 1px solid #0a2240;\n  border-bottom: 2px solid #b08d57;\n  font-family: var(--sans);\n  font-size: 0.89rem;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n  text-decoration: none;\n  flex: none;\n  transition: background-color 140ms ease, border-color 140ms ease;\n}\n.action-strip-primary:hover,\n.action-strip-primary:focus-visible {\n  background: #133159;\n  color: #ffffff;\n  border-bottom-color: #d8c39a;\n}\n.action-strip-primary:focus-visible {\n  outline: 2px solid #0a2240;\n  outline-offset: 2px;\n}\n.action-strip-arrow {\n  color: #d8c39a;\n  font-size: 1rem;\n  line-height: 1;\n  flex: none;\n}\n.action-strip-jumps {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.45rem 0.6rem;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n.action-strip-label {\n  font-family: var(--serif);\n  font-size: 0.84rem;\n  font-weight: 600;\n  color: #7a5f33;\n  letter-spacing: 0.02em;\n  margin-inline-end: 0.1rem;\n  white-space: nowrap;\n}\n.action-strip-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.4rem;\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n.action-strip-pill {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 48px;\n  padding: 0.42rem 0.8rem;\n  background: #faf8f4;\n  color: #0a2240;\n  border: 1px solid rgba(176, 141, 87, 0.55);\n  font-family: var(--sans);\n  font-size: 0.84rem;\n  font-weight: 500;\n  line-height: 1.25;\n  text-decoration: none;\n  transition: background-color 140ms ease, border-color 140ms ease;\n}\n.action-strip-pill:hover,\n.action-strip-pill:focus-visible {\n  background: #ffffff;\n  color: #0a2240;\n  border-color: #0a2240;\n}\n.action-strip-pill:focus-visible {\n  outline: 2px solid #0a2240;\n  outline-offset: 2px;\n}\n\n@media (max-width: 959.98px) {\n  .section-nav {\n    display: none;\n  }\n  .m-bar .m-lang a {\n    min-height: 48px;\n    display: inline-flex;\n    align-items: center;\n  }\n  .page-head {\n    background: #faf8f4;\n    padding-block: 0.88rem 0.95rem;\n    border-bottom: 1px solid rgba(176, 141, 87, 0.5);\n  }\n  .page-body > .page-head {\n    padding-top: 0.25rem;\n  }\n  .page-head .eyebrow {\n    display: flex;\n    align-items: center;\n    gap: 0.5rem;\n    margin: 0 0 0.45rem;\n    font-size: 0.76rem;\n    line-height: 1.35;\n    color: #7a5f33;\n    letter-spacing: 0.04em;\n  }\n  .page-head .eyebrow::before {\n    content: \"\";\n    flex: none;\n    width: 1.35rem;\n    height: 1px;\n    background: #b08d57;\n  }\n  .page-head h1 {\n    font-size: clamp(1.68rem, 7vw, 1.85rem);\n    line-height: 1.16;\n    margin: 0 0 0.55rem;\n    letter-spacing: -0.006em;\n    color: #0a2240;\n  }\n  .page-head .lead {\n    font-size: 1.02rem;\n    line-height: 1.46;\n    color: #2c3749;\n    margin: 0;\n  }\n  .page-head p:not(.eyebrow):not(.lead):not(.latin-line) {\n    font-size: 0.89rem;\n    line-height: 1.45;\n    color: #364152;\n    margin: 0.42rem 0 0;\n  }\n  .page-head .latin-line {\n    font-size: 0.9rem;\n    line-height: 1.45;\n    margin: 0.5rem 0 0;\n  }\n  .fraud-hero {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 0.65rem;\n  }\n  .fraud-hero-emblem {\n    width: 56px;\n    height: 56px;\n    margin: 0;\n    justify-self: start;\n  }\n  .arms-breadcrumb {\n    margin: 0 0 0.35rem;\n    font-size: 0.82rem;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.35rem;\n  }\n  .arms-breadcrumb a {\n    min-height: 48px;\n    display: inline-flex;\n    align-items: center;\n  }\n  .arms-upward-bar {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    margin-top: 0.55rem;\n    gap: 0.35rem;\n  }\n  .arms-upward-bar > a:last-child:nth-child(odd) {\n    grid-column: 1 / -1;\n  }\n  .arms-upward-bar a {\n    min-height: 48px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    text-align: center;\n    padding: 0.35rem 0.5rem;\n    font-size: 0.78rem;\n    line-height: 1.25;\n  }\n  .action-strip {\n    padding-block: 0.68rem 0.75rem;\n  }\n  .page-body > .action-strip {\n    margin-inline: 0;\n    padding-inline: 0.75rem;\n  }\n  .action-strip-inner {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 0.55rem;\n  }\n  .action-strip-primary {\n    width: 100%;\n    justify-content: center;\n    text-align: center;\n  }\n  .action-strip-jumps {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 0.35rem;\n  }\n  .action-strip-list {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 0.38rem;\n  }\n  .action-strip-list > li:last-child:nth-child(odd) {\n    grid-column: 1 / -1;\n  }\n  .action-strip-pill {\n    width: 100%;\n    text-align: center;\n    padding: 0.42rem 0.5rem;\n    font-size: 0.82rem;\n    overflow-wrap: anywhere;\n  }\n  .briefing,\n  .fraud-quote {\n    font-size: 1.08rem;\n    line-height: 1.52;\n    padding: 0.55rem 0 0.55rem 0.9rem;\n    margin-block: 0.75rem 1.15rem;\n  }\n  [dir=\"rtl\"] .briefing,\n  [dir=\"rtl\"] .fraud-quote {\n    padding: 0.55rem 0.9rem 0.55rem 0;\n  }\n  .page-body {\n    padding-block: 1.15rem 2rem;\n  }\n  .meta-list {\n    padding: 0.85rem 1rem;\n    margin-block: 0 1.2rem;\n  }\n  .toc,\n  .edition-note {\n    padding: 0.85rem 1rem;\n    margin-block: 0 1.2rem;\n  }\n}\n\n@media (max-width: 359.98px) {\n  .action-strip-list,\n  .arms-upward-bar {\n    grid-template-columns: 1fr;\n  }\n}\n\n@media (min-width: 960px) {\n  .header-inner {\n    padding-block: 0.45rem;\n    gap: 0.5rem 1rem;\n  }\n  .header-brand img {\n    width: 2.3rem;\n    height: 2.3rem;\n  }\n  .header-wordmark-name {\n    font-size: 1.08rem;\n    letter-spacing: 0.14em;\n  }\n  .header-wordmark-sub {\n    font-size: 0.7rem;\n    letter-spacing: 0.08em;\n  }\n  .lang-switch {\n    gap: 0.25rem;\n  }\n  .lang-pill {\n    padding: 0.2rem 0.5rem;\n    font-size: 0.76rem;\n    min-height: 30px;\n  }\n  .primary-nav .nav-list {\n    gap: 0 1.15rem;\n    padding: 0 1rem;\n  }\n  .primary-nav .nav-list a {\n    padding: 0.48rem 0 0.42rem;\n    font-size: 0.76rem;\n    letter-spacing: 0.06em;\n  }\n  .section-nav ul {\n    gap: 0.2rem 0.8rem;\n    padding-block: 0.35rem;\n  }\n  .page-head {\n    padding-block: 1.45rem 1.35rem;\n  }\n  .page-head .eyebrow {\n    margin-bottom: 0.45rem;\n    font-size: 0.78rem;\n  }\n  .page-head h1 {\n    font-size: clamp(1.95rem, 2.75vw, 2.55rem);\n    line-height: 1.15;\n    margin: 0 0 0.6rem;\n  }\n  .page-head .lead {\n    font-size: 1.14rem;\n    line-height: 1.52;\n    max-width: 54rem;\n    margin: 0;\n  }\n  .page-head p:not(.eyebrow):not(.lead):not(.latin-line) {\n    font-size: 0.98rem;\n    line-height: 1.55;\n    max-width: 54rem;\n    margin: 0.55rem 0 0;\n  }\n  .fraud-hero {\n    gap: 1.5rem;\n    align-items: center;\n  }\n  .fraud-hero-emblem {\n    width: 118px;\n    height: 118px;\n  }\n  .page-body {\n    padding-block: 1.65rem 3rem;\n  }\n}\n/* SUBDOMAIN-EDITORIAL-TIGHTENING:END */";
+
+const ACTION_UI = {
+  en: ['On this page', 'Key sections'],
+  gd: ['Air an duilleag seo', 'Prìomh earrannan'],
+  ga: ['Ar an leathanach seo', 'Príomhchodanna'],
+  cy: ['Ar y dudalen hon', 'Prif adrannau'],
+  kw: ['War an folen ma', 'Penn-rannow'],
+  gv: ['Er y duillag shoh', 'Ard-rheynnyn'],
+  br: ['War ar bajenn-mañ', 'Rannoù pennañ'],
+  eu: ['Orrialde honetan', 'Atal nagusiak'],
+  ca: ['En aquesta pàgina', 'Seccions principals'],
+  fr: ['Sur cette page', 'Sections clés'],
+  oc: ['Sus aquesta pagina', 'Seccions clau'],
+  es: ['En esta página', 'Secciones clave'],
+  gl: ['Nesta páxina', 'Seccións clave'],
+  it: ['In questa pagina', 'Sezioni principali'],
+  tr: ['Bu sayfada', 'Ana bölümler'],
+  ar: ['في هذه الصفحة', 'الأقسام الرئيسية'],
+  he: ['בעמוד זה', 'מדורים מרכזיים'],
+  pa: ['ਇਸ ਪੰਨੇ ’ਤੇ', 'ਮੁੱਖ ਭਾਗ'],
+};
+
+function stripTags(t) {
+  return collapse(t.replace(/<span class="num">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, ''));
+}
+
+function shortHeading(t) {
+  let s = stripTags(t);
+  if (s.length <= 42) return s;
+  const colon = s.indexOf(':');
+  if (colon >= 10 && colon <= 40) return s.slice(0, colon).trim();
+  const dash = s.search(/\s(?:—|–|&mdash;|&ndash;|-)\s/);
+  if (dash >= 10 && dash <= 40) return s.slice(0, dash).trim();
+  const words = s.split(' ');
+  let out = '';
+  for (const w of words) {
+    if ((out + ' ' + w).trim().length > 38) break;
+    out = (out + ' ' + w).trim();
+  }
+  return out ? out + '…' : s.slice(0, 38) + '…';
+}
+
+function extractNavItems(html, cls) {
+  const m = html.match(new RegExp('<nav class="' + cls + '"[^>]*>([\\s\\S]*?)<\\/nav>'));
+  if (!m) return [];
+  const items = [];
+  for (const a of m[1].matchAll(/<a\s+([^>]*)>([\s\S]*?)<\/a>/g)) {
+    const attrs = a[1];
+    const hrefM = attrs.match(/href="([^"]*)"/);
+    if (!hrefM) continue;
+    items.push({
+      href: hrefM[1],
+      label: stripTags(a[2]),
+      current: attrs.includes('aria-current="page"'),
+      external: hrefM[1].startsWith('http'),
+    });
+  }
+  return items;
+}
+
+function buildActionStrip(s, filePath = '') {
+  const norm = String(filePath).split(path.sep).join('/');
+  if (norm.endsWith('/404.html') || norm.endsWith('404.html')) return '';
+  if (!s.includes('<header class="page-head"')) return '';
+
+  const lang = langOf(s);
+  const isRtl = /<html[^>]*\bdir="rtl"/.test(s) || lang === 'ar' || lang === 'he';
+  const [onPageLabel, sectionsLabel] = ACTION_UI[lang] || ACTION_UI.en;
+  const arrow = isRtl ? '&larr;' : '&rarr;';
+
+  const primaryItems = extractNavItems(s, 'primary-nav');
+  const sectionItems = extractNavItems(s, 'section-nav');
+  const allNav = sectionItems.length ? sectionItems : primaryItems;
+
+  const hasId = (href) => {
+    if (!href.startsWith('#')) return true;
+    const id = href.slice(1);
+    return s.includes('id="' + id + '"');
+  };
+
+  // 1. Verified #hash links from nav
+  const navHashes = allNav.filter((x) => x.href.startsWith('#') && !x.current && hasId(x.href));
+
+  // 2. Verified <h2 id="..."> inside <main>
+  const mainIdx = s.indexOf('<main');
+  const mainHtml = mainIdx !== -1 ? s.slice(mainIdx) : '';
+  const mainH2s = [];
+  for (const m of mainHtml.matchAll(/<h2[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)) {
+    const id = m[1];
+    const lbl = shortHeading(m[2]);
+    if (lbl && !mainH2s.some((x) => x.href === '#' + id)) {
+      mainH2s.push({ href: '#' + id, label: lbl, external: false });
+    }
+  }
+
+  let primary = null;
+  let jumps = [];
+  let labelText = onPageLabel;
+
+  if (navHashes.length >= 2) {
+    primary = navHashes[0];
+    jumps = navHashes.slice(1, 5);
+    labelText = onPageLabel;
+  } else if (sectionItems.length >= 2) {
+    // Multi-page hub (article61, fraud)
+    const siblings = sectionItems.filter((x) => !x.current);
+    const remedy = siblings.find((x) => x.href.includes('remedy')) || siblings[0];
+    primary = remedy;
+    jumps = siblings.filter((x) => x.href !== primary.href).slice(0, 4);
+    labelText = sectionsLabel;
+  } else if (mainH2s.length >= 2) {
+    // Regional pillar pages with h2 IDs (right-to-bear-arms, private-trust-law)
+    const nonCurrentNav = primaryItems.filter((x) => !x.current);
+    const sister = nonCurrentNav.find((x) => x.href.includes('private-trust-law') || x.href.includes('right-to-bear-arms'))
+      || nonCurrentNav.find((x) => !x.external)
+      || mainH2s[0];
+    primary = sister;
+    jumps = mainH2s.filter((x) => x.href !== primary.href).slice(0, 4);
+    labelText = onPageLabel;
+  } else {
+    // Translated cannabis summaries or texas/es pillar pages without h2 IDs
+    const nonCurrentNav = primaryItems.filter((x) => !x.current);
+    const localFirst = nonCurrentNav.find((x) => !x.external) || nonCurrentNav[0];
+    if (!localFirst) return '';
+    primary = localFirst;
+    jumps = nonCurrentNav.filter((x) => x.href !== primary.href).slice(0, 4);
+    labelText = sectionsLabel;
+  }
+
+  if (!primary) return '';
+
+  const extRel = primary.external ? ' rel="noopener noreferrer"' : '';
+  const pillsHtml = jumps.map((j) => {
+    const jRel = j.external ? ' rel="noopener noreferrer"' : '';
+    return '          <li><a class="action-strip-pill" href="' + j.href + '"' + jRel + '>' + j.label + '</a></li>';
+  }).join('\n');
+
+  return (
+    '\n  <div class="action-strip" data-editorial-strip="1">\n' +
+    '    <div class="wrap action-strip-inner">\n' +
+    '      <a class="action-strip-primary" href="' + primary.href + '"' + extRel + '><span>' + primary.label + '</span><span class="action-strip-arrow" aria-hidden="true">' + arrow + '</span></a>\n' +
+    (jumps.length ? (
+      '      <nav class="action-strip-jumps" aria-label="' + labelText + '">\n' +
+      '        <span class="action-strip-label">' + labelText + '</span>\n' +
+      '        <ul class="action-strip-list">\n' +
+      pillsHtml + '\n' +
+      '        </ul>\n' +
+      '      </nav>\n'
+    ) : '') +
+    '    </div>\n' +
+    '  </div>'
+  );
+}
+
+export function stripEditorial(s) {
+  let idx = s.indexOf('<div class="action-strip" data-editorial-strip="1">');
+  while (idx !== -1) {
+    const end = balancedBlock(s, idx, 'div');
+    const lineStart = s.lastIndexOf('\n', idx);
+    s = s.slice(0, lineStart === -1 ? idx : lineStart) + s.slice(end);
+    idx = s.indexOf('<div class="action-strip" data-editorial-strip="1">');
+  }
+  return s;
+}
+
 function processHtml(s) {
   const lang = langOf(s);
   const [menu, close, allregions] = UI[lang] || UI.en;
@@ -219,7 +387,7 @@ function isNestedPage(filePath) {
 }
 
 export function polishHtml(s, filePath = '') {
-  s = stripPolish(s);
+  s = stripEditorial(stripPolish(s));
   if (isNestedPage(filePath)) {
     // Nested pillar pages must reference shared assets root-relatively.
     s = s.replace(/src="\.\/assets\//g, 'src="/assets/');
@@ -243,12 +411,26 @@ export function polishHtml(s, filePath = '') {
       }
     }
   }
+  const strip = buildActionStrip(out, filePath);
+  if (strip) {
+    const phStart = out.indexOf('<header class="page-head"');
+    if (phStart !== -1) {
+      const phEnd = balancedBlock(out, phStart, 'header');
+      out = out.slice(0, phEnd) + strip + out.slice(phEnd);
+    }
+  }
   return out;
 }
 
 export function polishCss(css) {
   if (!css.includes(POLISH_START)) {
     css = css.replace(/\n+$/, '') + '\n\n' + POLISH_BLOCK;
+  }
+  const edIdx = css.indexOf(EDITORIAL_START);
+  if (edIdx !== -1) {
+    css = css.slice(0, edIdx).replace(/\n+$/, '') + '\n\n' + EDITORIAL_BLOCK + '\n';
+  } else {
+    css = css.replace(/\n+$/, '') + '\n\n' + EDITORIAL_BLOCK + '\n';
   }
   return css.split('text-transform: uppercase').join('text-transform: none');
 }
@@ -287,7 +469,7 @@ function decide(filePath, incoming) {
   if (!FORCE && fs.existsSync(abs)) {
     const existing = fs.readFileSync(abs, 'utf8');
     if (polished !== existing) {
-      const alreadyPolished = norm.endsWith('.css') ? existing.includes(POLISH_START) : existing.includes('class="m-nav-state"');
+      const alreadyPolished = norm.endsWith('.css') ? (existing.includes(POLISH_START) && existing.includes(EDITORIAL_START)) : (existing.includes('class="m-nav-state"') && (norm.endsWith('/404.html') || existing.includes('data-editorial-strip="1"')));
       // A live file that already carries the polish is kept byte-for-byte; an unpolished
       // existing file is kept but polished so the layout is never lost.
       const kept = alreadyPolished ? existing : (norm.endsWith('.css') ? polishCss(existing) : polishHtml(existing, norm));
