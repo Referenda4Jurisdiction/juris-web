@@ -4,6 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { STARTER_ARCHIVES, ARCHIVE_COVENANT_COPY, NATIVE_ARCHIVE } from './historic-records-data.mjs';
+import { installPolishGuard } from './subdomain-mobile-polish.mjs';
+
+installPolishGuard();
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
@@ -310,6 +313,11 @@ const summary = [];
 
 for (const dir of nationDirs) {
   const siteDir = path.join(REPO, 'nations', dir, 'site');
+  if (!FULL_ARCHIVE_FILES[dir] && !STARTER_ARCHIVES[dir]) {
+    // No Historic Records source data for this region (for example 18-texas): leave it unchanged.
+    summary.push({ dir, skipped: 'no Historic Records source data' });
+    continue;
+  }
   const isFull = Boolean(FULL_ARCHIVE_FILES[dir]);
   const archive = isFull
     ? parseFullArchive(FULL_ARCHIVE_FILES[dir])
@@ -337,4 +345,4 @@ for (const dir of nationDirs) {
 }
 console.table(summary);
 console.log('Total regions updated:', summary.length);
-console.log('Total records woven:', summary.reduce((a, b) => a + b.total, 0));
+console.log('Total records woven:', summary.reduce((a, b) => a + (b.total || 0), 0));

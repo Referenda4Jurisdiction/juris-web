@@ -3,6 +3,9 @@
 // Run: node scripts/generate-nation-packages.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { installPolishGuard } from './subdomain-mobile-polish.mjs';
+
+installPolishGuard();
 
 const root = new URL('..', import.meta.url).pathname;
 const { nations } = await import('../src/data/nations.ts');
@@ -21,11 +24,21 @@ const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8') + 
 .standalone-note { font-size: 0.85rem; }
 `;
 
+// Legacy bootstrap (December 2026 starter handover packages). The regional sites under
+// nations/ have since been fully built out, so re-running this bootstrap over existing
+// packages would replace the live pages, stylesheets, headers and READMEs with the old
+// starter templates. Existing nation packages are therefore left untouched; set
+// JURIS_GENERATOR_OVERWRITE=1 only to deliberately regenerate the starter packages.
 const index = [];
+const keptPackages = [];
 for (const n of nations) {
   const num = String(n.order).padStart(2, '0');
   const dirName = num + '-' + n.slug;
   const dir = path.join(root, 'nations', dirName);
+  if (process.env.JURIS_GENERATOR_OVERWRITE !== '1' && fs.existsSync(path.join(dir, 'site/index.html'))) {
+    keptPackages.push(dirName);
+    continue;
+  }
   fs.mkdirSync(path.join(dir, 'site/assets'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'content'), { recursive: true });
 
@@ -99,8 +112,13 @@ for (const n of nations) {
   index.push({ dir: dirName, name: n.name, domain: n.domain, optionalDomain });
 }
 
-fs.writeFileSync(path.join(root, 'nations/README.md'),
+if (!keptPackages.length || !fs.existsSync(path.join(root, 'nations/README.md'))) fs.writeFileSync(path.join(root, 'nations/README.md'),
   '# Nation handover packages\n\nAs the **default interim solution**, all fifteen natural-region chapters are reached via free subdomains on `juris.earth` (`<nation>.juris.earth`, redirecting cleanly via `302` to `https://juris.earth/<slug>/`). Each folder below is also a self-contained chapter package that can be handed over to the local teams, chiefs, or people running their own jurisdiction — and any chapter is completely free to register and connect its own independent domain whenever it wishes.\n\n| Folder | Chapter | Default interim address | Optional independent domain |\n|---|---|---|---|\n' +
   index.map((i) => '| `' + i.dir + '/` | ' + i.name + ' | `' + i.domain + '` | ' + (i.optionalDomain ? '`' + i.optionalDomain + '` (optional)' : 'Any chosen by chapter') + ' |').join('\n') +
   '\n\nRegenerate after editing `src/data/nations.ts`: `node scripts/generate-nation-packages.mjs`.\n');
-console.log('generated', index.length, 'nation packages');
+if (keptPackages.length) {
+  console.log('Kept', keptPackages.length, 'existing nation package(s) unchanged:', keptPackages.join(', '));
+}
+if (index.length || !keptPackages.length) {
+  console.log('generated', index.length, 'nation packages');
+}

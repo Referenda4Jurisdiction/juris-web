@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { regionsPart1 } from './region-data-part1.mjs';
 import { regionsPart2 } from './region-data-part2.mjs';
+import { installPolishGuard } from './subdomain-mobile-polish.mjs';
+
+installPolishGuard();
 
 const OG_LOCALE_MAP = {
   en: 'en_GB', gd: 'gd_GB', ga: 'ga_IE', cy: 'cy_GB', kw: 'kw_GB', gv: 'gv_IM',
@@ -258,10 +261,10 @@ function renderEnglishPage(r) {
     '      <section class="section" id="case-3">',
     '        <p class="eyebrow">Lawful Adjudication</p>',
     '        <h2>3. Why Natural Law Trial by Jury Transcends Statutory Bottlenecks</h2>',
-    '        <p>Across history, centralist parliaments and executive courts have repeatedly used unilateral statutes to veto, delay, or criminalise peaceful petitions for self-determination. Statutory referenda remain vulnerable whenever the very state whose jurisdiction is in question claims exclusive authority to permit, frame, or invalidate the result. In JURIS, the referendum sets the scope of the jurisdiction, and twelve equals drawn impartially from the jurisdiction's pool of peers hear and determine the claim.</p>',
+    '        <p>Across history, centralist parliaments and executive courts have repeatedly used unilateral statutes to veto, delay, or criminalise peaceful petitions for self-determination. Statutory referenda remain vulnerable whenever the very state whose jurisdiction is in question claims exclusive authority to permit, frame, or invalidate the result. In JURIS, the referendum sets the scope of the jurisdiction, and twelve equals drawn impartially from the jurisdiction\'s pool of peers hear and determine the claim.</p>',
     '        <p>JURIS resolves this structural impasse by restoring <strong>Common Law Constitutional Trial by Jury</strong>, documented in the timeless principles of Natural Law, as set out in Lysander Spooner&rsquo;s <em>An Essay on the Trial by Jury</em> (1852) and Kenn d&rsquo;Oudney&rsquo;s <em>Democracy Defined</em>:</p>',
     '        <ol class="numbered-pillars">',
-    '          <li><strong>Impartial Selection from the Pool of Peers:</strong> Twelve equals drawn impartially from the jurisdiction's pool of peers, free from state, corporate, or partisan selection.</li>',
+    '          <li><strong>Impartial Selection from the Pool of Peers:</strong> Twelve equals drawn impartially from the jurisdiction\'s pool of peers, free from state, corporate, or partisan selection.</li>',
     '          <li><strong>Judging Both Fact and Law:</strong> The jury determines not only the historical and present facts, but also the lawfulness and justice of any statute or decree claimed against the people.</li>',
     '          <li><strong>Unanimous Conscience:</strong> No verdict stands unless all twelve equals agree freely in conscience — preventing factional majoritarianism and protecting every minority.</li>',
     '          <li><strong>Independence from State Interference:</strong> Courts of Conscience operate openly, transparently, and independently of any executive or statutory hierarchy, challenging institutional fraud inflicted on tribes, clans, and natural regions.</li>',
@@ -278,7 +281,7 @@ function renderEnglishPage(r) {
     '            <tbody>',
     '              <tr><td><strong>Source of Authority</strong></td><td>Natural Law, Common Law, ancestral charters (' + r.charter + '), and the inherent conscience of living men and women.</td><td>Treaties, constitutions, and international covenants recognised by states.</td></tr>',
     '              <tr><td><strong>Key Instruments</strong></td><td>Unbroken native customary law; Lysander Spooner (1852); <em>Democracy Defined</em>; open evidentiary records.</td><td><ul class="sub-list">\n' + legItems + '\n                  </ul></td></tr>',
-    '              <tr><td><strong>Deciding Body</strong></td><td>Independent JURIS Court of Conscience — twelve equals drawn impartially from the jurisdiction's pool of peers, unanimous.</td><td>International monitoring, UN human-rights bodies, regional courts, and diplomatic record.</td></tr>',
+    '              <tr><td><strong>Deciding Body</strong></td><td>Independent JURIS Court of Conscience — twelve equals drawn impartially from the jurisdiction\'s pool of peers, unanimous.</td><td>International monitoring, UN human-rights bodies, regional courts, and diplomatic record.</td></tr>',
     '              <tr><td><strong>Remedy</strong></td><td>Lawful declaratory verdict restoring jurisdiction of Natural Law and exposing institutional fraud.</td><td>Formal notice placed on the public international record under ICCPR/ICESCR Common Article 1 and UNDRIP.</td></tr>',
     '            </tbody>',
     '          </table>',
@@ -310,7 +313,7 @@ function renderEnglishPage(r) {
     '        <p class="eyebrow">Formal Notice</p>',
     '        <h2>Court of Conscience Jurisdictional Claim &amp; Notice of Adjudication</h2>',
     '        <div class="panel">',
-    '          <h3>Before an Independent JURIS Court of Conscience (Twelve Equals Drawn Impartially from the Jurisdiction's Pool of Peers)</h3>',
+    '          <h3>Before an Independent JURIS Court of Conscience (Twelve Equals Drawn Impartially from the Jurisdiction\'s Pool of Peers)</h3>',
     '          <p><strong>Claimant:</strong> The living Indigenous people of ' + r.h1 + ', standing in their own unbroken natural right and ancestral charter (' + r.charter + ').</p>',
     '          <p><strong>Nature of Proceeding:</strong> Referendum for Jurisdiction of Natural Law for Indigenous People, adjudicated simultaneously in the Lawful Realm (Natural Law, Common Law, Constitution) and the Legislative Realm (UN Charter Arts. 1(2) &amp; 55, ICCPR/ICESCR Common Art. 1, UNDRIP) by Authentic Trial by Jury.</p>',
     '          <p><strong>Relief Sought:</strong> (1) Open evidentiary examination of the historical charters, unconsented statutory impositions, and documented grievances set out in this Regional Case; (2) unanimous jury determination of whether the six Core Tenets of Self-Determination are satisfied; and (3) public recording of the jury&rsquo;s lawful verdict in the open JURIS archive without coercion or partisan control.</p>',

@@ -4,6 +4,9 @@ import { REGIONS_PART_1 } from './remaining-regions-data-part1.mjs';
 import { REGIONS_PART_2 } from './remaining-regions-data-part2.mjs';
 import { REGIONS_PART_3 } from './remaining-regions-data-part3.mjs';
 import { REGIONS_PART_4 } from './remaining-regions-data-part4.mjs';
+import { installPolishGuard } from './subdomain-mobile-polish.mjs';
+
+installPolishGuard();
 
 const REPO = path.resolve(import.meta.dirname, '..');
 

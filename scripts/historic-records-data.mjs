@@ -12,7 +12,7 @@ export const STARTER_ARCHIVES = {
     why: [
       { author: 'Mark Stoyle', title: 'West Britons: Cornish Identities and the Early Modern British State', year: '2002', note: 'Documents the 1497 Cornish Rebellion, the 1549 Prayer Book Rebellion, and Tudor suppression of Cornish autonomy (University of Exeter Press).' },
       { author: 'Ian Arthurson', title: 'The Cornish Rising of 1497', year: '1997', note: 'Examines the march of Michael An Gof and Thomas Flamank against Westminster war taxation.' },
-      { author: 'Lysander Spooner', title: 'An Essay on the Trial by Jury', year: '1852', note: 'Foundational Common Law treatise proving that an impartial jury of twelve equals drawn impartially from the jurisdiction's pool of peers judges both fact and law.' },
+      { author: 'Lysander Spooner', title: 'An Essay on the Trial by Jury', year: '1852', note: 'Foundational Common Law treatise proving that an impartial jury of twelve equals drawn impartially from the jurisdiction\'s pool of peers judges both fact and law.' },
     ],
     how: [
       { title: 'Kresen Kernow — Cornwall Archives & Library Collections', org: 'Kresen Kernow (Redruth)', url: 'https://kresenkernow.org/our-collections/', note: 'Home to 1.5 million documents covering 850 years of Cornish history, charters, and parish records.' },

@@ -14,6 +14,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { installPolishGuard } from './subdomain-mobile-polish.mjs';
+
+installPolishGuard();
 
 const execFileAsync = promisify(execFile);
 const REPO = path.resolve(new URL('..', import.meta.url).pathname);
