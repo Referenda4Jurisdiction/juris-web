@@ -1,0 +1,497 @@
+/*
+  JURIS — mobile-first app-style navigation and mobile skin (below 960px).
+  Zero-JS and CSP-safe: the drawer is driven by a visually hidden checkbox,
+  the regions list by <details>, and the auto-hiding top bar by CSS
+  scroll-state container queries with a scroll-driven threshold.
+  JURIS civic editorial palette only: Deep Navy #0A2240, Ivory #FAF8F4, Muted Gold #B08D57.
+*/
+
+/* Desktop and no-support default: mobile controls are not rendered. */
+.m-nav-state,
+.m-bar,
+.m-backdrop,
+.m-drawer { display: none; }
+
+@media (max-width: 959.98px) {
+  :root {
+    --m-ivory: #faf8f4;
+    --m-bar-h: 56px;
+    --m-hairline: rgba(176, 141, 87, 0.22);
+  }
+
+  /* ---------- Slim single-row top bar ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(10, 34, 64, 0.96);
+    border-bottom: 0;
+    transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+  .site-header .masthead-bar,
+  .site-header .masthead,
+  .site-header .primary-nav { display: none; }
+
+  .m-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: var(--m-bar-h);
+    padding: 0 0.5rem 0 0.85rem;
+    background: rgba(10, 34, 64, 0.96);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid #b08d57;
+    color: var(--m-ivory);
+  }
+
+  .m-brand {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    min-height: 48px;
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 0 1 auto;
+    color: var(--m-ivory);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .m-brand:hover { color: #ffffff; }
+  .m-brand-emblem {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(176, 141, 87, 0.55);
+  }
+  .m-brand-text { display: flex; flex-direction: column; line-height: 1; min-width: 0; }
+  .m-brand-name {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    color: #ffffff;
+  }
+  .m-brand-sub {
+    margin-top: 0.22rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: #d8c39a;
+  }
+
+  .m-bar-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: none;
+    margin-left: auto;
+  }
+
+  /* Compact language pill (regional pages only) */
+  .m-bar .m-lang {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.1rem;
+    border: 1px solid rgba(176, 141, 87, 0.6);
+    border-radius: 999px;
+    background: rgba(250, 248, 244, 0.05);
+    max-width: 100%;
+  }
+  .m-bar .m-lang .lang-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0.22rem 0.5rem;
+    font-size: 0.74rem;
+    line-height: 1.3;
+    border-radius: 999px;
+    color: var(--m-ivory);
+  }
+  .m-bar .m-lang .lang-pill-active {
+    background: #d8c39a;
+    color: #0a2240;
+  }
+
+  /* Menu toggle: two ivory hairlines that morph into a muted-gold × */
+  .m-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    cursor: pointer;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 6px;
+    background: rgba(250, 248, 244, 0.03);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-toggle-icon {
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 14px;
+  }
+  .m-toggle-icon span {
+    position: absolute;
+    left: 0;
+    width: 20px;
+    height: 1.5px;
+    background: var(--m-ivory);
+    transition: transform 220ms ease, top 220ms ease, background 220ms ease;
+  }
+  .m-toggle-icon span:first-child { top: 2px; }
+  .m-toggle-icon span:last-child { top: 10px; }
+  .m-toggle-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Visually hidden state checkbox, kept keyboard-focusable */
+  .m-nav-state {
+    display: block;
+    position: fixed;
+    top: 4px;
+    right: 8px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    opacity: 0;
+    z-index: 120;
+    pointer-events: none;
+  }
+  .m-nav-state:focus-visible + .site-header .m-toggle {
+    outline: 2px solid #d8c39a;
+    outline-offset: 2px;
+  }
+
+  /* ---------- Slide-over drawer ---------- */
+  .m-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5, 16, 32, 0.55);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 240ms ease, visibility 0s linear 240ms;
+    cursor: pointer;
+  }
+  .m-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 110;
+    width: min(86vw, 350px);
+    background: #0a2240;
+    color: var(--m-ivory);
+    border-left: 1px solid #b08d57;
+    box-shadow: -18px 0 40px rgba(5, 16, 32, 0.45);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 280ms;
+  }
+
+  .m-nav-state:checked ~ .m-backdrop {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 240ms ease, visibility 0s;
+  }
+  .m-nav-state:checked ~ .m-drawer {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+  }
+  .m-nav-state:checked ~ .site-header .m-toggle-icon span { background: #b08d57; }
+  .m-nav-state:checked ~ .site-header .m-toggle-icon span:first-child { top: 6px; transform: rotate(45deg); }
+  .m-nav-state:checked ~ .site-header .m-toggle-icon span:last-child { top: 6px; transform: rotate(-45deg); }
+  .m-nav-state:checked ~ .site-header .m-toggle { border-color: #b08d57; }
+
+  .m-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: var(--m-bar-h);
+    padding: 0 0.5rem 0 1.15rem;
+    border-bottom: 1px solid #b08d57;
+    flex: none;
+  }
+  .m-drawer-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+  }
+  .m-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 0.4rem;
+    cursor: pointer;
+    color: #b08d57;
+    font-size: 1.7rem;
+    line-height: 1;
+    border-radius: 6px;
+  }
+  .m-drawer-close-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .m-drawer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem 0;
+  }
+  .m-drawer-list > li { border-bottom: 1px solid var(--m-hairline); }
+  .m-drawer-link,
+  .m-regions-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0.6rem 1.15rem 0.6rem calc(1.15rem - 3px);
+    border-left: 3px solid transparent;
+    color: var(--m-ivory);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+  .m-drawer-link:hover,
+  .m-regions-summary:hover { color: #ffffff; background: rgba(176, 141, 87, 0.1); }
+  .m-drawer-link[aria-current="page"],
+  .m-regions-summary[aria-current="page"] {
+    border-left-color: #b08d57;
+    background: rgba(176, 141, 87, 0.12);
+    color: #ffffff;
+  }
+  .m-regions-summary.is-active { color: #ffffff; }
+  .m-regions-summary.is-active:not([aria-current="page"]) { border-left-color: rgba(176, 141, 87, 0.55); }
+
+  .m-regions-summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .m-regions-summary::-webkit-details-marker { display: none; }
+  .m-regions-chevron {
+    width: 9px;
+    height: 9px;
+    margin-right: 0.25rem;
+    border-right: 1.5px solid #b08d57;
+    border-bottom: 1.5px solid #b08d57;
+    transform: rotate(45deg) translate(-2px, -2px);
+    transition: transform 200ms ease;
+    flex: none;
+  }
+  .m-regions[open] > .m-regions-summary .m-regions-chevron {
+    transform: rotate(-135deg) translate(-2px, -2px);
+  }
+
+  .m-regions-panel { padding: 0.1rem 0.9rem 0.9rem; }
+  .m-regions-all {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.4rem 0.7rem;
+    margin-bottom: 0.45rem;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    color: #d8c39a;
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .m-regions-all[aria-current="page"] { border-color: #b08d57; color: #ffffff; background: rgba(176, 141, 87, 0.14); }
+  .m-regions-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--m-hairline);
+    border: 1px solid var(--m-hairline);
+  }
+  .m-regions-grid li { background: #0a2240; min-width: 0; }
+  .m-regions-grid a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 48px;
+    padding: 0.35rem 0.5rem 0.35rem calc(0.5rem - 3px);
+    border-left: 3px solid transparent;
+    color: var(--m-ivory);
+    text-decoration: none;
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+  .m-regions-grid a:hover { background: rgba(176, 141, 87, 0.12); color: #ffffff; }
+  .m-regions-grid a.is-current {
+    border-left-color: #b08d57;
+    background: rgba(176, 141, 87, 0.16);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .m-regions-num {
+    font-family: var(--serif);
+    font-size: 0.74rem;
+    color: #d8c39a;
+    flex: none;
+  }
+  .m-regions-name { min-width: 0; overflow-wrap: anywhere; }
+
+  .m-drawer-foot {
+    margin: auto 0 0;
+    padding: 0.9rem 1.15rem 1.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: rgba(216, 195, 154, 0.8);
+  }
+
+  .m-drawer :focus-visible,
+  .m-bar :focus-visible {
+    outline: 2px solid #d8c39a;
+    outline-offset: -2px;
+  }
+
+  /* ---------- Mobile app-style skin ---------- */
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--m-ivory); }
+  main, .site-footer { overflow-wrap: break-word; }
+  .wrap { width: min(var(--max), calc(100% - 2 * 1.15rem)); }
+
+  h1 { font-size: clamp(1.9rem, 8.2vw, 2.4rem); line-height: 1.18; }
+  h2 { font-size: clamp(1.45rem, 6vw, 1.8rem); line-height: 1.25; }
+  h3 { font-size: 1.25rem; }
+
+  .hero-inner { padding-block: 2.4rem 2.2rem; }
+  .page-head { padding-block: 2rem 1.7rem; }
+  .page-body { padding-block: 1.8rem 2.4rem; }
+  .section { padding-block: 2.4rem; }
+
+  .panel, .hub-card, .nation-card, .feed-card, .cta-panel, .note {
+    border-radius: 4px;
+  }
+
+  .cta-row { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    min-height: 48px;
+    padding: 0.85rem 1.1rem;
+  }
+  .form-actions .btn, .civic-form .btn { width: 100%; }
+
+  .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  img, svg, video, iframe { max-width: 100%; }
+}
+
+/* Very narrow phones: keep brand, language pill and toggle on one 56px row */
+@media (max-width: 359.98px) {
+  .m-bar { padding-left: 0.6rem; padding-right: 0.4rem; gap: 0.35rem; }
+  .m-brand { gap: 0.4rem; }
+  .m-brand-emblem { width: 34px; height: 34px; }
+  .m-brand-name { font-size: 1.05rem; letter-spacing: 0.16em; }
+  .m-brand-sub { display: none; }
+  .m-bar .m-lang .lang-pill { padding: 0.2rem 0.38rem; font-size: 0.7rem; }
+  .m-bar-tools { gap: 0.3rem; }
+}
+
+/* ---------- Auto-hide on scroll down, glide back on scroll up ----------
+   Uses CSS scroll-state container queries (last scroll direction) — no JavaScript,
+   so it complies with script-src 'none'. Browsers without support keep the slim
+   56px bar sticky, which is a safe fallback. */
+@supports (container-type: scroll-state) {
+  @media (max-width: 959.98px) {
+    html { container-type: scroll-state; }
+
+    /* Stay visible within the first 64px of the page */
+    @keyframes m-bar-hold { from { transform: none; } to { transform: none; } }
+    .site-header {
+      animation: m-bar-hold linear backwards;
+      animation-timeline: scroll(root);
+      animation-range: 0px 64px;
+    }
+
+    @container scroll-state(scrolled: bottom) {
+      .site-header { transform: translateY(-100%); }
+    }
+
+    /* Always visible while the drawer is open */
+    .m-nav-state:checked ~ .site-header {
+      position: fixed;
+      left: 0;
+      right: 0;
+      transform: none;
+      animation: none;
+    }
+  }
+}
+
+/* Lock page scroll while the drawer is open */
+@media (max-width: 959.98px) {
+  html:has(.m-nav-state:checked),
+  html:has(.m-nav-state:checked) body { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .m-drawer,
+  .m-backdrop,
+  .m-toggle-icon span,
+  .m-regions-chevron { transition: none !important; }
+}
+
+/* Multilingual regional pages: keep the brand clear of the language switcher
+   on narrow phones (the switcher never shrinks; the brand must not spill). */
+@media (max-width: 479.98px) {
+  .m-bar:has(.m-lang) .m-brand-sub { display: none; }
+  .m-bar:has(.m-lang) .m-brand,
+  .m-bar:has(.m-lang) .m-brand-text { flex-shrink: 0; }
+  .m-bar:has(.m-lang) .m-brand-name { letter-spacing: 0.1em; }
+}
+@media (max-width: 359.98px) {
+  .m-bar:has(.m-lang) .m-brand { gap: 0.35rem; }
+  .m-bar:has(.m-lang) .m-brand-emblem { width: 30px; height: 30px; }
+  .m-bar:has(.m-lang) .m-brand-name { font-size: 1rem; letter-spacing: 0.06em; }
+  .m-bar:has(.m-lang) .m-lang .lang-pill { padding-left: 0.3rem; padding-right: 0.3rem; }
+}
+@media (min-width: 360px) and (max-width: 389.98px) {
+  .m-bar:has(.m-lang) { padding-left: 0.6rem; padding-right: 0.4rem; gap: 0.35rem; }
+  .m-bar:has(.m-lang) .m-bar-tools { gap: 0.3rem; }
+  .m-bar:has(.m-lang) .m-lang .lang-pill { padding-left: 0.4rem; padding-right: 0.4rem; }
+}
+/* Soft rounded-rectangle pills read better than near-circles at a 48px tap size. */
+@media (max-width: 959.98px) {
+  .m-bar .m-lang,
+  .m-bar .m-lang .lang-pill { border-radius: 10px; }
+}

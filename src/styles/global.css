@@ -111,8 +111,8 @@ a:hover { color: #7a5f33; }
 .masthead-bar-label {
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: rgba(216, 195, 154, 0.85);
 }
 .masthead-regions {
@@ -126,8 +126,8 @@ a:hover { color: #7a5f33; }
   gap: 0.45rem;
   font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold-soft);
   padding: 0.34rem 0.78rem;
   border: 1px solid rgba(176, 141, 87, 0.58);
@@ -343,8 +343,8 @@ a:hover { color: #7a5f33; }
 }
 .wordmark-full {
   font-size: var(--t--1);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold-soft);
 }
 
@@ -368,8 +368,8 @@ a:hover { color: #7a5f33; }
   text-decoration: none;
   font-size: var(--t--1);
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   border-bottom: 2px solid transparent;
 }
 .nav-list a:hover,
@@ -400,8 +400,8 @@ a:hover { color: #7a5f33; }
 .seal-medallion figcaption {
   margin: 0;
   font-size: var(--t--1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -423,8 +423,8 @@ h3 { font-size: var(--t-2); margin: 0 0 var(--s-2); }
   color: var(--gold);
   font-size: var(--t--1);
   font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 .lead {
@@ -490,8 +490,8 @@ code {
   padding: var(--s-3) var(--s-5);
   font-size: var(--t--1);
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   text-decoration: none;
   border: 1px solid var(--gold);
 }
@@ -551,8 +551,8 @@ code {
   margin-top: auto;
   padding-top: var(--s-2);
   font-size: var(--t--1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold-soft);
   font-weight: 700;
 }
@@ -635,8 +635,8 @@ code {
 }
 .nation-order {
   font-size: var(--t--1);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold);
   font-weight: 700;
 }
@@ -693,8 +693,8 @@ code {
 }
 .meta-list dt {
   font-size: var(--t--1);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold);
   font-weight: 700;
 }
@@ -752,8 +752,8 @@ th, td {
 }
 th {
   font-size: var(--t--1);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--navy);
   border-bottom: 2px solid var(--gold);
 }
@@ -782,8 +782,8 @@ th {
 }
 .footer-heading {
   font-size: var(--t--1);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold-soft);
   font-weight: 700;
   margin: 0 0 var(--s-2);
@@ -893,8 +893,8 @@ button.btn {
 .form-field label {
   font-size: var(--t--1);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--navy);
 }
 
@@ -1001,8 +1001,8 @@ button.btn {
   margin: 0 0 var(--s-1);
   font-size: var(--t--1);
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold);
 }
 
@@ -1076,8 +1076,8 @@ button.btn {
 .glossary-cat {
   font-size: var(--t--1);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold);
 }
 
@@ -1145,8 +1145,8 @@ button.btn {
 .three-laws-eyebrow {
   margin: 0 0 var(--s-1);
   font-size: var(--t--1);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold-soft);
   font-weight: 700;
 }
@@ -1210,8 +1210,8 @@ button.btn {
 }
 .footer-laws-label {
   font-size: var(--t--1);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--gold-soft);
   font-weight: 700;
   margin: 0;
@@ -1284,8 +1284,8 @@ button.btn {
 }
 .feed-sources-label {
   font-size: var(--t--1);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   font-weight: 700;
   color: var(--navy);
 }
@@ -1337,8 +1337,8 @@ button.btn {
 }
 .feed-author {
   font-size: var(--t--1);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   font-weight: 700;
   color: var(--gold);
 }
@@ -1411,8 +1411,8 @@ button.btn {
   font-family: var(--sans);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   text-align: center;
 }
 .peoples-banner-label a { color: var(--gold-soft); text-decoration: none; }

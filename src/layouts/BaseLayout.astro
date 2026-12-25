@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/mobile-nav.css';
 import Emblem from '../components/Emblem.astro';
 import { t } from '../i18n';
 import { nations } from '../data/nations';
@@ -53,6 +54,13 @@ const nav = [
 ];
 const current = Astro.url.pathname.endsWith('/') || Astro.url.pathname === '/' ? Astro.url.pathname : Astro.url.pathname + '/';
 const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n) => current === `/${n.slug}/`);
+const drawerNav = [
+  { href: '/', label: t('nav.home'), match: (p: string) => p === '/' },
+  ...nav,
+  { href: '/glossary/', label: 'Glossary', match: (p: string) => p.startsWith('/glossary') },
+  { href: '/about/', label: t('nav.about'), match: (p: string) => p.startsWith('/about') },
+  { href: '/contact/', label: t('nav.contact'), match: (p: string) => p.startsWith('/contact') },
+];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -87,7 +95,34 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
   </head>
   <body>
     <a class="skip-link" href="#content">{t('nav.skip')}</a>
+    {/* Mobile app-style navigation (below 960px). Zero-JS and CSP-safe: a visually hidden
+        checkbox drives the slide-over drawer; scroll direction is read with CSS scroll-state queries. */}
+    <input class="m-nav-state" type="checkbox" id="m-nav-state" aria-label="Menu" aria-controls="m-nav-drawer" />
     <header class="site-header">
+      <div class="m-bar">
+        <a class="m-brand" href="/" aria-label="JURIS Internatural — home">
+          <Emblem class="emblem m-brand-emblem" size={40} />
+          <span class="m-brand-text">
+            <span class="m-brand-name">JURIS</span>
+            <span class="m-brand-sub">JURIS Internatural</span>
+          </span>
+        </a>
+        <div class="m-bar-tools">
+          {showLanguageToggle && (
+            <nav class="masthead-lang m-lang" aria-label="Language">
+              <span class="lang-pill lang-pill-active" lang="en" aria-current="page">English</span>
+              {languageLinks.map((l) => (
+                <a class="lang-pill" href={l.href} lang={l.lang} hreflang={l.lang}>{l.label}</a>
+              ))}
+            </nav>
+          )}
+          <label class="m-toggle" for="m-nav-state">
+            <span class="m-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+            <span class="m-toggle-text m-toggle-text-open">Menu</span>
+            <span class="m-toggle-text m-toggle-text-close">Close</span>
+          </label>
+        </div>
+      </div>
       <div class="masthead-bar">
         <div class="wrap masthead-bar-inner">
           <span class="masthead-bar-label">JURIS Internatural</span>
@@ -150,6 +185,54 @@ const isRegionsSection = current.startsWith('/juris-regions') || nations.some((n
         </ul>
       </nav>
     </header>
+    <label class="m-backdrop" for="m-nav-state" aria-hidden="true"></label>
+    <nav class="m-drawer" id="m-nav-drawer" aria-label="Mobile primary">
+      <div class="m-drawer-head">
+        <span class="m-drawer-title">JURIS Internatural</span>
+        <label class="m-drawer-close" for="m-nav-state">
+          <span aria-hidden="true">&times;</span>
+          <span class="m-drawer-close-text">Close</span>
+        </label>
+      </div>
+      <ul class="m-drawer-list">
+        {drawerNav.map((item) => (
+          item.href === '/juris-regions/' ? (
+            <li class="m-drawer-regions">
+              <details class="m-regions" open={isRegionsSection ? true : undefined}>
+                <summary class={isRegionsSection ? 'm-regions-summary is-active' : 'm-regions-summary'} aria-current={current === '/juris-regions/' ? 'page' : undefined}>
+                  <span>{item.label}</span>
+                  <span class="m-regions-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="m-regions-panel">
+                  <a class="m-regions-all" href="/juris-regions/" aria-current={current === '/juris-regions/' ? 'page' : undefined}>
+                    All 18 JURIS Regions &amp; counting
+                  </a>
+                  <ol class="m-regions-grid">
+                    {nations.map((n) => {
+                      const href = `/${n.slug}/`;
+                      const isCurrent = current === href;
+                      return (
+                        <li>
+                          <a href={href} class={isCurrent ? 'is-current' : undefined} aria-current={isCurrent ? 'page' : undefined}>
+                            <span class="m-regions-num">{String(n.order).padStart(2, '0')}</span>
+                            <span class="m-regions-name">{n.shortName}</span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              </details>
+            </li>
+          ) : (
+            <li>
+              <a class="m-drawer-link" href={item.href} aria-current={item.match(current) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          )
+        ))}
+      </ul>
+      <p class="m-drawer-foot">juris.earth</p>
+    </nav>
     <main id="content">
       <slot />
     </main>
