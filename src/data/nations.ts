@@ -286,7 +286,7 @@ export const nations: Nation[] = [
     place: 'The Holy Land',
     domain: 'holyland.juris.earth',
     charter:
-      "Shared Natural Law Floor of the Three Holy Scriptures (Torah / Tanakh, Complete 81-Book Ethiopian Orthodox Tewahedo Bible, and Qur'an)",
+      "Shared Natural Law of the Three Holy Scriptures (Torah / Tanakh, Complete 81-Book Ethiopian Orthodox Tewahedo Bible, and Qur'an)",
     piece: 'Three Jurisdictions Living and Thriving on One Shared Land — Foundational Case',
     languages: [{ code: 'en', name: 'English' }],
     folder: '01-JURIS-Nations/16-JURIS-The-Holy-Land/',
