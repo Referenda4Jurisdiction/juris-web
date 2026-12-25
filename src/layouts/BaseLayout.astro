@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
 import '../styles/mobile-nav.css';
+import '../styles/mobile-polish.css';
 import Emblem from '../components/Emblem.astro';
+import PeoplesBanner from '../components/PeoplesBanner.astro';
 import { t } from '../i18n';
 import { nations } from '../data/nations';
 
@@ -184,6 +186,8 @@ const drawerNav = [
           ))}
         </ul>
       </nav>
+      {/* Compact Peoples & Regions ticker: desktop header only; links to /juris-regions/. Hidden on mobile. */}
+      <PeoplesBanner />
     </header>
     <label class="m-backdrop" for="m-nav-state" aria-hidden="true"></label>
     <nav class="m-drawer" id="m-nav-drawer" aria-label="Mobile primary">

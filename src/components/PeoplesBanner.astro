@@ -2,24 +2,27 @@
 // Zero-JavaScript scrolling banner of the peoples, tribes and nations fighting for
 // self-determination or independence, together with the 18 active JURIS Regions.
 // Pure HTML + CSS: the track holds two identical lists and glides by exactly one list width.
+// Rendered once, inside the desktop site header (see BaseLayout). The whole banner is a
+// single link to /juris-regions/, so the names are <span>s and the HTML stays valid.
+// Hidden on mobile (below 960px) in mobile-polish.css.
 import { bannerPeoples } from '../data/peoplesBanner';
 ---
-<aside class="peoples-banner" aria-label="Peoples and regions fighting for self-determination">
-  <p class="peoples-banner-label">
-    <a href="/juris-regions/">Peoples &amp; Regions <span aria-hidden="true">&middot;</span> Self-Determination</a>
-  </p>
-  <div class="peoples-banner-viewport">
-    <div class="peoples-banner-track">
-      <ul class="peoples-banner-list">
+<a class="peoples-banner" href="/juris-regions/" aria-label="Peoples and regions fighting for self-determination: view the Juris Regions">
+  <span class="peoples-banner-label">
+    <span>Peoples &amp; Regions <span aria-hidden="true">&middot;</span> Self-Determination</span>
+  </span>
+  <span class="peoples-banner-viewport">
+    <span class="peoples-banner-track">
+      <span class="peoples-banner-list">
         {bannerPeoples.map((p) => (
-          <li class={p.jurisRegion ? 'peoples-banner-item is-juris-region' : 'peoples-banner-item'}>{p.name}</li>
+          <span class={p.jurisRegion ? 'peoples-banner-item is-juris-region' : 'peoples-banner-item'}>{p.name}</span>
         ))}
-      </ul>
-      <ul class="peoples-banner-list" aria-hidden="true">
+      </span>
+      <span class="peoples-banner-list" aria-hidden="true">
         {bannerPeoples.map((p) => (
-          <li class={p.jurisRegion ? 'peoples-banner-item is-juris-region' : 'peoples-banner-item'}>{p.name}</li>
+          <span class={p.jurisRegion ? 'peoples-banner-item is-juris-region' : 'peoples-banner-item'}>{p.name}</span>
         ))}
-      </ul>
-    </div>
-  </div>
-</aside>
+      </span>
+    </span>
+  </span>
+</a>

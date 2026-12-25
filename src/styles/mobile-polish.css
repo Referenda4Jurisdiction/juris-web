@@ -1,0 +1,236 @@
+/*
+  JURIS — mobile visual polish (below 960px only).
+  Restores the light civic masthead on phones: an Ivory top bar with a Muted Gold
+  hairline, a Warm Parchment "Peoples & Regions" ribbon, and a deliberately paced
+  Deep Navy hero, so the top of every mobile page reads Ivory · Parchment · Navy
+  instead of blue on blue on blue. Desktop (960px and up) is untouched.
+  Zero JavaScript, no inline styles: strict CSP (script-src 'none') safe.
+*/
+
+@media (max-width: 959.98px) {
+  :root {
+    --mp-ivory: #faf8f4;
+    --mp-parchment: #f3efe6;
+    --mp-sand: #efece3;
+    --mp-navy: #0a2240;
+    --mp-gold: #b08d57;
+    --mp-gold-ink: #7a5f33;
+    --mp-gold-line: rgba(176, 141, 87, 0.45);
+  }
+
+  /* ---------- 1. Ivory mobile top bar ---------- */
+  .site-header {
+    background: var(--mp-ivory);
+    box-shadow: 0 1px 0 rgba(176, 141, 87, 0.9), 0 6px 18px -10px rgba(10, 34, 64, 0.35);
+  }
+  .m-bar {
+    background: var(--mp-ivory);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 2px solid var(--mp-gold);
+    color: var(--mp-navy);
+  }
+  .m-brand,
+  .m-brand:hover { color: var(--mp-navy); }
+  .m-brand-emblem { box-shadow: 0 0 0 1px rgba(176, 141, 87, 0.7); }
+  .m-brand-name { color: var(--mp-navy); }
+  .m-brand-sub { color: var(--mp-gold-ink); }
+
+  .m-toggle {
+    border: 1px solid var(--mp-gold-line);
+    background: var(--mp-parchment);
+  }
+  .m-toggle-icon span { background: var(--mp-navy); }
+  .m-nav-state:checked ~ .site-header .m-toggle-icon span { background: var(--mp-gold-ink); }
+  .m-nav-state:checked ~ .site-header .m-toggle {
+    border-color: var(--mp-gold);
+    background: var(--mp-sand);
+  }
+  .m-nav-state:focus-visible + .site-header .m-toggle {
+    outline: 2px solid var(--mp-navy);
+    outline-offset: 2px;
+  }
+
+  /* Language switcher on Ivory (multilingual regional pages) */
+  .m-bar .m-lang {
+    border: 1px solid var(--mp-gold-line);
+    background: var(--mp-parchment);
+  }
+  .m-bar .m-lang .lang-pill { color: var(--mp-navy); }
+  .m-bar .m-lang a.lang-pill:hover,
+  .m-bar .m-lang a.lang-pill:focus-visible { color: var(--mp-gold-ink); }
+  .m-bar .m-lang .lang-pill-active {
+    background: var(--mp-navy);
+    color: var(--mp-ivory);
+    box-shadow: inset 0 -2px 0 var(--mp-gold);
+  }
+
+  /* ---------- 2. Peoples & Regions ticker: hidden on mobile ----------
+     Mobile pages go straight from the Ivory top bar into the hero or page head. */
+  .site-header > .peoples-banner { display: none; }
+
+  /* ---------- 3. Home hero: stately pacing ---------- */
+  .hero { border-bottom: 0; }
+  .hero-inner { padding-bottom: 3rem; }
+  .hero .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0.4rem 0 1.1rem;
+    color: #d8c39a;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .hero .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 2.25rem;
+    height: 1px;
+    background: var(--mp-gold);
+  }
+  .hero h1 {
+    font-size: clamp(2.15rem, 8.6vw, 2.75rem);
+    line-height: 1.16;
+    margin-bottom: 1.35rem;
+    letter-spacing: -0.004em;
+  }
+  .hero .lead { line-height: 1.58; }
+  .hero-kicker {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(176, 141, 87, 0.35);
+    line-height: 1.5;
+  }
+  .hero .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+  .hero .cta-row .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.8rem 1.25rem;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  .hero .btn-ghost {
+    border-color: rgba(216, 195, 154, 0.75);
+    color: var(--mp-ivory);
+  }
+
+  /* ---------- 4. Four pillars: Warm Parchment cards on Ivory ---------- */
+  .pillars-band {
+    background: var(--mp-ivory);
+    color: var(--ink);
+    border-top: 3px solid var(--mp-gold);
+    border-bottom: 1px solid var(--mp-gold-line);
+    padding-block: 1.75rem 2rem;
+  }
+  .pillars { gap: 0.9rem; }
+  .pillars li,
+  .pillars li:last-child {
+    border: 1px solid var(--mp-gold-line);
+    border-left: 3px solid var(--mp-gold);
+    background: var(--mp-parchment);
+  }
+  .pillar-link { padding: 1.25rem 1.25rem 1.35rem; }
+  .pillars strong { color: var(--mp-navy); font-size: 1.45rem; }
+  .pillar-link:hover strong { color: var(--mp-gold-ink); }
+  .pillars span { color: var(--ink-soft); }
+  .pillar-cue { color: var(--mp-gold-ink); }
+
+  /* ---------- 5. Inner and regional page heads ---------- */
+  .page-head {
+    background: var(--white);
+    padding-bottom: 2.75rem;
+  }
+  .page-head .crumb { margin-top: 0.25rem; }
+  .page-head h1 { line-height: 1.18; }
+
+  /* ---------- 6. Cards and panels: hairline gold, calm padding ---------- */
+  .panel {
+    border-color: rgba(176, 141, 87, 0.35);
+    border-top: 3px solid var(--mp-gold);
+  }
+  .nation-card {
+    border-color: rgba(176, 141, 87, 0.35);
+    border-top: 3px solid var(--mp-navy);
+  }
+}
+
+@media (max-width: 640px) {
+  .panel { padding: 1.35rem 1.25rem 1.5rem; }
+  .section { padding-block: 3.25rem; }
+}
+
+/* ---------- Desktop (960px and up): compact Peoples & Regions ticker in the site header ----------
+   A slim parchment ribbon directly beneath the primary navigation. The whole ribbon is one
+   link to /juris-regions/. Mobile rules above hide it below 960px. */
+@media (min-width: 960px) {
+  .site-header > .peoples-banner {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: none;
+    height: 36px;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid rgba(176, 141, 87, 0.55);
+    border-bottom: 1px solid #b08d57;
+    background: #f3efe6;
+    color: #0a2240;
+    box-shadow: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .site-header > .peoples-banner:hover,
+  .site-header > .peoples-banner:focus-visible { background: #efece3; }
+  .site-header > .peoples-banner:focus-visible {
+    outline: 2px solid #0a2240;
+    outline-offset: -3px;
+  }
+  .site-header .peoples-banner-label {
+    display: flex;
+    align-items: center;
+    flex: none;
+    margin: 0;
+    padding: 0 1.1rem 0 max(1.25rem, calc((100% - 72rem) / 2));
+    border-bottom: 0;
+    border-right: 1px solid rgba(176, 141, 87, 0.45);
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #7a5f33;
+    white-space: nowrap;
+  }
+  .site-header .peoples-banner-label > span { color: inherit; }
+  .site-header .peoples-banner:hover .peoples-banner-label { color: #0a2240; text-decoration: underline; text-underline-offset: 0.2em; }
+  .site-header .peoples-banner-viewport {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding-block: 0;
+    align-self: center;
+  }
+  .site-header .peoples-banner-track { display: flex; }
+  .site-header .peoples-banner-list { display: flex; align-items: center; }
+  .site-header .peoples-banner-item {
+    font-size: 0.82rem;
+    color: #0a2240;
+  }
+  .site-header .peoples-banner-item.is-juris-region { color: #7a5f33; }
+  .site-header .peoples-banner-item::after {
+    content: "\00B7";
+    margin-inline: 0.7rem;
+    font-size: 1rem;
+    line-height: 1;
+    color: #b08d57;
+    opacity: 1;
+  }
+}
